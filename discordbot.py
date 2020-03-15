@@ -29,13 +29,13 @@ async def help(ctx):
     emb.add_field(name='{}invite'.format(PREFIX), value='Пригласить бота на сервер')
     emb.add_field(name='{}kill'.format(PREFIX), value='Убить игрока мафии(Доступно только мафии)')
     emb.add_field(name='{}unkill'.format(PREFIX), value='Удалить голосование за убийство(Доступно только мафии)')
-    emb.add_field(name='{}define_member'.format(PREFIX), value='Определить роль игрока(Доступно только коммисару')
+    emb.add_field(name='{}define_member'.format(PREFIX), value='Определить роль игрока(Доступно только комиссару')
     emb.add_field(name='{}end'.format(PREFIX), value='Окончить игру(Доступно администраторам) принимает в аргумент список участников в формате @Nick#teg')
     emb.add_field(name='{}vote_member'.format(PREFIX), value='Проголосовать за арест(Доступно после дня знакомства)')
     emb.add_field(name='{}get_member_list'.format(PREFIX), value='Получить список игроков(Доступно Ведущему)(Скопируйте name в полученном списке)')
     await ctx.send(embed=emb)
 players=[]
-roles_mafia=('Мафия','Коммисар','Мирный')
+roles_mafia=('Мафия','Комиссар','Мирный')
 recieved=[]
 mafia=[]
 commissioner=[]
@@ -59,11 +59,11 @@ async def enter( ctx,member:discord.Member):
             channel1=discord.utils.get(client.get_all_channels(), name='mafia1')
             await channel1.set_permissions(member, read_messages=True, send_messages=True)
             await ctx.author.send('Ваша роль - Мафия, никому не раскрывайте её!(Вам открывается доступ к каналу mafia1)')
-        elif random.choice(roles_mafia) == 'Коммисар' and len(commissioner) < 1:
+        elif random.choice(roles_mafia) == 'Комиссар' and len(commissioner) < 1:
             commissioner.append(author)
             channel2=discord.utils.get(client.get_all_channels(), name='mafia2')
             await channel2.set_permissions(member, read_messages=True, send_messages=True)
-            await ctx.author.send('Ваша роль - Коммисар, никому не раскрывайте её!(Вам открывается доступ к каналу mafia2)')
+            await ctx.author.send('Ваша роль - Комиссар, никому не раскрывайте её!(Вам открывается доступ к каналу mafia2)')
         elif random.choice(roles_mafia) == 'Мирный' and len(village) < 5:
             village.append(author)
             await ctx.author.send('Ваша роль - Мирный, никому не раскрывайте её!')
@@ -91,16 +91,16 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
             await ctx.channel.send('Наступил День, у вас есть 30 секунд для знакомства') #День знакомства
             time.sleep(30)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
-            await ctx.channel.send('Наступила Ночь, чат заблокирован на 3 минуты, просыпаются мафия и коммисар') #Первая ночь
+            await ctx.channel.send('Наступила Ночь, чат заблокирован на 3 минуты, просыпаются мафия и комиссар') #Первая ночь
             time_night.append('Ночь1')
             for member in members:
                 if member in players:
                     await member.add_roles(role)
             time.sleep(180)
-            if len(players) == 7 and len(commissioner)==0: #Коммисар убит мафией
+            if len(players) == 7 and len(commissioner)==0: #комиссар убит мафией
                 time_day.append('День1')
                 time_night.remove('Ночь1')
-                await ctx.channel.send('Наступил День, за ночь был убит коммисар. Начинайте голосование(на это 2 минуты)')
+                await ctx.channel.send('Наступил День, за ночь был убит комиссар. Начинайте голосование(на это 2 минуты)')
                 for member in members:
                     if member in players:
                         await member.remove_roles(role)
@@ -118,7 +118,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                 limit_use2.remove([0])
                 time.sleep(120)
                 if len(players)==6 and len(village)==3: #Мирный посажен в тюрму
-                    await ctx.channel.send('Вы посадили за решётку мирного, наступает Ночь просыпаются мафия и коммисар')
+                    await ctx.channel.send('Вы посадили за решётку мирного, наступает Ночь просыпаются мафия и комиссар')
                     time_day.remove('День1')
                     time_night.append('Ночь1')
                     for member in members:
@@ -138,7 +138,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                         limit_use2.remove([0])
                         time.sleep(120)
                         if len(players)==4 and len(village)==1: #Мирный посажен за решётку
-                            await ctx.channel.send('Вы посадили за решётку мирного, наступает Ночь просыпаются мафия и коммисар')
+                            await ctx.channel.send('Вы посадили за решётку мирного, наступает Ночь просыпаются мафия и комиссар')
                             time_day.remove('День1')
                             time_night.append('Ночь1')
                             while len(vote) >= 1:
@@ -199,8 +199,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                             if member in vote:
                                                 vote.remove(member)
-                            elif len(players)==3 and len(commissioner)==0: #Коммисар убит мафией
-                                await ctx.channel.send('Ночью был убит коммисар, Мафия выйграла!')
+                            elif len(players)==3 and len(commissioner)==0: #комиссар убит мафией
+                                await ctx.channel.send('Ночью был убит комиссар, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
                                         players.remove(member)
@@ -304,8 +304,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                             if member in vote:
                                                 vote.remove(member)
-                        elif len(players)==4 and len(commissioner)==0: #Коммисар посажен в тюрму
-                            await ctx.channel.send('Вы посадили за решётку коммисара, наступает Ночь просыпаеться мафия')
+                        elif len(players)==4 and len(commissioner)==0: #комиссар посажен в тюрму
+                            await ctx.channel.send('Вы посадили за решётку комиссара, наступает Ночь просыпаеться мафия')
                             time_day.remove('День1')
                             time_night.append('Ночь1')
                             while len(vote) >= 1:
@@ -545,7 +545,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                                 if member in vote:
                                                     vote.remove(member)
-                                elif len(players)==2 and len(commissioner)==0: #Коммисар посажен
+                                elif len(players)==2 and len(commissioner)==0: #комиссар посажен
                                     ctx.channel.send('Последний мирный житель был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
@@ -650,8 +650,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                                 if member in vote:
                                                     vote.remove(member)
-                            elif len(players)==3 and len(commissioner)==0: #Коммисар убит мафией
-                                ctx.channel.send('Ночью был убит коммисар, наступает день начинайте голосование')
+                            elif len(players)==3 and len(commissioner)==0: #комиссар убит мафией
+                                ctx.channel.send('Ночью был убит комиссар, наступает день начинайте голосование')
                                 time_day.append('День1')
                                 time_night.remove('Ночь1')
                                 for member in members:
@@ -923,8 +923,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                         if member in vote:
                                             vote.remove(member)
-                    elif len(players)==5 and len(commissioner)==0: #Коммисар убит мафией
-                        await ctx.channel.send('Ночью был убит коммисар, наступает день, начинайте голосовать(на это 2 минуты)')
+                    elif len(players)==5 and len(commissioner)==0: #комиссар убит мафией
+                        await ctx.channel.send('Ночью был убит комиссар, наступает день, начинайте голосовать(на это 2 минуты)')
                         time_night.remove('Ночь1')
                         time_day.append('День1')
                         for member in members:
@@ -1058,8 +1058,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 if member in players:
                                     await member.add_roles(role)
                             time.sleep(180)
-                            if len(players)==3 and len(commissioner)==0: #Коммисар убит мафией
-                                await ctx.channel.send('Ночью был убит коммисар, наступает день, начинайте голосовать(на это 2 минуты)')
+                            if len(players)==3 and len(commissioner)==0: #комиссар убит мафией
+                                await ctx.channel.send('Ночью был убит комиссар, наступает день, начинайте голосовать(на это 2 минуты)')
                                 time_night.remove('Ночь1')
                                 time_day.append('День1')
                                 for member in members:
@@ -1339,7 +1339,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                                 if member in vote:
                                                     vote.remove(member)
-                                elif len(players)==2 and len(commissioner)==0: #Коммисара посадили
+                                elif len(players)==2 and len(commissioner)==0: #комиссара посадили
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
@@ -1603,8 +1603,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         time_day.remove([0])
                                     if member in vote:
                                         vote.remove(member)
-                elif len(players)==6 and len(commissioner)==0: #Коммисар посажен в тюрму
-                    ctx.channel.send('Вы посадили в тюрму коммисара, наступает ночь просыпается мафия')
+                elif len(players)==6 and len(commissioner)==0: #комиссар посажен в тюрму
+                    ctx.channel.send('Вы посадили в тюрму комиссара, наступает ночь просыпается мафия')
                     time_day.remove('День1')
                     time_night.append('Ночь1')
                     while len(vote) >= 1:
@@ -2075,7 +2075,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in vote:
                                         vote.remove(member)
                 elif len(players)==6 and len(mafia)==1: #Мафиозник посажен в тюрму
-                    ctx.channel.send('Вы посадили в тюрму мафиозника, наступает ночь просыпается мафия и коммисар')
+                    ctx.channel.send('Вы посадили в тюрму мафиозника, наступает ночь просыпается мафия и комиссар')
                     time_day.remove('День1')
                     time_night.append('Ночь1')
                     while len(vote) >= 1:
@@ -2084,8 +2084,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                         if member in players:
                             await member.add_roles(role)
                     time.sleep(180)
-                    if len(players)==5 and len(commissioner)==0: #Коммисар убит мафией
-                        ctx.channel.send('Ночью был убит коммисар, наступает день начинайте голосование')
+                    if len(players)==5 and len(commissioner)==0: #комиссар убит мафией
+                        ctx.channel.send('Ночью был убит комиссар, наступает день начинайте голосование')
                         time_night.remove('Ночь1')
                         time_day.append('День1')
                         for member in members:
@@ -2459,7 +2459,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 to_kill.remove([0],[1])
                                 limit_use2.remove([0])
                                 time.sleep(120)
-                            elif len(players)==3 and len(commissioner)==0: #Коммисар убит мафией
+                            elif len(players)==3 and len(commissioner)==0: #комиссар убит мафией
                                 ctx.channel.send('Ночью был убит мирный житель, наступает день, начинайте голосовать')
                                 time_night.remove('Ночь1')
                                 time_day.append('День1')
@@ -2679,8 +2679,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                             if member in vote:
                                                 vote.remove(member)
-                        elif len(players)==4 and len(commissioner)==0: #Коммисар посажен
-                            ctx.channel.send('Вы посадили коммисара, наступает ночь')
+                        elif len(players)==4 and len(commissioner)==0: #комиссар посажен
+                            ctx.channel.send('Вы посадили комиссара, наступает ночь')
                             time_day.remove('День1')
                             time_night.append('Ночь1')
                             while len(vote) >= 1:
@@ -3223,7 +3223,7 @@ async def define_member(ctx,member:discord.Member):
         else:
             await ctx.channel.send('Это мирный житель')
     else:
-        await ctx.channel.send('Вы не коммисар; такого человека нет; вы пытаетесь проверить более 1 игрока; сейчас не ночь')
+        await ctx.channel.send('Вы не комиссар; такого человека нет; вы пытаетесь проверить более 1 игрока; сейчас не ночь')
 
 @client.command(pass_context = True)
 
@@ -3297,7 +3297,7 @@ async def vote_member(ctx,member:discord.Member):
                 channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     else:
-        ctx.channel.send('Вы вне игры; данный игрок вне игры; сейчас нельзя голосовать; нельзя голосовать за себя; недостаточно игроков для голосования; жителей - 0 или коммисаров - 0')
+        ctx.channel.send('Вы вне игры; данный игрок вне игры; сейчас нельзя голосовать; нельзя голосовать за себя; недостаточно игроков для голосования; жителей - 0 или комиссаров - 0')
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
