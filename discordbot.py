@@ -3,6 +3,7 @@ import random
 import time
 import typing
 import config
+import os
 from discord.ext import commands
 PREFIX = 'a'
 
@@ -3419,5 +3420,5 @@ async def invite(ctx):
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
 
-token = config.TOKEN
+token = os.environ.get('BOT_TOKEN')
 client.run(token)
