@@ -3412,6 +3412,13 @@ async def rules(ctx):
     emb.set_thumbnail(url='https://upload.wikimedia.org/wikipedia/ru/e/e3/Mafia.gif')
     await ctx.send(embed=emb)
 
+@client.command(pass_context=True)
+
+async def get_pingrole(ctx):
+    await ctx.channel.purge(limit=1)
+    pingrole = discord.utils.get(ctx.message.guild.roles, name='🧔Городской житель')
+    await author.add_roles(pingrole)
+
 @client.command(pass_context = True)
 
 async def invite(ctx):
