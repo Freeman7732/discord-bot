@@ -3416,9 +3416,9 @@ async def rules(ctx):
 
 async def get_pingrole(ctx, member:discord.Member):
     await ctx.channel.purge(limit=1)
-    pingrole = discord.utils.get(ctx.message.guild.roles, name='🧔Городской житель')
+    pingrole1 = discord.utils.get(ctx.message.guild.roles, name='🧔Городской житель')
     if member == author:
-        await member.add_roles(pingrole)
+        await member.add_roles(pingrole1)
 
 @client.command(pass_context = True)
 
