@@ -56,14 +56,14 @@ async def enter( ctx,member:discord.Member):
         await ctx.send('{0} добавлен(-а) в игру'.format(author.mention))
         if random.choice(roles_mafia) == 'Мафия' and len(mafia) < 2:
             mafia.append(author)
-            channel1=discord.utils.get(client.get_all_channels(), name='mafia1')
+            channel1=discord.utils.get(client.get_all_channels(), name='🦹mafia1')
             await channel1.set_permissions(member, read_messages=True, send_messages=True)
-            await ctx.author.send('Ваша роль - Мафия, никому не раскрывайте её!(Вам открывается доступ к каналу mafia1)')
+            await ctx.author.send('Ваша роль - Мафия, никому не раскрывайте её!(Вам открывается доступ к каналу 🦹mafia1)')
         elif random.choice(roles_mafia) == 'Комиссар' and len(commissioner) < 1:
             commissioner.append(author)
-            channel2=discord.utils.get(client.get_all_channels(), name='mafia2')
+            channel2=discord.utils.get(client.get_all_channels(), name='🕵mafia2')
             await channel2.set_permissions(member, read_messages=True, send_messages=True)
-            await ctx.author.send('Ваша роль - Комиссар, никому не раскрывайте её!(Вам открывается доступ к каналу mafia2)')
+            await ctx.author.send('Ваша роль - Комиссар, никому не раскрывайте её!(Вам открывается доступ к каналу 🕵mafia2)')
         elif random.choice(roles_mafia) == 'Мирный' and len(village) < 5:
             village.append(author)
             await ctx.author.send('Ваша роль - Мирный, никому не раскрывайте её!')
@@ -155,7 +155,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -169,7 +169,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -207,7 +207,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -221,7 +221,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -260,7 +260,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -274,7 +274,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -324,7 +324,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -338,7 +338,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -377,7 +377,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -391,7 +391,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -449,7 +449,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -463,7 +463,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -501,7 +501,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -515,7 +515,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -553,7 +553,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -567,7 +567,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -606,7 +606,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -620,7 +620,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -668,7 +668,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -682,7 +682,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -720,7 +720,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -734,7 +734,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -773,7 +773,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -787,7 +787,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -826,7 +826,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -840,7 +840,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -879,7 +879,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -893,7 +893,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -951,7 +951,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -965,7 +965,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1004,7 +1004,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1018,7 +1018,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1076,7 +1076,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1090,7 +1090,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1128,7 +1128,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1142,7 +1142,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1181,7 +1181,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1195,7 +1195,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1243,7 +1243,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1257,7 +1257,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1295,7 +1295,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1309,7 +1309,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1347,7 +1347,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1361,7 +1361,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1400,7 +1400,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1414,7 +1414,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1453,7 +1453,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1467,7 +1467,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1506,7 +1506,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -1520,7 +1520,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -1559,7 +1559,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 recieved.remove(member)
                                 if member in mafia:
                                     mafia.remove(member)
-                                    channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                    channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                     channel1.set_permissions(member, read_messages=False, send_messages=False)
                                     role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                     for rolesm in member.roles:
@@ -1573,7 +1573,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         time_day.remove([0])
                                 elif member in commissioner:
                                     commissioner.remove(member)
-                                    channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                    channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                     channel2.set_permissions(member, read_messages=False, send_messages=False)
                                     role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                     for rolesm in member.roles:
@@ -1641,7 +1641,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1655,7 +1655,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1694,7 +1694,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1708,7 +1708,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1766,7 +1766,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1780,7 +1780,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1818,7 +1818,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1832,7 +1832,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1871,7 +1871,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1885,7 +1885,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -1924,7 +1924,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1938,7 +1938,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -1977,7 +1977,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -1991,7 +1991,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2030,7 +2030,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 recieved.remove(member)
                                 if member in mafia:
                                     mafia.remove(member)
-                                    channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                    channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                     channel1.set_permissions(member, read_messages=False, send_messages=False)
                                     role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                     for rolesm in member.roles:
@@ -2044,7 +2044,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         time_day.remove([0])
                                 elif member in commissioner:
                                     commissioner.remove(member)
-                                    channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                    channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                     channel2.set_permissions(member, read_messages=False, send_messages=False)
                                     role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                     for rolesm in member.roles:
@@ -2102,7 +2102,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2116,7 +2116,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2174,7 +2174,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2188,7 +2188,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2226,7 +2226,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2240,7 +2240,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2279,7 +2279,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2293,7 +2293,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2332,7 +2332,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -2346,7 +2346,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -2385,7 +2385,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2399,7 +2399,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2477,7 +2477,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2491,7 +2491,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2529,7 +2529,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2543,7 +2543,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2582,7 +2582,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2596,7 +2596,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2635,7 +2635,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -2649,7 +2649,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -2707,7 +2707,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2721,7 +2721,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2759,7 +2759,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2773,7 +2773,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2812,7 +2812,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             recieved.remove(member)
                                             if member in mafia:
                                                 mafia.remove(member)
-                                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2826,7 +2826,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                     time_day.remove([0])
                                             elif member in commissioner:
                                                 commissioner.remove(member)
-                                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                                 for rolesm in member.roles:
@@ -2865,7 +2865,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         recieved.remove(member)
                                         if member in mafia:
                                             mafia.remove(member)
-                                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -2879,7 +2879,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 time_day.remove([0])
                                         elif member in commissioner:
                                             commissioner.remove(member)
-                                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                             for rolesm in member.roles:
@@ -2917,7 +2917,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2931,7 +2931,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2970,7 +2970,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     recieved.remove(member)
                                     if member in mafia:
                                         mafia.remove(member)
-                                        channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                        channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                         channel1.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -2984,7 +2984,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             time_day.remove([0])
                                     elif member in commissioner:
                                         commissioner.remove(member)
-                                        channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                        channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                         channel2.set_permissions(member, read_messages=False, send_messages=False)
                                         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                         for rolesm in member.roles:
@@ -3023,7 +3023,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 recieved.remove(member)
                                 if member in mafia:
                                     mafia.remove(member)
-                                    channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                    channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                     channel1.set_permissions(member, read_messages=False, send_messages=False)
                                     role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                     for rolesm in member.roles:
@@ -3037,7 +3037,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         time_day.remove([0])
                                 elif member in commissioner:
                                     commissioner.remove(member)
-                                    channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                    channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                     channel2.set_permissions(member, read_messages=False, send_messages=False)
                                     role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                     for rolesm in member.roles:
@@ -3076,7 +3076,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             recieved.remove(member)
                             if member in mafia:
                                 mafia.remove(member)
-                                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                 for rolesm in member.roles:
@@ -3090,7 +3090,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     time_day.remove([0])
                             elif member in commissioner:
                                 commissioner.remove(member)
-                                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                                 for rolesm in member.roles:
@@ -3129,7 +3129,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                         recieved.remove(member)
                         if member in mafia:
                             mafia.remove(member)
-                            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                             channel1.set_permissions(member, read_messages=False, send_messages=False)
                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                             for rolesm in member.roles:
@@ -3143,7 +3143,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 time_day.remove([0])
                         elif member in commissioner:
                             commissioner.remove(member)
-                            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                             channel2.set_permissions(member, read_messages=False, send_messages=False)
                             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                             for rolesm in member.roles:
@@ -3191,7 +3191,7 @@ async def kill(ctx,member:discord.Member):
         if to_kill.count(member) == 2 or len(mafia)==1 and to_kill.count(discord.Member)==1:
             players.remove(member)
             recieved.remove(member)
-            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
             channel2.set_permissions(member, read_messages=False, send_messages=False)
         else:
             await ctx.channel.send('Голосование не согласовано!')
@@ -3236,10 +3236,10 @@ async def vote_member(ctx,member:discord.Member):
             players.remove(member)
             recieved.remove(member)
             if member in mafia:
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <6 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
@@ -3247,10 +3247,10 @@ async def vote_member(ctx,member:discord.Member):
             players.remove(member)
             recieved.remove(member)
             if member in mafia:
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <5 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
@@ -3258,10 +3258,10 @@ async def vote_member(ctx,member:discord.Member):
             players.remove(member)
             recieved.remove(member)
             if member in mafia:
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <4 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
@@ -3269,10 +3269,10 @@ async def vote_member(ctx,member:discord.Member):
             players.remove(member)
             recieved.remove(member)
             if member in mafia:
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <3 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
@@ -3280,10 +3280,10 @@ async def vote_member(ctx,member:discord.Member):
             players.remove(member)
             recieved.remove(member)
             if member in mafia:
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <2 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
@@ -3291,10 +3291,10 @@ async def vote_member(ctx,member:discord.Member):
             players.remove(member)
             recieved.remove(member)
             if member in mafia:
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     else:
         ctx.channel.send('Вы вне игры; данный игрок вне игры; сейчас нельзя голосовать; нельзя голосовать за себя; недостаточно игроков для голосования; жителей - 0 или комиссаров - 0')
@@ -3309,7 +3309,7 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
             recieved.remove(member)
             if member in mafia:
                 mafia.remove(member)
-                channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                 for rolesm in member.roles:
@@ -3323,7 +3323,7 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                     time_day.remove([0])
             elif member in commissioner:
                 commissioner.remove(member)
-                channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                 for rolesm in member.roles:
@@ -3366,7 +3366,7 @@ async def del_member(ctx,member:discord.Member):
         recieved.remove(member)
         if member in mafia:
             mafia.remove(member)
-            channel1=discord.utils.get(client.get_all_channels(),  name='mafia1')
+            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
             channel1.set_permissions(member, read_messages=False, send_messages=False)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
             if member in vote:
@@ -3378,7 +3378,7 @@ async def del_member(ctx,member:discord.Member):
                     return
         elif member in commissioner:
             commissioner.remove(member)
-            channel2=discord.utils.get(client.get_all_channels(),  name='mafia2')
+            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
             channel2.set_permissions(member, read_messages=False, send_messages=False)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
             if member in to_kill:
