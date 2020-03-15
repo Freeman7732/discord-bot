@@ -12,9 +12,31 @@ client.remove_command('help')
 
 @client.event
 
-async def on_ready():
+async def on_ready(self):
     print('BOT launched')
     await client.change_presence(status=discord.Status.online, activity=discord.Game('ahelp'))
+
+@client.event
+
+async def on_raw_reaction_add(self, payload):
+    if payload.message_id == config.POST_ID:
+        channel = self.get_channel(payload.channel_id)
+        message = await channel.fetch_message(payload.message_id)
+        member = discord.utils.get(message.guild.members, id=payload.user_id)
+        emoji = payload.emoji
+        role1 = discord.utils.get(message.guild.roles, id=config.ROLES[emoji])
+        await member.add_roles(role1)
+
+@client.event
+
+async def on_raw_reaction_remove(self, payload):
+    if payload.message_id == config.POST_ID:
+        channel = self.get_channel(payload.channel_id)
+        message = await channel.fetch_message(payload.message_id)
+        member = discord.utils.get(message.guild.members, id=payload.user_id)
+        emoji = payload.emoji
+        role2 = discord.utils.get(message.guild.roles, id=config.ROLES[emoji])
+        await member.remove_roles(role2)
 
 @client.command(pass_context = True)
 
@@ -3411,15 +3433,7 @@ async def rules(ctx):
     emb.set_image(url='https://pngimg.com/uploads/gangster/gangster_PNG62.png')
     emb.set_thumbnail(url='https://upload.wikimedia.org/wikipedia/ru/e/e3/Mafia.gif')
     await ctx.send(embed=emb)
-
-@client.command(pass_context=True)
-
-async def get_pingrole(ctx, member:discord.Member):
-    await ctx.channel.purge(limit=1)
-    pingrole1 = discord.utils.get(ctx.message.guild.roles, name='🧔Городской житель')
-    author = ctx.message.author
-    if member == author:
-        await member.add_roles(pingrole1)
+ 
 
 @client.command(pass_context = True)
 
