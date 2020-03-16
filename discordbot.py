@@ -151,8 +151,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит последний мирный житель, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -203,8 +207,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит комиссар, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -256,8 +264,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -320,8 +332,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит последний мирный житель, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -373,8 +389,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -445,8 +465,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -497,8 +521,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мафиози был посажен, мирные выйграли')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -549,8 +577,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный житель был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -602,8 +634,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -664,8 +700,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вся мафия была посажена, мирные победили!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -716,8 +756,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный был посажен, мафия выйграла!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -769,8 +813,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -822,8 +870,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -875,8 +927,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             Игроки не согласовались, игра окончена```''')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -947,8 +1003,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит последний мирный житель, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1000,8 +1060,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1072,8 +1136,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного жителя, мафия выйграла!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1124,8 +1192,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиозника, жители выйграли')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1177,8 +1249,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1239,8 +1315,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1291,8 +1371,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиозника, мирные выйграли')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1343,8 +1427,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1396,8 +1484,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Мафию не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1449,8 +1541,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафию не согласовались, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1502,8 +1598,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             Игроки не согласовались, игра окончена```''')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1555,8 +1655,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                         Мафия никого не выбрала, игра окончена```''')
                         for member in members:
                             if member in recieved or member in players:
-                                players.remove(member)
-                                recieved.remove(member)
+                                if member in players:
+                                    players.remove(member)
+                                elif member in recieved:
+                                    recieved.remove(member)
+                                else:
+                                    return
                                 if member in mafia:
                                     mafia.remove(member)
                                     channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1637,8 +1741,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 ctx.channel.send('Ночью убили последнего мирного жителя, мафия выйграла')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1690,8 +1798,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1762,8 +1874,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1814,8 +1930,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиозника, мирные выйграли!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1867,8 +1987,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1920,8 +2044,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1973,8 +2101,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             Мафия никого не выбрала, игра окончена```''')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2026,8 +2158,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                         Мафия никого не выбрала, игра окончена```''')
                         for member in members:
                             if member in recieved or member in players:
-                                players.remove(member)
-                                recieved.remove(member)
+                                if member in players:
+                                    players.remove(member)
+                                elif member in recieved:
+                                    recieved.remove(member)
+                                else:
+                                    return
                                 if member in mafia:
                                     mafia.remove(member)
                                     channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2098,8 +2234,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             ctx.channel.send('Вы посадили последнего мафиози, мирные выйграли!')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2170,8 +2310,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2222,8 +2366,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мафиози был посажен, мирные победили')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2275,8 +2423,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2328,8 +2480,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2381,8 +2537,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             Игроки не согласовались, игра окончена```''')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2473,8 +2633,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного жителя, мафия победила!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2525,8 +2689,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили мафиозника, мафия победила!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2578,8 +2746,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2631,8 +2803,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2703,8 +2879,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, Мафия выйграла!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2755,8 +2935,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиози, мирные выйграли!')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2808,8 +2992,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     Игроки не согласовались, игра окончена```''')
                                     for member in members:
                                         if member in recieved or member in players:
-                                            players.remove(member)
-                                            recieved.remove(member)
+                                            if member in players:
+                                                players.remove(member)
+                                            elif member in recieved:
+                                                recieved.remove(member)
+                                            else:
+                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2861,8 +3049,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 Мафия никого не выбрала, игра окончена```''')
                                 for member in members:
                                     if member in recieved or member in players:
-                                        players.remove(member)
-                                        recieved.remove(member)
+                                        if member in players:
+                                            players.remove(member)
+                                        elif member in recieved:
+                                            recieved.remove(member)
+                                        else:
+                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2913,8 +3105,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             ctx.channel.send('Вы посадили последнего мафиозника, мирные выйграли!')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2966,8 +3162,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             Игроки не согласовались, игра окончена```''')
                             for member in members:
                                 if member in recieved or member in players:
-                                    players.remove(member)
-                                    recieved.remove(member)
+                                    if member in players:
+                                        players.remove(member)
+                                    elif member in recieved:
+                                        recieved.remove(member)
+                                    else:
+                                        return
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3019,8 +3219,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                         Мафия никого не выбрала, игра окончена```''')
                         for member in members:
                             if member in recieved or member in players:
-                                players.remove(member)
-                                recieved.remove(member)
+                                if member in players:
+                                    players.remove(member)
+                                elif member in recieved:
+                                    recieved.remove(member)
+                                else:
+                                    return
                                 if member in mafia:
                                     mafia.remove(member)
                                     channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3072,8 +3276,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                     Игроки не согласовались, игра окончена```''')
                     for member in members:
                         if member in recieved or member in players:
-                            players.remove(member)
-                            recieved.remove(member)
+                            if member in players:
+                                players.remove(member)
+                            elif member in recieved:
+                                recieved.remove(member)
+                            else:
+                                return
                             if member in mafia:
                                 mafia.remove(member)
                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3125,8 +3333,12 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                 Мафия никого не выбрала, игра окончена```''')
                 for member in members:
                     if member in recieved or member in players:
-                        players.remove(member)
-                        recieved.remove(member)
+                        if member in players:
+                            players.remove(member)
+                        elif member in recieved:
+                            recieved.remove(member)
+                        else:
+                            return
                         if member in mafia:
                             mafia.remove(member)
                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3191,8 +3403,17 @@ async def kill(ctx,member:discord.Member):
         if to_kill.count(member) == 2 or len(mafia)==1 and to_kill.count(discord.Member)==1:
             players.remove(member)
             recieved.remove(member)
-            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
-            channel2.set_permissions(member, read_messages=False, send_messages=False)
+            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+            for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role) 
+            if member in commissioner:
+                commissioner.remove(member)
+                for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role)
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
+                channel2.set_permissions(member, read_messages=False, send_messages=False)
         else:
             await ctx.channel.send('Голосование не согласовано!')
     else:
@@ -3233,67 +3454,103 @@ async def vote_member(ctx,member:discord.Member):
     if author in players and member in players and len(time_day)==1 and author != member and len(vote) <7 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
         if vote.count(member) >= 4:
-            players.remove(member)
-            recieved.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
+                mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
+                commissioner.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <6 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
         if vote.count(member) >=3:
-            players.remove(member)
-            recieved.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
+                mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
+                commissioner.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <5 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
         if vote.count(member) >=3:
-            players.remove(member)
-            recieved.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
+                mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
+                commissioner.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <4 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
         if vote.count(member) >=2:
-            players.remove(member)
-            recieved.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
+                mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
+                commissioner.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <3 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
         if vote.count(member) >=2:
-            players.remove(member)
-            recieved.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
+                mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
+                commissioner.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     elif author in players and member in players and len(time_day)==1 and author != member and len(vote) <2 and len(village) != 0 or len(commissioner) !=0:
         vote.append(member)
         if vote.count(member) >=2:
-            players.remove(member)
-            recieved.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
+                mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
             elif member in commissioner:
+                commissioner.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
     else:
@@ -3304,11 +3561,21 @@ async def vote_member(ctx,member:discord.Member):
 async def end(ctx,members:commands.Greedy[discord.Member]):
     await ctx.channel.purge(limit=1)
     for member in members:
-        if member in recieved and member in players:
-            players.remove(member)
-            recieved.remove(member)
+        if member in recieved or member in players:
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
                 mafia.remove(member)
+                if member in players:
+                    players.remove(member)
+                elif member in recieved:
+                    recieved.remove(member)
+                else:
+                    await ctx.channel.send('Человек не получил роль либо не в игре')
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3323,6 +3590,12 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                     time_day.remove([0])
             elif member in commissioner:
                 commissioner.remove(member)
+                if member in players:
+                    players.remove(member)
+                elif member in recieved:
+                    recieved.remove(member)
+                else:
+                    await ctx.channel.send('Человек не получил роль либо не в игре')
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3341,6 +3614,12 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                     vote.remove(member)
             elif member in village:
                 village.remove(member)
+                if member in players:
+                    players.remove(member)
+                elif member in recieved:
+                    recieved.remove(member)
+                else:
+                    await ctx.channel.send('Человек не получил роль либо не в игре')
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                 for rolesm in member.roles:
                     if rolesm == role:
@@ -3361,11 +3640,21 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
 @commands.has_permissions(administrator=True)
 async def del_member(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
-    if member in recieved and member in players:
-        players.remove(member)
-        recieved.remove(member)
+    if member in recieved or member in players:
+        if member in players:
+            players.remove(member)
+        elif member in recieved:
+            recieved.remove(member)
+        else:
+            await ctx.channel.send('Человек не получил роль либо не в игре')
         if member in mafia:
             mafia.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
             channel1.set_permissions(member, read_messages=False, send_messages=False)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3378,6 +3667,12 @@ async def del_member(ctx,member:discord.Member):
                     return
         elif member in commissioner:
             commissioner.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
             channel2.set_permissions(member, read_messages=False, send_messages=False)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3389,6 +3684,12 @@ async def del_member(ctx,member:discord.Member):
                 vote.remove(member)
         elif member in village:
             village.remove(member)
+            if member in players:
+                players.remove(member)
+            elif member in recieved:
+                recieved.remove(member)
+            else:
+                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in to_kill:
                 to_kill.remove(member)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3400,7 +3701,7 @@ async def del_member(ctx,member:discord.Member):
             if member in vote:
                 vote.remove(member)
     else:
-        await ctx.channel.send('Кто-то кого вы вписали вне игры или не получил роль!')
+        await ctx.channel.send('Кто-то кого вы вписали вне игры и не получил роль!')
 
 @client.command(pass_context = True)
 
