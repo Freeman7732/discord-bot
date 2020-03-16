@@ -152,6 +152,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит последний мирный житель, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
+                                        await ctx.channel.send(list(players))
+                                        await ctx.channel.send(len(players) + ' человек осталось')
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
@@ -206,6 +208,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит комиссар, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
+                                        await ctx.channel.send(list(players))
+                                        await ctx.channel.send(len(players) + ' человек осталось')
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
@@ -327,6 +331,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит последний мирный житель, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
+                                        await ctx.channel.send(list(players))
+                                        await ctx.channel.send(len(players) + ' человек осталось')
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
@@ -456,6 +462,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -510,6 +518,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мафиози был посажен, мирные выйграли')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -564,6 +574,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный житель был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -683,6 +695,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вся мафия была посажена, мирные победили!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -737,6 +751,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный был посажен, мафия выйграла!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -976,6 +992,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 await ctx.channel.send('Ночью был убит последний мирный житель, Мафия выйграла!')
                                 for member in members:
                                     if member in recieved or member in players:
+                                        await ctx.channel.send(list(players))
+                                        await ctx.channel.send(len(players) + ' человек осталось')
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
@@ -1105,6 +1123,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного жителя, мафия выйграла!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -1159,6 +1179,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиозника, жители выйграли')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -1278,6 +1300,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -1332,6 +1356,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиозника, мирные выйграли')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -1386,6 +1412,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -1690,6 +1718,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 ctx.channel.send('Ночью убили последнего мирного жителя, мафия выйграла')
                                 for member in members:
                                     if member in recieved or member in players:
+                                        await ctx.channel.send(list(players))
+                                        await ctx.channel.send(len(players) + ' человек осталось')
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
@@ -1819,6 +1849,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -1873,6 +1905,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиозника, мирные выйграли!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -2167,6 +2201,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             ctx.channel.send('Вы посадили последнего мафиози, мирные выйграли!')
                             for member in members:
                                 if member in recieved or member in players:
+                                    await ctx.channel.send(list(players))
+                                    await ctx.channel.send(len(players) + ' человек осталось')
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
@@ -2241,6 +2277,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мирный был посажен, мафия выйграла')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -2295,6 +2333,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Последний мафиози был посажен, мирные победили')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -2554,6 +2594,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного жителя, мафия победила!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -2608,6 +2650,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили мафиозника, мафия победила!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -2792,6 +2836,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мирного, Мафия выйграла!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -2846,6 +2892,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     ctx.channel.send('Вы посадили последнего мафиози, мирные выйграли!')
                                     for member in members:
                                         if member in recieved or member in players:
+                                            await ctx.channel.send(list(players))
+                                            await ctx.channel.send(len(players) + ' человек осталось')
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
@@ -3010,6 +3058,8 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             ctx.channel.send('Вы посадили последнего мафиозника, мирные выйграли!')
                             for member in members:
                                 if member in recieved or member in players:
+                                    await ctx.channel.send(list(players))
+                                    await ctx.channel.send(len(players) + ' человек осталось')
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
