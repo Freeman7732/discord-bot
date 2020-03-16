@@ -3544,9 +3544,9 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                     time_day.remove([0])
                 if member in vote:
                     vote.remove(member)
+            await ctx.channel.send('Игра успешно остановлена!(Стёрты все переменные)')
         else:
             await ctx.channel.send('Кто-то кого вы вписали вне игры либо не получил роль!')
-    await ctx.channel.send('Игра успешно остановлена!(Стёрты все переменные)')
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
