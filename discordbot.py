@@ -154,9 +154,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)                                                                                 
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -210,9 +208,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)                                            
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -267,9 +263,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)                                            
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -335,9 +329,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)                                   
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -393,8 +385,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             players.remove(member)
                                         elif member in recieved:
                                             recieved.remove(member)
-                                        else:
-                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -469,8 +459,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 players.remove(member)
                                             elif member in recieved:
                                                 recieved.remove(member)
-                                            else:
-                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -524,9 +512,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)  
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -581,8 +567,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 players.remove(member)
                                             elif member in recieved:
                                                 recieved.remove(member)
-                                            else:
-                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -637,9 +621,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)  
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -704,8 +686,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 players.remove(member)
                                             elif member in recieved:
                                                 recieved.remove(member)
-                                            else:
-                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -760,8 +740,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 players.remove(member)
                                             elif member in recieved:
                                                 recieved.remove(member)
-                                            else:
-                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -816,9 +794,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)     
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -874,8 +850,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             players.remove(member)
                                         elif member in recieved:
                                             recieved.remove(member)
-                                        else:
-                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -930,9 +904,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member) 
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1007,8 +979,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             players.remove(member)
                                         elif member in recieved:
                                             recieved.remove(member)
-                                        else:
-                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1064,8 +1034,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             players.remove(member)
                                         elif member in recieved:
                                             recieved.remove(member)
-                                        else:
-                                            return
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1139,9 +1107,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)   
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1195,9 +1161,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member) 
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1252,9 +1216,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)     
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1318,9 +1280,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)   
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1374,9 +1334,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1430,9 +1388,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)  
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1488,8 +1444,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                                 players.remove(member)
                                             elif member in recieved:
                                                 recieved.remove(member)
-                                            else:
-                                                return
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1544,9 +1498,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member) 
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1601,9 +1553,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member)   
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1658,9 +1608,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 if member in players:
                                     players.remove(member)
                                 elif member in recieved:
-                                    recieved.remove(member)
-                                else:
-                                    return
+                                    recieved.remove(member)  
                                 if member in mafia:
                                     mafia.remove(member)
                                     channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1744,9 +1692,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)   
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1801,9 +1747,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)   
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1877,9 +1821,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1933,9 +1875,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -1990,9 +1930,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2047,9 +1985,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)  
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2104,9 +2040,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member)    
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2161,9 +2095,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 if member in players:
                                     players.remove(member)
                                 elif member in recieved:
-                                    recieved.remove(member)
-                                else:
-                                    return
+                                    recieved.remove(member)   
                                 if member in mafia:
                                     mafia.remove(member)
                                     channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2237,9 +2169,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member)  
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2313,9 +2243,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)   
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2369,9 +2297,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2426,9 +2352,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2483,9 +2407,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)    
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2540,9 +2462,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member)   
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2636,9 +2556,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)   
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2692,9 +2610,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2749,9 +2665,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)  
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2806,9 +2720,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member) 
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2882,9 +2794,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)   
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2938,9 +2848,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)    
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -2995,9 +2903,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                             if member in players:
                                                 players.remove(member)
                                             elif member in recieved:
-                                                recieved.remove(member)
-                                            else:
-                                                return
+                                                recieved.remove(member)  
                                             if member in mafia:
                                                 mafia.remove(member)
                                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3052,9 +2958,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                         if member in players:
                                             players.remove(member)
                                         elif member in recieved:
-                                            recieved.remove(member)
-                                        else:
-                                            return
+                                            recieved.remove(member)   
                                         if member in mafia:
                                             mafia.remove(member)
                                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3108,9 +3012,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member)    
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3165,9 +3067,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                     if member in players:
                                         players.remove(member)
                                     elif member in recieved:
-                                        recieved.remove(member)
-                                    else:
-                                        return
+                                        recieved.remove(member)   
                                     if member in mafia:
                                         mafia.remove(member)
                                         channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3222,9 +3122,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                                 if member in players:
                                     players.remove(member)
                                 elif member in recieved:
-                                    recieved.remove(member)
-                                else:
-                                    return
+                                    recieved.remove(member)    
                                 if member in mafia:
                                     mafia.remove(member)
                                     channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3279,9 +3177,7 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             if member in players:
                                 players.remove(member)
                             elif member in recieved:
-                                recieved.remove(member)
-                            else:
-                                return
+                                recieved.remove(member)                  
                             if member in mafia:
                                 mafia.remove(member)
                                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3337,8 +3233,6 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             players.remove(member)
                         elif member in recieved:
                             recieved.remove(member)
-                        else:
-                            return
                         if member in mafia:
                             mafia.remove(member)
                             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3458,8 +3352,6 @@ async def vote_member(ctx,member:discord.Member):
                 players.remove(member)
             elif member in recieved:
                 recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
                 mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3474,9 +3366,7 @@ async def vote_member(ctx,member:discord.Member):
             if member in players:
                 players.remove(member)
             elif member in recieved:
-                recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
+                recieved.remove(member)   
             if member in mafia:
                 mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3491,9 +3381,7 @@ async def vote_member(ctx,member:discord.Member):
             if member in players:
                 players.remove(member)
             elif member in recieved:
-                recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
+                recieved.remove(member)      
             if member in mafia:
                 mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3508,9 +3396,7 @@ async def vote_member(ctx,member:discord.Member):
             if member in players:
                 players.remove(member)
             elif member in recieved:
-                recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
+                recieved.remove(member)      
             if member in mafia:
                 mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3525,9 +3411,7 @@ async def vote_member(ctx,member:discord.Member):
             if member in players:
                 players.remove(member)
             elif member in recieved:
-                recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
+                recieved.remove(member)      
             if member in mafia:
                 mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3543,8 +3427,6 @@ async def vote_member(ctx,member:discord.Member):
                 players.remove(member)
             elif member in recieved:
                 recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
                 mafia.remove(member)
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
@@ -3566,16 +3448,12 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                 players.remove(member)
             elif member in recieved:
                 recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in mafia:
                 mafia.remove(member)
                 if member in players:
                     players.remove(member)
                 elif member in recieved:
                     recieved.remove(member)
-                else:
-                    await ctx.channel.send('Человек не получил роль либо не в игре')
                 channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
                 channel1.set_permissions(member, read_messages=False, send_messages=False)
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3594,8 +3472,6 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                     players.remove(member)
                 elif member in recieved:
                     recieved.remove(member)
-                else:
-                    await ctx.channel.send('Человек не получил роль либо не в игре')
                 channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
                 channel2.set_permissions(member, read_messages=False, send_messages=False)
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3618,8 +3494,6 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
                     players.remove(member)
                 elif member in recieved:
                     recieved.remove(member)
-                else:
-                    await ctx.channel.send('Человек не получил роль либо не в игре')
                 role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
                 for rolesm in member.roles:
                     if rolesm == role:
@@ -3645,16 +3519,12 @@ async def del_member(ctx,member:discord.Member):
             players.remove(member)
         elif member in recieved:
             recieved.remove(member)
-        else:
-            await ctx.channel.send('Человек не получил роль либо не в игре')
         if member in mafia:
             mafia.remove(member)
             if member in players:
                 players.remove(member)
             elif member in recieved:
-                recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
+                recieved.remove(member)  
             channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
             channel1.set_permissions(member, read_messages=False, send_messages=False)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3663,16 +3533,12 @@ async def del_member(ctx,member:discord.Member):
             for rolesm in member.roles:
                 if rolesm == role:
                     await member.remove_roles(role)
-                else:
-                    return
         elif member in commissioner:
             commissioner.remove(member)
             if member in players:
                 players.remove(member)
             elif member in recieved:
                 recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
             channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
             channel2.set_permissions(member, read_messages=False, send_messages=False)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
@@ -3688,16 +3554,12 @@ async def del_member(ctx,member:discord.Member):
                 players.remove(member)
             elif member in recieved:
                 recieved.remove(member)
-            else:
-                await ctx.channel.send('Человек не получил роль либо не в игре')
             if member in to_kill:
                 to_kill.remove(member)
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
             for rolesm in member.roles:
                 if rolesm == role:
                     await member.remove_roles(role)
-                else:
-                    return
             if member in vote:
                 vote.remove(member)
     else:
