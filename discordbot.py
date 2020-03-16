@@ -3560,5 +3560,5 @@ async def invite(ctx):
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
 
-token = 'NjgyNDg0NDY3MjcyOTA4ODA5.Xm8nVQ.ED5xGV4RsRgMahFUrF-d1DQuHqc'
+token = os.environ.get('BOT_TOKEN')
 client.run(token)
