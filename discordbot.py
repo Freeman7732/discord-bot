@@ -74,6 +74,7 @@ async def enter( ctx,member:discord.Member):
 @client.command(pass_context = True)
 @commands.has_role('Ведущий')
 async def get_member_list(ctx):
+    await ctx.channel.purge(limit=1)
     if len(recieved) <= 8:
         await ctx.channel.send(list(recieved))
         await ctx.channel.send('Человек вошло: '+ str(len(recieved)))
@@ -3289,7 +3290,6 @@ async def kill(ctx,member:discord.Member):
     #Голосовать за уб-во(мафия)
     await ctx.channel.purge(limit=1)
     ctx.channel.send('Прежде чем убивать, согласуйтесь!')
-    global to_kill
     author = ctx.message.author
     if member in players and author in mafia and member not in mafia and len(time_night)==1 and len(to_kill)<2 and author in players:
         to_kill.append(discord.Member)
