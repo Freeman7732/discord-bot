@@ -129,7 +129,7 @@ async def get_member_list2(ctx):
     if len(recieved2) <= 4:
         await ctx.channel.send(list(recieved2))
         await ctx.channel.send('Человек вошло: '+ str(len(recieved2)))
-        await ctx.channel.send('Учтите, для старта надо 8 человек! Cчитайте всё что находится в "name="')
+        await ctx.channel.send('Учтите, для старта надо 4 человека! Cчитайте всё что находится в "name="')
 
 @client.command(pass_context = True)
 @commands.has_role('Ведущий')
