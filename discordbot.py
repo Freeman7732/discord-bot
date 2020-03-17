@@ -24,34 +24,53 @@ async def help(ctx):
     emb = discord.Embed(title='Помощь по командам')
     emb.add_field(name='{}help'.format(PREFIX), value='Помощь')
     emb.add_field(name='{}enter'.format(PREFIX), value='Подключиться к игре и получить роль, принимает в аргумент ваше упоминание')
+    emb.add_field(name='{}quickenter'.format(PREFIX), value='Подключиться к быстрой игре и получить роль, принимает в аргумент ваше упоминание')
     emb.add_field(name='{}rules'.format(PREFIX), value='Правила игры мафия')
     emb.add_field(name='{}start'.format(PREFIX), value='Начать игру(Доступна только при 8 человек и Ведущему) через пробел после команды вписать участников в формате @Nick#teg')
+    emb.add_field(name='{}quickstart'.format(PREFIX), value='Начать быструю игру(Доступна только при 4 человек и Ведущему) через пробел после команды вписать участников в формате @Nick#teg')
     emb.add_field(name='{}invite'.format(PREFIX), value='Пригласить бота на сервер')
-    emb.add_field(name='{}kill'.format(PREFIX), value='Убить игрока мафии(Доступно только мафии)')
-    emb.add_field(name='{}unkill'.format(PREFIX), value='Удалить голосование за убийство(Доступно только мафии)')
-    emb.add_field(name='{}define_member'.format(PREFIX), value='Определить роль игрока(Доступно только комиссару')
+    emb.add_field(name='{}kill'.format(PREFIX), value='Убить игрока мафии(Доступно только мафии)(QuickGame)')
+    emb.add_field(name='{}quickkill'.format(PREFIX), value='Убить игрока мафии(Доступно только мафии)')
+    emb.add_field(name='{}unkill'.format(PREFIX), value='Удалить голосование за убийство(Доступно только мафии)')  
+    emb.add_field(name='{}define_member'.format(PREFIX), value='Определить роль игрока(Доступно только комиссару)')
+    emb.add_field(name='{}define_member2'.format(PREFIX), value='Определить роль игрока(Доступно только комиссару)(QuickGame)')
     emb.add_field(name='{}end'.format(PREFIX), value='Окончить игру(Доступно администраторам) принимает в аргумент список участников в формате @Nick#teg')
+    emb.add_field(name='{}end2'.format(PREFIX), value='Окончить быструю игру(Доступно администраторам) принимает в аргумент список участников в формате @Nick#teg')
     emb.add_field(name='{}vote_member'.format(PREFIX), value='Проголосовать за арест(Доступно после дня знакомства)')
+    emb.add_field(name='{}vote_member2'.format(PREFIX), value='Проголосовать за арест(Доступно после дня знакомства)(QuickGame)')
     emb.add_field(name='{}get_member_list'.format(PREFIX), value='Получить список игроков(Доступно Ведущему)(Скопируйте name в полученном списке)')
+    emb.add_field(name='{}get_member_list2'.format(PREFIX), value='Получить список игроков(Доступно Ведущему)(Скопируйте name в полученном списке)(QuickGame)')
+    emb.add_field(name='{}del_member'.format(PREFIX), value='Удалить игрока из игры(Доступно администраторам) принимает в аргумент участника в формате @Nick#teg')
+    emb.add_field(name='{}del_member2'.format(PREFIX), value='Удалить игрока из быстрой игры(Доступно администраторам) принимает в аргумент участника в формате @Nick#teg')
     await ctx.send(embed=emb)
 players=[]
+players2=[]
 roles_mafia=('Мафия','Комиссар','Мирный')
 recieved=[]
+recieved2=[]
 mafia=[]
+mafia2=[]
 commissioner=[]
+commissioner2=[]
 village=[]
+village2=[]
 to_kill=[]
+to_kill2=[]
 time_night=[]
+time_night2=[]
 time_day=[]
+time_day2=[]
 limit_use2=[]
+limit_use4=[]
 vote=[]
+vote2=[]
 @client.command(pass_context = True)
 async def enter( ctx,member:discord.Member):
     #Подключение к игре
     await ctx.channel.purge(limit=1)
     #Удаляет команду
     author=ctx.message.author
-    if len(recieved) < 8 and author not in recieved and author == member:
+    if len(recieved) < 8 and author not in recieved and author == member and author not in recieved2:
         recieved.append(author)
         await ctx.send('{0} добавлен(-а) в игру'.format(author.mention))
         if random.choice(roles_mafia) == 'Мафия' and len(mafia) < 2:
@@ -68,8 +87,31 @@ async def enter( ctx,member:discord.Member):
             village.append(author)
             await ctx.author.send('Ваша роль - Мирный, никому не раскрывайте её!')
     else:
-        await ctx.send('{0}, игра заполнена; вы уже подключены; вы упомянули не себя!'.format(author.mention))
+        await ctx.send('{0}, игра заполнена; вы уже подключены; вы упомянули не себя; вы зашли в быструю игру!'.format(author.mention))
     #Регистрирует количество игроков и кол-во повторных заходов
+
+@client.command(pass_context=True)
+async def quickenter(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    author = ctx.message.author
+    if len(recieved2) < 4 and author not in recieved2 and author == member and author not in recieved:
+        recieved2.append(author)
+        await ctx.channel.send('{0} добавлен(-а) в быструю игру'.format(author.mention))
+        if random.choice(roles_mafia) == 'Мафия' and len(mafia2) < 1:
+            mafia.append(author)
+            channel1=discord.utils.get(client.get_all_channels(), name='🦹mafia3')
+            await channel1.set_permissions(member, read_messages=True, send_messages=True)
+            await ctx.author.send('Ваша роль - Мафия, никому не раскрывайте её!(Вам открывается доступ к каналу 🦹mafia3)')
+        elif random.choice(roles_mafia) == 'Комиссар' and len(commissioner2) < 1:
+            commissioner.append(author)
+            channel2=discord.utils.get(client.get_all_channels(), name='🕵mafia4')
+            await channel2.set_permissions(member, read_messages=True, send_messages=True)
+            await ctx.author.send('Ваша роль - Комиссар, никому не раскрывайте её!(Вам открывается доступ к каналу 🕵mafia4)')
+        elif random.choice(roles_mafia) == 'Мирный' and len(village2) < 2:
+            village2.append(author)
+            await ctx.author.send('Ваша роль - Мирный, никому не раскрывайте её!')
+    else:
+        await ctx.channel.send('Быстрая игра заполнена; вы уже подключены; вы упомянули не себя; вы зашли в медленную игру')
 
 @client.command(pass_context = True)
 @commands.has_role('Ведущий')
@@ -78,7 +120,15 @@ async def get_member_list(ctx):
     if len(recieved) <= 8:
         await ctx.channel.send(list(recieved))
         await ctx.channel.send('Человек вошло: '+ str(len(recieved)))
-    else:
+        await ctx.channel.send('Учтите, для старта надо 8 человек! Cчитайте всё что находится в "name="')
+
+@client.command(pass_context = True)
+@commands.has_role('Ведущий')
+async def get_member_list2(ctx):
+    await ctx.channel.purge(limit=1)
+    if len(recieved2) <= 4:
+        await ctx.channel.send(list(recieved2))
+        await ctx.channel.send('Человек вошло: '+ str(len(recieved2)))
         await ctx.channel.send('Учтите, для старта надо 8 человек! Cчитайте всё что находится в "name="')
 
 @client.command(pass_context = True)
@@ -3331,9 +3381,492 @@ async def start(ctx, members:commands.Greedy[discord.Member]):
                             if member in vote:
                                 vote.remove(member)
         else:
-            await ctx.channel.send('Вы вне игры; кто-то из вашего списка вне игры; недостаточно игроков для начала игры')
-        
-    
+            await ctx.channel.send('Кто-то из вашего списка не получил роль; недостаточно игроков для начала игры')
+
+@client.command(pass_context = True)
+@commands.has_role('Ведущий')
+async def quickstart(ctx,members:commands.Greedy[discord.Member]):
+    await ctx.channel.purge(limit=1)
+    for member in members:
+        if member in recieved2 and len(recieved2) == 4:
+            players2.append(member)
+            await ctx.channel.send('Наступил День, у вас есть 30 секунд для знакомства') #День знакомства
+            time.sleep(30)
+            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+            await ctx.channel.send('Наступила Ночь, чат заблокирован на 3 минуты, просыпаются мафия и комиссар') #Первая ночь
+            time_night2.append('Ночь1')
+            for member in members:
+                if member in players:
+                    await member.add_roles(role)
+            time.sleep(180)
+            if len(players2)==3 and len(commissioner2)==0: #Мафия убила комиссара
+                await ctx.channel.send('Ночью был убит комиссар, наступает день начинайте голосвать')
+                time_night2.remove('Ночь1')
+                time_day2.append('День1')
+                for member in members:
+                    if member in players:
+                        await member.remove_roles(role)
+                to_kill2.remove([0],[1])
+                limit_use4.remove([0])
+                time.sleep(120)
+                if len(players2)==2 and len(village2)==1:
+                    await ctx.channel.send('Вы посадили последнего мирного жителя, мафия выйграла')
+                    await ctx.channel.send(list(players2))
+                    await ctx.channel.send(len(players2) + ' человек осталось')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                elif len(players2)==2 and len(mafia2)==0:
+                    await ctx.channel.send('Вы посадили мафиозника, мирные выйграли!')
+                    await ctx.channel.send(list(players2))
+                    await ctx.channel.send(len(players2) + ' человек осталось')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                else: #Игроки не согласовались
+                    await ctx.channel.send('''```
+                    Игроки не согласовались, игра окончена```''')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+            elif len(players2)==3 and len(village2)==1: #Мафия убила жителя
+                await ctx.channel.send('Ночью был убит мирный житель, наступает день начинайте голосвать')
+                time_night2.remove('Ночь1')
+                time_day2.append('День1')
+                for member in members:
+                    if member in players:
+                        await member.remove_roles(role)
+                to_kill2.remove([0],[1])
+                limit_use4.remove([0])
+                time.sleep(120)
+                if len(players2)==2 and len(village)==0: #Посадили мирного
+                    await ctx.channel.send('Вы посадили последнего мирного жителя, мафия выйграла')
+                    await ctx.channel.send(list(players2))
+                    await ctx.channel.send(len(players2) + ' человек осталось')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                elif len(players)==2 and len(commissioner2)==0: #Посадили комиссара
+                    await ctx.channel.send('Вы посадили последнего мирного жителя, мафия выйграла')
+                    await ctx.channel.send(list(players2))
+                    await ctx.channel.send(len(players2) + ' человек осталось')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                elif len(players2)==2 and len(mafia2)==0: #Посадили мафиози
+                    await ctx.channel.send('Вы посадили мафиозника, мирные выйграли!')
+                    await ctx.channel.send(list(players2))
+                    await ctx.channel.send(len(players2) + ' человек осталось')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                else: #Игроки не согласовались
+                    await ctx.channel.send('''```
+                    Игроки не согласовались, игра окончена```''')
+                    for member in members:
+                        if member in recieved2 or member in players2:
+                            if member in players2:
+                                players2.remove(member)
+                            elif member in recieved2:
+                                recieved2.remove(member)
+                            if member in mafia2:
+                                mafia2.remove(member)
+                                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in vote2:
+                                    vote2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                            elif member in commissioner2:
+                                commissioner2.remove(member)
+                                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if member in limit_use2:
+                                    limit_use4.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+                            elif member in village2:
+                                village2.remove(member)
+                                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                                for rolesm in member.roles:
+                                    if rolesm == role:
+                                        await member.remove_roles(role)
+                                if member in to_kill:
+                                    to_kill2.remove(member)
+                                if len(time_night2)==1:
+                                    time_night2.remove([0])
+                                elif len(time_day2)==1:
+                                    time_day2.remove([0])
+                                if member in vote2:
+                                    vote2.remove(member)
+            else: #мафия не согласовалась
+                await ctx.channel.send('''```
+                Мафия никого не выбрала, игра окончена```''')
+                for member in members:
+                    if member in recieved2 or member in players2:
+                        if member in players2:
+                            players2.remove(member)
+                        elif member in recieved2:
+                            recieved2.remove(member)
+                        if member in mafia2:
+                            mafia2.remove(member)
+                            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                            await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                            for rolesm in member.roles:
+                                if rolesm == role:
+                                    await member.remove_roles(role)
+                            if member in vote2:
+                                vote2.remove(member)
+                            if len(time_night2)==1:
+                                time_night2.remove([0])
+                            elif len(time_day2)==1:
+                                time_day2.remove([0])
+                        elif member in commissioner2:
+                            commissioner2.remove(member)
+                            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                            await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                            for rolesm in member.roles:
+                                if rolesm == role:
+                                    await member.remove_roles(role)
+                            if member in to_kill:
+                                to_kill2.remove(member)
+                            if member in limit_use2:
+                                limit_use4.remove(member)
+                            if len(time_night2)==1:
+                                time_night2.remove([0])
+                            elif len(time_day2)==1:
+                                time_day2.remove([0])
+                            if member in vote2:
+                                vote2.remove(member)
+                        elif member in village2:
+                            village2.remove(member)
+                            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                            for rolesm in member.roles:
+                                if rolesm == role:
+                                    await member.remove_roles(role)
+                            if member in to_kill:
+                                to_kill2.remove(member)
+                            if len(time_night2)==1:
+                                time_night2.remove([0])
+                            elif len(time_day2)==1:
+                                time_day2.remove([0])
+                            if member in vote2:
+                                vote2.remove(member)
+        else:
+            await ctx.channel.send('Кто-то кого вы вписали не получил роль либо недостаточно игроков для начала игры')
+ 
 @client.command(pass_context = True)
 
 async def kill(ctx,member:discord.Member):
@@ -3364,6 +3897,31 @@ async def kill(ctx,member:discord.Member):
         await ctx.send('Такой человек вне игры; вы не мафия; вы голосуете за вашего союзника; ещё не ночь; вы пытаетесь убить ещё людей')
 
 @client.command(pass_context = True)
+async def quickkill(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    ctx.channel.send('Прежде чем убивать, согласуйтесь!')
+    author = ctx.message.author
+    if member in players2 and author in mafia2 and member not in mafia2 and len(time_night2)==1 and len(to_kill2)<1 and author in players2:
+        to_kill2.append(discord.Member)
+        await ctx.channel.send('Вы успешно проголосовали!')
+        if len(to_kill2)==1:
+            players2.remove(member)
+            recieved2.remove(member)
+            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+            for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role) 
+            if member in commissioner2:
+                commissioner2.remove(member)
+                for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role)
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+    else:
+        await ctx.send('Такой человек вне игры; вы не мафия; вы голосуете за cебя; ещё не ночь; вы пытаетесь убить ещё людей; вы вне игры')
+
+@client.command(pass_context = True)
 
 async def unkill(ctx):
     #Переголосовать за уб-во(мафия)
@@ -3384,6 +3942,21 @@ async def define_member(ctx,member:discord.Member):
         if member in mafia:
             await ctx.channel.send('Это мафия')
         elif member in commissioner:
+            await ctx.channel.send('Нельзя проверить себя!')
+        else:
+            await ctx.channel.send('Это мирный житель')
+    else:
+        await ctx.channel.send('Вы не комиссар; такого человека нет; вы пытаетесь проверить более 1 игрока; сейчас не ночь')
+
+@client.command(pass_context = True)
+async def define_member2(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    author = ctx.message.author
+    if author in commissioner2 and author in players2 and member in players2 and limit_use4.count(author) < 1 and len(time_night2)==1:
+        limit_use4.append(author)
+        if member in mafia2:
+            await ctx.channel.send('Это мафия')
+        elif member in commissioner2:
             await ctx.channel.send('Нельзя проверить себя!')
         else:
             await ctx.channel.send('Это мирный житель')
@@ -3489,6 +4062,27 @@ async def vote_member(ctx,member:discord.Member):
         ctx.channel.send('Вы вне игры; данный игрок вне игры; сейчас нельзя голосовать; нельзя голосовать за себя; недостаточно игроков для голосования; жителей - 0 или комиссаров - 0')
 
 @client.command(pass_context = True)
+async def vote_member2(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    if author in players2 and member in players2 and len(time_day2)==1 and author != member and len(vote2) <3 and len(village2) != 0 or len(commissioner2) !=0:
+        vote2.append(member)
+        if vote2.count(member) >=2:
+            if member in players2:
+                players2.remove(member)
+            elif member in recieved2:
+                recieved2.remove(member)      
+            if member in mafia2:
+                mafia2.remove(member)
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+            elif member in commissioner2:
+                commissioner.remove(member)
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+    else:
+        ctx.channel.send('Вы вне игры; данный игрок вне игры; сейчас нельзя голосовать; нельзя голосовать за себя; недостаточно игроков для голосования; жителей - 0 или комиссаров - 0')
+@client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
 async def end(ctx,members:commands.Greedy[discord.Member]):
     await ctx.channel.purge(limit=1)
@@ -3550,6 +4144,66 @@ async def end(ctx,members:commands.Greedy[discord.Member]):
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
+async def end2(ctx,members:commands.Greedy[discord.Member]):
+    await ctx.channel.purge(limit=1)
+    for member in members:
+        if member in recieved2 or member in players2:
+            if member in players2:
+                players2.remove(member)
+            elif member in recieved2:
+                recieved2.remove(member)
+            if member in mafia2:
+                mafia2.remove(member)
+                channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+                await channel1.set_permissions(member, read_messages=False, send_messages=False)
+                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role)
+                if member in vote2:
+                    vote2.remove(member)
+                if len(time_night2)==1:
+                    time_night2.remove([0])
+                elif len(time_day2)==1:
+                    time_day2.remove([0])
+            elif member in commissioner2:
+                commissioner2.remove(member)
+                channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+                await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role)
+                if member in to_kill2:
+                    to_kill2.remove(member)
+                if member in limit_use4:
+                    limit_use4.remove(member)
+                if len(time_night2)==1:
+                    time_night2.remove([0])
+                elif len(time_day2)==1:
+                    time_day2.remove([0])
+                if member in vote2:
+                    vote2.remove(member)
+            elif member in village2:
+                village2.remove(member)
+                role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+                for rolesm in member.roles:
+                    if rolesm == role:
+                        await member.remove_roles(role)
+                if member in to_kill2:
+                    to_kill2.remove(member)
+                if len(time_night2)==1:
+                    time_night2.remove([0])
+                elif len(time_day2)==1:
+                    time_day2.remove([0])
+                if member in vote2:
+                    vote2.remove(member)
+            await ctx.channel.send('Игра успешно остановлена!(Стёрты все переменные)')
+        else:
+            await ctx.channel.send('Кто-то кого вы вписали вне игры либо не получил роль!')
+
+@client.command(pass_context = True)
+@commands.has_permissions(administrator=True)
 async def del_member(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
     if member in recieved or member in players:
@@ -3588,6 +4242,49 @@ async def del_member(ctx,member:discord.Member):
                     await member.remove_roles(role)
             if member in vote:
                 vote.remove(member)
+    else:
+        await ctx.channel.send('Кто-то кого вы вписали вне игры и не получил роль!')
+
+@client.command(pass_context = True)
+@commands.has_permissions(administrator=True)
+async def del_member2(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    if member in recieved2 or member in players2:
+        if member in players2:
+            players2.remove(member)
+        elif member in recieved2:
+            recieved2.remove(member)
+        if member in mafia2:
+            mafia2.remove(member)  
+            channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
+            await channel1.set_permissions(member, read_messages=False, send_messages=False)
+            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+            if member in vote2:
+                vote2.remove(member)
+            for rolesm in member.roles:
+                if rolesm == role:
+                    await member.remove_roles(role)
+        elif member in commissioner2:
+            commissioner2.remove(member)
+            channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
+            await channel2.set_permissions(member, read_messages=False, send_messages=False)
+            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+            if member in to_kill2:
+                to_kill2.remove(member)
+            if member in limit_use4:
+                limit_use4.remove(member)
+            if member in vote2:
+                vote2.remove(member)
+        elif member in village2:
+            village2.remove(member)
+            if member in to_kill2:
+                to_kill2.remove(member)
+            role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
+            for rolesm in member.roles:
+                if rolesm == role:
+                    await member.remove_roles(role)
+            if member in vote2:
+                vote2.remove(member)
     else:
         await ctx.channel.send('Кто-то кого вы вписали вне игры и не получил роль!')
 
