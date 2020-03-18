@@ -712,9 +712,9 @@ async def clear_guess(ctx):
 @commands.has_role('🤔Ведущий "Угадай-ка"')
 async def del_guess(ctx, arg):
     await ctx.channel.purge(limit=1)
-    if arg in guess:
-        guess.remove(arg)
-        await ctx.channel.send('Вы успешно удалили {}'.format(arg))
+    if arg.lower() in guess:
+        guess.remove(arg.lower())
+        await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
     else:
         await ctx.channel.send('Данная загадка вне списка')
 @client.event
