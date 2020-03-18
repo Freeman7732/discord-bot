@@ -719,13 +719,10 @@ async def del_guess(ctx, arg):
 async def on_message(message):
     await client.process_commands(message)
     msg = message.content.lower()
-    author = ctx.message.author
     if msg in guess:
-        await ctx.channel.send('{} - первый победитель'.format(author.message))
-    else:
-        return
-@client.command(pass_context = True)
+        await message.channel.send('{} - первый победитель'.format(message.author.name))
 
+@client.command
 async def rules(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Mafia rules', colour=discord.Color.red(), description='Тык по ссылке', url='https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%84%D0%B8%D1%8F_(%D0%B8%D0%B3%D1%80%D0%B0)')
