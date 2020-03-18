@@ -695,21 +695,23 @@ guess = []
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
 async def set_guess(ctx, arg):
+    await ctx.channel.purge(limit=1)
     if len(guess)<15:
-        arg.lower()
-        guess.append(arg)
-        await ctx.channel.send(list(guess) + ' - ваши текущие загадки')
+        guess.append(arg.lower())
+        await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
     else:
         await ctx.channel.send('Слишком много загадок!')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
 async def clear_guess(ctx):
+    await ctx.channel.purge(limit=1)
     for i in guess:
         guess.remove(i)
     await ctx.channel.send('Список успешно стёрт')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
 async def del_guess(ctx, arg):
+    await ctx.channel.purge(limit=1)
     if arg in guess:
         guess.remove(arg)
         await ctx.channel.send('Вы успешно удалили {}'.format(arg))
