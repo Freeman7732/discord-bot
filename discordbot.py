@@ -100,12 +100,12 @@ async def quickenter(ctx,member:discord.Member):
         recieved2.append(author)
         await ctx.channel.send('{0} добавлен(-а) в быструю игру'.format(author.mention))
         if random.choice(roles_mafia) == 'Мафия' and len(mafia2) < 1:
-            mafia.append(author)
+            mafia2.append(author)
             channel1=discord.utils.get(client.get_all_channels(), name='🦹mafia3')
             await channel1.set_permissions(member, read_messages=True, send_messages=True)
             await ctx.author.send('Ваша роль - Мафия, никому не раскрывайте её!(Вам открывается доступ к каналу 🦹mafia3)')
         elif random.choice(roles_mafia) == 'Комиссар' and len(commissioner2) < 1:
-            commissioner.append(author)
+            commissioner2.append(author)
             channel2=discord.utils.get(client.get_all_channels(), name='🕵mafia4')
             await channel2.set_permissions(member, read_messages=True, send_messages=True)
             await ctx.author.send('Ваша роль - Комиссар, никому не раскрывайте её!(Вам открывается доступ к каналу 🕵mafia4)')
