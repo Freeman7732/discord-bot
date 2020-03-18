@@ -892,6 +892,105 @@ async def get_winner3(ctx):
     else:
         await ctx.channel.send('Недостаточно оснований для получения списка победителей')
 
+@client.command
+@commands.has_role('🤕Ведущий "Заражения"')
+async def end3(ctx):
+    if len(infected)==0 or len(infected)==5:
+        if len(infected)==0:
+            for member in cclass:
+                if member in healthy:
+                    cclass.remove(member)
+                    healthy.remove(member)
+                    await ctx.channel.send('Мирный успешно стёрт')
+                elif member in doctor:
+                    cclass.remove(member)
+                    doctor.remove(member)
+                    channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
+                    await channel3.set_permissions(member, read_messages=False, send_messages=False)
+                    await ctx.member.send('Доктор успешно стёрт')
+                elif member in military:
+                    cclass.remove(member)
+                    military.remove(member)
+                    channel4=discord.utils.get(client.get_all_channels(), name='💂military')
+                    await channel4.set_permissions(member, read_messages=False, send_messages=False)
+                    await ctx.member.send('Доктор успешно стёрт')
+        elif len(infected)==5:
+            for member in infected:
+                if member in cclass:
+                    cclass.remove(member)
+                    infected.remove(member)
+                    channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
+                    await channel2.set_permissions(member, read_messages=False, send_messages=False)
+                    await ctx.channel.send('Заражённый успешно стёрт')
+                    if member in easy:
+                        easy.remove(member)
+                    elif member in impossible:
+                        impossible.remove(member)
+    else:
+        await ctx.channel.send('Победитель ещё не опознан!')
+
+@client.command
+@commands.has_permissions(administrator=True)
+async def forciblyend(ctx):
+    for member in cclass:
+        if member in healthy:
+            cclass.remove(member)
+            healthy.remove(member)
+            await ctx.channel.send('Мирный успешно стёрт')
+        elif member in doctor:
+            cclass.remove(member)
+            doctor.remove(member)
+            channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
+            await channel3.set_permissions(member, read_messages=False, send_messages=False)
+            await ctx.member.send('Доктор успешно стёрт')
+        elif member in military:
+            cclass.remove(member)
+            military.remove(member)
+            channel4=discord.utils.get(client.get_all_channels(), name='💂military')
+            await channel4.set_permissions(member, read_messages=False, send_messages=False)
+            await ctx.member.send('Доктор успешно стёрт')
+        elif member in infected:
+            cclass.remove(member)
+            infected.remove(member)
+            channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
+            await channel2.set_permissions(member, read_messages=False, send_messages=False)
+            await ctx.channel.send('Заражённый успешно стёрт')
+            if member in easy:
+                easy.remove(member)
+            elif member in impossible:
+                impossible.remove(member)
+
+@client.command
+@commands.has_permissions(administrator=True)
+async def forciblydel(ctx,member:discord.Member):
+    if member in healthy:
+        cclass.remove(member)
+        healthy.remove(member)
+        await ctx.channel.send('Мирный успешно стёрт')
+    elif member in doctor:
+        cclass.remove(member)
+        doctor.remove(member)
+        channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
+        await channel3.set_permissions(member, read_messages=False, send_messages=False)
+        await ctx.member.send('Доктор успешно стёрт')
+    elif member in military:
+        cclass.remove(member)
+        military.remove(member)
+        channel4=discord.utils.get(client.get_all_channels(), name='💂military')
+        await channel4.set_permissions(member, read_messages=False, send_messages=False)
+        await ctx.member.send('Доктор успешно стёрт')
+    elif member in infected:
+        cclass.remove(member)
+        infected.remove(member)
+        channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
+        await channel2.set_permissions(member, read_messages=False, send_messages=False)
+        await ctx.channel.send('Заражённый успешно стёрт')
+        if member in easy:
+            easy.remove(member)
+        elif member in impossible:
+            impossible.remove(member)
+    else:
+        await ctx.channel.send('Вы пытаетесь удалить игрока вне игры')
 
 @client.command
 async def rules(ctx):
@@ -910,6 +1009,14 @@ async def invite(ctx):
     emb = discord.Embed(title='Invite', colour=discord.Color.blue(), url='https://discordapp.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
+
+test_game=[]
+@client.command
+@commands.has_permissions(administrator=True)
+async def reaction_checker(ctx):
+    await ctx.channel.purge(limit=1)
+    await ctx.channel.send('Тестовое сообщение, нажите реакцию ниже чтобы получить роль или войти в игру')
+
 
 token = os.environ.get('BOT_TOKEN')
 client.run(token)
