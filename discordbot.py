@@ -741,7 +741,7 @@ impossible=[]
 doctor=[]
 military=[]
 
-@client.command
+@client.command()
 async def put(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
@@ -775,7 +775,7 @@ async def put(ctx,member:discord.Member):
     else:
         await ctx.channel.send('Игра переполнена; вы упомянули не себя; вы уже зашли в игру')
 
-@client.command
+@client.command()
 async def infect(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
@@ -787,7 +787,7 @@ async def infect(ctx,member:discord.Member):
                 easy.append(author)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=True, send_messages=True)
-                await ctx.member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
+                await member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
                 await ctx.channel.send('Вы заразили {} неизлечимой болезнью'.format(member.mention))
             elif member in doctor:
                 doctor.remove(member)
@@ -795,7 +795,7 @@ async def infect(ctx,member:discord.Member):
                 easy.append(author)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=True, send_messages=True)
-                await ctx.member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
+                await member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
                 await ctx.channel.send('Вы заразили {} неизлечимой болезнью'.format(member.mention))
             elif member in military:
                 military.remove(member)
@@ -803,7 +803,7 @@ async def infect(ctx,member:discord.Member):
                 easy.append(author)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=True, send_messages=True)
-                await ctx.member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
+                await member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
                 await ctx.channel.send('Вы заразили {} неизлечимой болезнью'.format(member.mention))
         if author in impossible:
             if member in healthy:
@@ -812,7 +812,7 @@ async def infect(ctx,member:discord.Member):
                 impossible.append(author)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=True, send_messages=True)
-                await ctx.member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
+                await member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
                 await ctx.channel.send('Вы заразили {} неизлечимой болезнью'.format(member.mention))
             elif member in doctor:
                 doctor.remove(member)
@@ -820,7 +820,7 @@ async def infect(ctx,member:discord.Member):
                 impossible.append(author)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=True, send_messages=True)
-                await ctx.member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
+                await member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
                 await ctx.channel.send('Вы заразили {} неизлечимой болезнью'.format(member.mention))
             elif member in military:
                 military.remove(member)
@@ -828,12 +828,12 @@ async def infect(ctx,member:discord.Member):
                 impossible.append(author)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=True, send_messages=True)
-                await ctx.member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
+                await member.send('Вас заразили неизлечимой болезнью!(Вам открывается доступ к каналу 🧟♂infected)')
                 await ctx.channel.send('Вы заразили {} неизлечимой болезнью'.format(member.mention))
     else:
         await ctx.channel.send('Вы не заражённый; данный игрок вне игры; вы не можете заразить себя')
 
-@client.command
+@client.command()
 async def uninfect(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
@@ -842,12 +842,12 @@ async def uninfect(ctx,member:discord.Member):
         healthy.append(member)
         channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
         await channel2.set_permissions(member, read_messages=False, send_messages=False)
-        await ctx.member.send('Вас излечили от болезни, вам закрыт канал 🧟♂infected')
+        await member.send('Вас излечили от болезни, вам закрыт канал 🧟♂infected')
         await ctx.channel.send('Вы излечили {}'.format(member.mention))
     else:
         await ctx.channel.send('Вы не доктор; человек вне игры; вы не можете лечить себя; вы не можете лечить здоровых; вы не можете излечить неизлечимых')
 
-@client.command
+@client.command()
 async def destroy(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
@@ -862,37 +862,37 @@ async def destroy(ctx,member:discord.Member):
                 easy.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=False, send_messages=False)
-                await ctx.member.send('Вас убили, вам закрыт канал 🧟♂infected')
+                await member.send('Вас убили, вам закрыт канал 🧟♂infected')
                 await ctx.channel.send('Вы убили излечимого {}'.format(member.mention))
             elif member in impossible:
                 infected.remove(member)
                 impossible.remove(member)
                 channel2=discord.utils.get(client.get_all_channels(), name='🧟♂infected')
                 await channel2.set_permissions(member, read_messages=False, send_messages=False)
-                await ctx.member.send('Вас убили, вам закрыт канал 🧟♂infected')
+                await member.send('Вас убили, вам закрыт канал 🧟♂infected')
                 await ctx.channel.send('Вы убили неизлечимого {}'.format(member.mention))
         elif member in doctor:
             cclass.remove(member)
             doctor.remove(member)
             channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
             await channel3.set_permissions(member, read_messages=False, send_messages=False)
-            await ctx.member.send('Вас убил военный(Вам закрывается доступ к каналу 👨⚕doctor)')
+            await member.send('Вас убил военный(Вам закрывается доступ к каналу 👨⚕doctor)')
             await ctx.channel.send('Вы убили доктора {}'.format(member.mention))
     else:
         await ctx.channel.send('Вы не военный; человек вне игры; вы не можете убить себя')
 
-@client.command
+@client.command()
 async def get_winner3(ctx):
     if len(infected)==0:
-        await ctx.channel.send(str(list(cclass)+' - список победителей' + str(len(cclass))) + ' - число участников')
-        await ctx.channel.send('Победили не заражённые!')
+        await ctx.channel.send(str(list(cclass)+' - список победителей'))
+        await ctx.channel.send('Победили мирные')
     elif len(infected)==5 or len(military)==0 and len(doctor)==0:
         await ctx.channel.send(str(list(infected))+' - список победителей')
         await ctx.channel.send('Победили заражённые')
     else:
         await ctx.channel.send('Недостаточно оснований для получения списка победителей')
 
-@client.command
+@client.command()
 @commands.has_role('🤕Ведущий "Заражения"')
 async def end3(ctx):
     if len(infected)==0 or len(infected)==5:
@@ -907,13 +907,13 @@ async def end3(ctx):
                     doctor.remove(member)
                     channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
                     await channel3.set_permissions(member, read_messages=False, send_messages=False)
-                    await ctx.member.send('Доктор успешно стёрт')
+                    await member.send('Доктор успешно стёрт')
                 elif member in military:
                     cclass.remove(member)
                     military.remove(member)
                     channel4=discord.utils.get(client.get_all_channels(), name='💂military')
                     await channel4.set_permissions(member, read_messages=False, send_messages=False)
-                    await ctx.member.send('Доктор успешно стёрт')
+                    await member.send('Доктор успешно стёрт')
         elif len(infected)==5:
             for member in infected:
                 if member in cclass:
@@ -929,7 +929,7 @@ async def end3(ctx):
     else:
         await ctx.channel.send('Победитель ещё не опознан!')
 
-@client.command
+@client.command()
 @commands.has_permissions(administrator=True)
 async def forciblyend(ctx):
     for member in cclass:
@@ -942,13 +942,13 @@ async def forciblyend(ctx):
             doctor.remove(member)
             channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
             await channel3.set_permissions(member, read_messages=False, send_messages=False)
-            await ctx.member.send('Доктор успешно стёрт')
+            await member.send('Доктор успешно стёрт')
         elif member in military:
             cclass.remove(member)
             military.remove(member)
             channel4=discord.utils.get(client.get_all_channels(), name='💂military')
             await channel4.set_permissions(member, read_messages=False, send_messages=False)
-            await ctx.member.send('Доктор успешно стёрт')
+            await member.send('Доктор успешно стёрт')
         elif member in infected:
             cclass.remove(member)
             infected.remove(member)
@@ -960,7 +960,7 @@ async def forciblyend(ctx):
             elif member in impossible:
                 impossible.remove(member)
 
-@client.command
+@client.command()
 @commands.has_permissions(administrator=True)
 async def forciblydel(ctx,member:discord.Member):
     if member in healthy:
@@ -972,13 +972,13 @@ async def forciblydel(ctx,member:discord.Member):
         doctor.remove(member)
         channel3=discord.utils.get(client.get_all_channels(), name='👨⚕doctor')
         await channel3.set_permissions(member, read_messages=False, send_messages=False)
-        await ctx.member.send('Доктор успешно стёрт')
+        await member.send('Доктор успешно стёрт')
     elif member in military:
         cclass.remove(member)
         military.remove(member)
         channel4=discord.utils.get(client.get_all_channels(), name='💂military')
         await channel4.set_permissions(member, read_messages=False, send_messages=False)
-        await ctx.member.send('Доктор успешно стёрт')
+        await member.send('Доктор успешно стёрт')
     elif member in infected:
         cclass.remove(member)
         infected.remove(member)
@@ -992,7 +992,7 @@ async def forciblydel(ctx,member:discord.Member):
     else:
         await ctx.channel.send('Вы пытаетесь удалить игрока вне игры')
 
-@client.command
+@client.command()
 async def rules(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Mafia rules', colour=discord.Color.red(), description='Тык по ссылке', url='https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%84%D0%B8%D1%8F_(%D0%B8%D0%B3%D1%80%D0%B0)')
@@ -1011,12 +1011,12 @@ async def invite(ctx):
     await ctx.send(embed=emb)
 
 test_game=[]
-@client.command
+@client.command()
 @commands.has_permissions(administrator=True)
 async def reaction_checker(ctx):
     await ctx.channel.purge(limit=1)
     await ctx.channel.send('Тестовое сообщение, нажите реакцию ниже чтобы получить роль или войти в игру')
 
 
-token = os.environ.get('BOT_TOKEN')
+token = 'NjgyNDg0NDY3MjcyOTA4ODA5.XnJL5Q.KUyC_V3gwS-ssfRZCX_efE6D6WM'
 client.run(token)
