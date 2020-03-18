@@ -1016,7 +1016,8 @@ test_game=[]
 async def reaction_checker(ctx):
     await ctx.channel.purge(limit=1)
     await ctx.channel.send('Тестовое сообщение, нажите реакцию ниже чтобы получить роль или войти в игру')
-
+    emoji = '✅'
+    message.add_reaction(emoji)
 
 token = os.environ.get('BOT_TOKEN')
 client.run(token)
