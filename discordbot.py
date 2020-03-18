@@ -186,7 +186,7 @@ async def quicknight(ctx):
     await ctx.channel.purge(limit=1)
     if len(mafia2)!=0 and len(village2)!=0:
         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
-        for member in recieved:
+        for member in recieved2:
             for roles in member.roles:
                 if roles == role:
                     member.add_roles(role)
@@ -201,7 +201,7 @@ async def quickday(ctx):
     await ctx.channel.purge(limit=1)
     if len(mafia2)!=0 and len(village2)!=0 and len(time_night2)==1:
         role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
-        for member in recieved:
+        for member in recieved2:
             for roles in member.roles:
                 if roles == role:
                     member.remove_roles(role)
@@ -269,7 +269,8 @@ async def quickkill(ctx,member:discord.Member):
             role = discord.utils.get(ctx.message.guild.roles, name='mafiamute')
             for rolesm in member.roles:
                     if rolesm == role:
-                        await member.remove_roles(role) 
+                        await member.remove_roles(role)
+            await ctx.channel.send('Вы успешно проголосовали!')
             if member in commissioner2:
                 commissioner2.remove(member)
                 for rolesm in member.roles:
@@ -451,17 +452,17 @@ async def vote_member2(ctx,member:discord.Member):
         if vote2.count(member) >=2:
             if member in recieved2:
                 recieved2.remove(member)      
-                if member in mafia:
+                if member in mafia2:
                     mafia.remove(member)
-                    channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia1')
+                    channel1=discord.utils.get(client.get_all_channels(),  name='🦹mafia3')
                     await channel1.set_permissions(member, read_messages=False, send_messages=False)
                     await ctx.channel.send('Вы посадили мафиози')
-                elif member in commissioner:
+                elif member in commissioner2:
                     commissioner.remove(member)
-                    channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia2')
+                    channel2=discord.utils.get(client.get_all_channels(),  name='🕵mafia4')
                     await channel2.set_permissions(member, read_messages=False, send_messages=False)
                     await ctx.channel.send('Вы посадили коммисара')
-                elif member in village:
+                elif member in village2:
                     village.remove(member)
                     await ctx.channel.send('Вы посадили мирного')
     else:
