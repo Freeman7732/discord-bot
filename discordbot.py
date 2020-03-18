@@ -1018,5 +1018,5 @@ async def reaction_checker(ctx):
     await ctx.channel.send('Тестовое сообщение, нажите реакцию ниже чтобы получить роль или войти в игру')
 
 
-token = 'NjgyNDg0NDY3MjcyOTA4ODA5.XnJL5Q.KUyC_V3gwS-ssfRZCX_efE6D6WM'
+token = os.environ.get('BOT_TOKEN')
 client.run(token)
