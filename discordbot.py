@@ -126,6 +126,14 @@ async def turnO(ctx,move=None):
     else:
         await ctx.channe.send('Вы не второй игрок')
 
+@client.command()
+@commands.has_role('👱🏿Ведущий "Крестики-нолики"')
+async def end(ctx):
+    if len(player1)==1 and len(player2)==1:
+        player1.remove([0])
+        player2.remove([0])
+        await ctx.channel.send('Играющие удалены!')
+
 @client.event
 async def on_message(message):
     await client.process_commands(message)
