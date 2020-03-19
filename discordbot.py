@@ -166,6 +166,14 @@ async def invite(ctx):
     emb = discord.Embed(title='Invite', colour=discord.Color.blue(), url='https://discordapp.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
+
+@client.command(pass_context = True)
+@commands.has_permissions(administrator=True)
+async def news(ctx, new):
+    channel1=discord.utils.get(client.get_all_channels(), id=655077295241035776)
+    emb = discord.Embed(title='@everyone', colour=discord.Color.red(), description=new)
+    await channel1.send(embed=emb)
+
 ROLES={
     '🐍':661254521393250363,
     '🤔':670337311602638914,
@@ -224,5 +232,5 @@ async def on_raw_reaction_remove(payload):
         role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
         await member.remove_roles(role)
 
-token = os.environ.get('BOT_TOKEN')
+token = 'NjgyNDg0NDY3MjcyOTA4ODA5.XnNVbA.ueOPVFIT578XO7ha6TfdNmZ8-ac'
 client.run(token)
