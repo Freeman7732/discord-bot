@@ -170,6 +170,7 @@ async def invite(ctx):
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
 async def news(ctx, *, new):
+    await ctx.channel.purge(limit=1)
     channel1=discord.utils.get(client.get_all_channels(), id=655077295241035776)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=new)
     await channel1.send(embed=emb)
