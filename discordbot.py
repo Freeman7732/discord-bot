@@ -129,12 +129,15 @@ async def turnO(ctx,move=None):
 @client.command()
 @commands.has_role('👱🏿Ведущий "Крестики-нолики"')
 async def end(ctx):
+    await ctx.channel.purge(limit=1)
     if len(player1)==1 and len(player2)==1:
         for i in player1:
             player1.remove(i)
         for i2 in player2:
             player2.remove(i2)
         await ctx.channel.send('Играющие удалены!')
+    else:
+        await ctx.channel.send('Слишком мало игроков для стирания списка')
 
 @client.event
 async def on_message(message):
