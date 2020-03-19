@@ -169,9 +169,9 @@ async def invite(ctx):
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
-async def news(ctx, new):
+async def news(ctx, *, new):
     channel1=discord.utils.get(client.get_all_channels(), id=655077295241035776)
-    emb = discord.Embed(title='@everyone', colour=discord.Color.red(), description=new)
+    emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=new)
     await channel1.send(embed=emb)
 
 ROLES={
@@ -232,5 +232,5 @@ async def on_raw_reaction_remove(payload):
         role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
         await member.remove_roles(role)
 
-token = 'NjgyNDg0NDY3MjcyOTA4ODA5.XnNVbA.ueOPVFIT578XO7ha6TfdNmZ8-ac'
+token = os.environ.get('BOT_TOKEN')
 client.run(token)
