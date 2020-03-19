@@ -177,9 +177,9 @@ async def news(ctx, *, new):
 
 @client.command()
 @commands.has_role('Staff')
-async def say(ctx, channelid=int, *, arg):
-    channel1=discord.utils.get(client.get_all_channels(), id=channelid)
-    await channel1.send(arg)
+async def say(ctx, channelname=None, *, arg):
+    channel=discord.utils.get(client.get_all_channels(), name=channelname)
+    await channel.send(arg)
 
 ROLES={
     '🐍':661254521393250363,
