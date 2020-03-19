@@ -178,6 +178,7 @@ async def news(ctx, *, new):
 @client.command()
 @commands.has_role('Staff')
 async def say(ctx, channelid=int(), *, arg):
+    await ctx.channel.purge(limit=1)
     channel=discord.utils.get(client.get_all_channels(), id=channelid)
     await channel.send(arg)
 
