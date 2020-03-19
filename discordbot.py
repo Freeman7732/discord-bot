@@ -27,15 +27,14 @@ async def help(ctx):
     emb.add_field(name='{}invite'.format(PREFIX), value='Пригласить бота на сервер')
     await ctx.send(embed=emb)
 #Угадайка
-guess = ['блять']
+guess = []
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def set_guess(ctx, *args):
+async def set_guess(ctx, *, arg):
     await ctx.channel.purge(limit=1)
     if len(guess)<15:
-        for arg in args:
-            guess.append(arg.lower())
-            await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
+        guess.append(arg.lower())
+        await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
     else:
         await ctx.channel.send('Слишком много загадок!')
 @client.command(pass_context = True)
