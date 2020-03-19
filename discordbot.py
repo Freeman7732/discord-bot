@@ -173,9 +173,7 @@ async def news(ctx, *, new):
     await ctx.channel.purge(limit=1)
     channel1=discord.utils.get(client.get_all_channels(), id=655077295241035776)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=new)
-    embed=emb
-    await channel1.send('@everyone')
-    await channel1.send(embed)
+    await channel1.send('@everyone' + str(embed=emb))
 
 ROLES={
     '🐍':661254521393250363,
