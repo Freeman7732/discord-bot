@@ -4,7 +4,7 @@ import time
 import typing
 import config
 import os
-import threading
+from threading import Timer()
 from discord.ext import commands
 PREFIX = 'a'
 
@@ -190,13 +190,14 @@ async def mute(ctx, member:discord.Member, time1=float(), reason=None):
     role=discord.utils.get(ctx.channel.guild.roles, id=655356144965124096)
     await member.add_roles(role)
     sum = time.time()+time1
-    await ctx.channel.send(f'Вы замутили {member.mention} до {time.ctime(sum)}')
+    await ctx.channel.send(f'Вы замутили {member.mention} до {time.ctime(sum)} по причине {reason}')
+    await ctx.member.send(f'Вас замутили до {time.ctime(sum)} по причине {reason}')
     gfg = await member.remove_roles(role)
     gfg2 = await ctx.channel.send(f'{member.mention} был размучен')
-    timer1 = threading.Timer(sum, gfg)
-    timer2 = threading.Timer(sum, gfg2)
-    timer1.start()
-    timer2.start()
+    t1 = Timer(sum, gfg)
+    t2 = Timer(sum, gfg2)
+    t1.start()
+    t2.start()
 
 ROLES={
     '🐍':661254521393250363,
