@@ -193,7 +193,7 @@ async def mute(ctx, member:discord.Member, time1=int(), reason=None):
     for channel in guild.text_channels:
         await channel.set_permissions(Newrole,overwrite=overwrite)
     await member.add_roles(Newrole)
-    await ctx.channel.send(f'Вы замутили {member.mention} на {time.ctime(time1)})
+    await ctx.channel.send(f'Вы замутили {member.mention} на {time.ctime(time1)}')
     gfg = await member.remove_roles(Newrole)
     timer = threading.Timer(time1, gfg)
     timer.start
