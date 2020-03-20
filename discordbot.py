@@ -194,7 +194,7 @@ async def mute(ctx, member:discord.Member, time1=float(), reason=None):
     await member.send(f'Вас замутили до {time.ctime(sum)} по причине {reason}')
     gfg = await member.remove_roles(role)
     gfg2 = await ctx.channel.send(f'{member.mention} был размучен')
-    t1 = Timer(time1, gfg, gfg2)
+    t1 = Timer(sum, gfg, gfg2)
     t1.start()
 
 ROLES={
