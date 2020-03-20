@@ -4,7 +4,6 @@ import time
 import typing
 import config
 import os
-from threading import Timer
 from discord.ext import commands
 PREFIX = 'a'
 
@@ -26,12 +25,21 @@ async def help(ctx):
     emb.add_field(name='{}help'.format(PREFIX), value='Помощь')
     emb.add_field(name='{}rules'.format(PREFIX), value='Правила игры мафия')
     emb.add_field(name='{}invite'.format(PREFIX), value='Пригласить бота на сервер')
+    emb.add_field(name='{}singleguess'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
+    emb.add_field(name='{}multiguess'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
+    emb.add_field(name='{}clearguess'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
+    emb.add_field(name='{}del_guess'.format(PREFIX), value='Удалить одно слово из списка(Доступно ведущему)')
+    emb.add_field(name='{}multidel_guess'.format(PREFIX), value='Удалить фразу из списка(Доступно ведущему)')
+    emb.add_field(name='{}enter'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно ведущему)')
+    emb.add_field(name='{}end'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
+    emb.add_field(name='{}turnX + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
+    emb.add_field(name='{}turnO + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
     await ctx.send(embed=emb)
 #Угадайка
 guess = []
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def set_guess(ctx, *, arg):
+async def singleguess(ctx, *, arg):
     await ctx.channel.purge(limit=1)
     if len(guess)<15:
         guess.append(arg.lower())
@@ -40,7 +48,16 @@ async def set_guess(ctx, *, arg):
         await ctx.channel.send('Слишком много загадок!')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def clear_guess(ctx):
+async def multiguess(ctx, *args):
+    for arg in args:
+        if len(guess)<15:
+            guess.append(arg.lower())
+            await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
+        else:
+            await ctx.channel.send('Слишком много загадок!')
+@client.command(pass_context = True)
+@commands.has_role('🤔Ведущий "Угадай-ка"')
+async def clearguess(ctx):
     await ctx.channel.purge(limit=1)
     for i in guess:
         guess.remove(i)
@@ -54,6 +71,16 @@ async def del_guess(ctx, arg):
         await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
     else:
         await ctx.channel.send('Данная загадка вне списка')
+@client.command(pass_context = True)
+@commands.has_role('🤔Ведущий "Угадай-ка"')
+async def multidel_guess(ctx, *, arg):
+    await ctx.channel.purge(limit=1)
+    if arg.lower() in guess:
+        guess.remove(arg.lower())
+        await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
+    else:
+        await ctx.channel.send('Данная загадка вне списка')
+
 
 #Крестики-нолики
 TheBoard = {'topL':' ', 'topM':' ', 'topR':' ',
@@ -152,10 +179,10 @@ async def on_message(message):
 @client.command()
 async def rules(ctx):
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='', colour=discord.Color.red(), description='Тык по ссылке', url='')
+    emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-    emb.set_image(url='')
-    emb.set_thumbnail(url='')
+    emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
+    emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
     await ctx.send(embed=emb)
  
 
@@ -182,23 +209,6 @@ async def say(ctx, channelid=int(), *, arg):
     await ctx.channel.purge(limit=1)
     channel=discord.utils.get(client.get_all_channels(), id=channelid)
     await channel.send(arg)
-
-@client.command()
-@commands.has_role('Staff')
-async def mute(ctx, member:discord.Member, time1=float(), reason=None):
-    await ctx.channel.purge(limit=1)
-    role=discord.utils.get(ctx.channel.guild.roles, id=655356144965124096)
-    await member.add_roles(role)
-    sum = time.time()+time1
-    help1 = int(time.time())
-    help2 = float(help1)
-    sum2 = help2+time1
-    await ctx.channel.send(f'Вы замутили {member.mention} до {time.ctime(sum)} по причине {reason}')
-    await member.send(f'Вас замутили до {time.ctime(sum)} по причине {reason}')
-    gfg = await member.remove_roles(role)
-    gfg2 = await ctx.channel.send(f'{member.mention} был размучен')
-    t1 = Timer(sum2, gfg, gfg2)
-    t1.start()
 
 ROLES={
     '🐍':661254521393250363,
