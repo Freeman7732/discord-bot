@@ -190,11 +190,14 @@ async def mute(ctx, member:discord.Member, time1=float(), reason=None):
     role=discord.utils.get(ctx.channel.guild.roles, id=655356144965124096)
     await member.add_roles(role)
     sum = time.time()+time1
+    help1 = int(time.time())
+    help2 = float(help1)
+    sum2 = help2+time1
     await ctx.channel.send(f'Вы замутили {member.mention} до {time.ctime(sum)} по причине {reason}')
     await member.send(f'Вас замутили до {time.ctime(sum)} по причине {reason}')
     gfg = await member.remove_roles(role)
     gfg2 = await ctx.channel.send(f'{member.mention} был размучен')
-    t1 = Timer(sum, gfg, gfg2)
+    t1 = Timer(sum2, gfg, gfg2)
     t1.start()
 
 ROLES={
