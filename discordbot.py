@@ -185,7 +185,7 @@ async def say(ctx, channelid=int(), *, arg):
 
 @client.command()
 @commands.has_role('Staff')
-async def mute(ctx, member:discord.Member, time1=int(), reason=None):
+async def mute(ctx, member:discord.Member, time1=float(), reason=None):
     await ctx.channel.purge(limit=1)
     role=discord.utils.get(ctx.channel.guild.roles, id=655356144965124096)
     await member.add_roles(role)
