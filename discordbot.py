@@ -4,6 +4,7 @@ import time
 import typing
 import config
 import os
+import threading
 from discord.ext import commands
 PREFIX = 'a'
 
@@ -168,9 +169,9 @@ async def invite(ctx):
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
-async def news(ctx, *, new):
+async def news(ctx, channelid=int(), *, new):
     await ctx.channel.purge(limit=1)
-    channel1=discord.utils.get(client.get_all_channels(), id=655077295241035776)
+    channel1=discord.utils.get(client.get_all_channels(), id=channelid)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=new)
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
@@ -181,6 +182,21 @@ async def say(ctx, channelid=int(), *, arg):
     await ctx.channel.purge(limit=1)
     channel=discord.utils.get(client.get_all_channels(), id=channelid)
     await channel.send(arg)
+
+@client.command()
+@commands.has_role('Staff')
+async def mute(ctx, member:discord.Member, time1=int(), reason=None):
+    guild=ctx.guild
+    overwrite=discord.PermissionsOverwrite(send_messages=False)
+    Newrole=guild.create_role(name='HCmute')
+    for channel in guild.text_channels:
+        await channel.set_permissions(Newrole,overwrite=overwrite)
+    await member.add_roles(Newrole)
+    await ctx.channel.send(f'Вы замутили {member.mention} на {time.ctime(time1)})
+    gfg = await member.remove_roles(Newrole)
+    timer = threading.Timer(time1, gfg)
+    timer.start
+    await ctx.channel.send(f'{member.mention} был размучен')
 
 ROLES={
     '🐍':661254521393250363,
