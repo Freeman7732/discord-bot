@@ -187,14 +187,10 @@ async def say(ctx, channelid=int(), *, arg):
 @commands.has_role('Staff')
 async def mute(ctx, member:discord.Member, time1=int(), reason=None):
     await ctx.channel.purge(limit=1)
-    guild=ctx.guild
-    overwrite=discord.PermissionsOverwrite(send_messages=False)
-    Newrole=guild.create_role(name='HCmute')
-    for channel in guild.text_channels:
-        await channel.set_permissions(Newrole,overwrite=overwrite)
-    await member.add_roles(Newrole)
+    role=discord.utils.get(ctx.channel.guild.roles, id=655356144965124096)
+    await member.add_roles(role)
     await ctx.channel.send(f'Вы замутили {member.mention} на {time.ctime(time1)}')
-    gfg = await member.remove_roles(Newrole)
+    gfg = await member.remove_roles(role)
     timer = threading.Timer(time1, gfg)
     timer.start
     await ctx.channel.send(f'{member.mention} был размучен')
