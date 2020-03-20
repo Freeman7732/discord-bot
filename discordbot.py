@@ -4,7 +4,7 @@ import time
 import typing
 import config
 import os
-from threading import Timer()
+from threading import Timer
 from discord.ext import commands
 PREFIX = 'a'
 
