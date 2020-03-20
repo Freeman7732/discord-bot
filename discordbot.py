@@ -34,6 +34,7 @@ async def help(ctx):
     emb.add_field(name='{}end'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
     emb.add_field(name='{}turnX + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
     emb.add_field(name='{}turnO + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
+    emb.add_field(name='{}marry'.format(PREFIX), value='Вступить в брак(20000 HCкоинов)')
     await ctx.send(embed=emb)
 #Угадайка
 guess = []
@@ -193,6 +194,12 @@ async def invite(ctx):
     emb = discord.Embed(title='Invite', colour=discord.Color.blue(), url='https://discordapp.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
+
+@client.command(pass_context = True)
+async def marry(ctx,member:discord.Member):
+    author = ctx.message.author
+    await ctx.channel.send(f'!remove-money {author.mention} 20000')
+    await ctx.channel.send(f'{author.mention} вступил в брак с {member.mention}')
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
