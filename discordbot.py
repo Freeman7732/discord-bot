@@ -195,8 +195,8 @@ async def mute(ctx, member:discord.Member, time1=float(), reason=None):
     gfg2 = await ctx.channel.send(f'{member.mention} был размучен')
     timer1 = threading.Timer(time1, gfg)
     timer2 = threading.Timer(time1, gfg2)
-    timer1.start
-    timer2.start
+    timer1.start()
+    timer2.start()
 
 ROLES={
     '🐍':661254521393250363,
