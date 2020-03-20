@@ -186,6 +186,7 @@ async def say(ctx, channelid=int(), *, arg):
 @client.command()
 @commands.has_role('Staff')
 async def mute(ctx, member:discord.Member, time1=int(), reason=None):
+    await ctx.channel.purge(limit=1)
     guild=ctx.guild
     overwrite=discord.PermissionsOverwrite(send_messages=False)
     Newrole=guild.create_role(name='HCmute')
