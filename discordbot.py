@@ -189,7 +189,8 @@ async def mute(ctx, member:discord.Member, time1=int(), reason=None):
     await ctx.channel.purge(limit=1)
     role=discord.utils.get(ctx.channel.guild.roles, id=655356144965124096)
     await member.add_roles(role)
-    await ctx.channel.send(f'Вы замутили {member.mention} на {time.ctime()+time.ctime(time1)}')
+    sum = time.time()+time1
+    await ctx.channel.send(f'Вы замутили {member.mention} до {time.ctime(sum)}')
     gfg = await member.remove_roles(role)
     gfg2 = await ctx.channel.send(f'{member.mention} был размучен')
     timer1 = threading.Timer(time1, gfg)
