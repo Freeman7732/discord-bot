@@ -164,28 +164,28 @@ async def end(ctx):
         if TheBoard['topL']=='X' or TheBoard['topL']=='O':
             TheBoard['topL'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['topM']=='X' or TheBoard['topM']=='O':
+        if TheBoard['topM']=='X' or TheBoard['topM']=='O':
             TheBoard['topM'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['topR']=='X' or TheBoard['topR']=='O':
+        if TheBoard['topR']=='X' or TheBoard['topR']=='O':
             TheBoard['topR'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['midL']=='X' or TheBoard['midL']=='O':
+        if TheBoard['midL']=='X' or TheBoard['midL']=='O':
             TheBoard['midL'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['midM']=='X' or TheBoard['midM']=='O':
+        if TheBoard['midM']=='X' or TheBoard['midM']=='O':
             TheBoard['midM'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['midR']=='X' or TheBoard['midR']=='O':
+        if TheBoard['midR']=='X' or TheBoard['midR']=='O':
             TheBoard['midR'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['lowL']=='X' or TheBoard['lowL']=='O':
+        if TheBoard['lowL']=='X' or TheBoard['lowL']=='O':
             TheBoard['lowL'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['lowM']=='X' or TheBoard['lowM']=='O':
+        if TheBoard['lowM']=='X' or TheBoard['lowM']=='O':
             TheBoard['lowM'] = ' '
             await ctx.channel.send('Ячейка очищена')
-        elif TheBoard['lowR']=='X' or TheBoard['lowR']=='O':
+        if TheBoard['lowR']=='X' or TheBoard['lowR']=='O':
             TheBoard['lowR'] = ' '
             await ctx.channel.send('Ячейка очищена')
     else:
