@@ -119,8 +119,8 @@ async def turnX(ctx,move=None):
                 break
             TheBoard[move] = turn
             emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
-            TheBoard['topL']+TheBoard['topM']+TheBoard['topR']+
-            TheBoard['midL']+TheBoard['midM']+TheBoard['midR']+
+            TheBoard['topL']+TheBoard['topM']+TheBoard['topR']+ '|\n' +
+            TheBoard['midL']+TheBoard['midM']+TheBoard['midR']+ '|\n' +
             TheBoard['lowL']+TheBoard['lowM']+TheBoard['lowR'])
             await ctx.channel.send(embed=emb)
     else:
@@ -141,8 +141,8 @@ async def turnO(ctx,move=None):
                 break
             TheBoard[move] = turn
             emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
-            TheBoard['topL']+TheBoard['topM']+TheBoard['topR']+
-            TheBoard['midL']+TheBoard['midM']+TheBoard['midR']+
+            TheBoard['topL']+TheBoard['topM']+TheBoard['topR']+ '|\n' +
+            TheBoard['midL']+TheBoard['midM']+TheBoard['midR']+ '|\n' +
             TheBoard['lowL']+TheBoard['lowM']+TheBoard['lowR'])
             await ctx.channel.send(embed=emb)
             if turn == 'O':
