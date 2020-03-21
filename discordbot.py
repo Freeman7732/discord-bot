@@ -22,7 +22,7 @@ async def help(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Помощь по командам')
     emb.add_field(name='{}help'.format(PREFIX), value='Помощь')
-    emb.add_field(name='{}rules'.format(PREFIX), value='Правила игры мафия')
+    emb.add_field(name='{}rules'.format(PREFIX), value='Правила игры крестики-нолики')
     emb.add_field(name='{}invite'.format(PREFIX), value='Пригласить бота на сервер')
     emb.add_field(name='{}singleguess'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
     emb.add_field(name='{}multiguess'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
@@ -63,13 +63,14 @@ async def clearguess(ctx):
     await ctx.channel.send('Список успешно стёрт')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def del_guess(ctx, arg):
+async def del_guess(ctx, *args):
     await ctx.channel.purge(limit=1)
-    if arg.lower() in guess:
-        guess.remove(arg.lower())
-        await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
-    else:
-        await ctx.channel.send('Данная загадка вне списка')
+    for arg in args:
+        if arg.lower() in guess:
+            guess.remove(arg.lower())
+            await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
+        else:
+            await ctx.channel.send('Данная загадка вне списка')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
 async def multidel_guess(ctx, *, arg):
