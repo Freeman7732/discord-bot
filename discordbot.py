@@ -161,10 +161,33 @@ async def end(ctx):
         for i2 in player2:
             player2.remove(i2)
         await ctx.channel.send('Играющие удалены!')
-        for move in TheBoard:
-            if TheBoard[move]=='X' or TheBoard[move]=='O':
-                TheBoard[move] = ' '
-                await ctx.channel.send('Ячейка очищена')
+        if TheBoard['topL']=='X' or TheBoard['topL']=='O':
+            TheBoard['topL'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['topM']=='X' or TheBoard['topM']=='O':
+            TheBoard['topM'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['topR']=='X' or TheBoard['topR']=='O':
+            TheBoard['topR'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['midL']=='X' or TheBoard['midL']=='O':
+            TheBoard['midL'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['midM']=='X' or TheBoard['midM']=='O':
+            TheBoard['midM'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['midR']=='X' or TheBoard['midR']=='O':
+            TheBoard['midR'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['lowL']=='X' or TheBoard['lowL']=='O':
+            TheBoard['lowL'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['lowM']=='X' or TheBoard['lowM']=='O':
+            TheBoard['lowM'] = ' '
+            await ctx.channel.send('Ячейка очищена')
+        elif TheBoard['lowR']=='X' or TheBoard['lowR']=='O':
+            TheBoard['lowR'] = ' '
+            await ctx.channel.send('Ячейка очищена')
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
 
