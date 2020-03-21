@@ -82,7 +82,8 @@ async def multidel_guess(ctx, *, arg):
 
 
 #Крестики-нолики
-TheBoard = {'topL':' ', 'topM':' ', 'topR':' ',
+TheBoard = {
+         'topL':' ', 'topM':' ', 'topR':' ',
          'midL':' ', 'midM':' ', 'midR':' ',
          'lowL':' ', 'lowM':' ', 'lowR':' '}
 player1=[]
