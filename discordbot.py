@@ -2,7 +2,6 @@ import discord
 import random
 import time
 import typing
-import config
 import os
 from discord.ext import commands
 PREFIX = 'a'
@@ -34,7 +33,6 @@ async def help(ctx):
     emb.add_field(name='{}end'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
     emb.add_field(name='{}turnX + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
     emb.add_field(name='{}turnO + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
-    emb.add_field(name='{}marry'.format(PREFIX), value='Вступить в брак(20000 HCкоинов)')
     await ctx.send(embed=emb)
 #Угадайка
 guess = []
@@ -118,14 +116,11 @@ async def turnX(ctx,move=None):
                 await ctx.channel.send('Поменяйте ваш ход')
                 break
             TheBoard[move] = turn
-            await ctx.channel.send(
-                '|' + TheBoard['topL'] + '|' + TheBoard['topM'] + '|' + TheBoard['topR'] + '|\n' +
-                '|' + TheBoard['midL'] + '|' + TheBoard['midM'] + '|' + TheBoard['midR'] + '|\n' +
-                '|' + TheBoard['lowL'] + '|' + TheBoard['lowM'] + '|' + TheBoard['lowR'] + '|')
-            if turn == 'X':
-                turn = 'O'
-            else:
-                turn = 'X'
+            emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
+            TheBoard['topL']+TheBoard['topM']+TheBoard['topR']+
+            TheBoard['midL']+TheBoard['midM']+TheBoard['midR']+
+            TheBoard['lowL']+TheBoard['lowM']+TheBoard['lowR'])
+            await ctx.channel.send(embed=emb)
     else:
         await ctx.channel.send('Вы не первый игрок')
 @client.command()
@@ -143,10 +138,11 @@ async def turnO(ctx,move=None):
                 await ctx.channel.send('Поменяйте ваш ход')
                 break
             TheBoard[move] = turn
-            await ctx.channel.send(
-                '|' + TheBoard['topL'] + '|' + TheBoard['topM'] + '|' + TheBoard['topR'] + '|\n' +
-                '|' + TheBoard['midL'] + '|' + TheBoard['midM'] + '|' + TheBoard['midR'] + '|\n' +
-                '|' + TheBoard['lowL'] + '|' + TheBoard['lowM'] + '|' + TheBoard['lowR'] + '|')
+            emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
+            TheBoard['topL']+TheBoard['topM']+TheBoard['topR']+
+            TheBoard['midL']+TheBoard['midM']+TheBoard['midR']+
+            TheBoard['lowL']+TheBoard['lowM']+TheBoard['lowR'])
+            await ctx.channel.send(embed=emb)
             if turn == 'O':
                 turn = 'X'
             else:
@@ -164,6 +160,10 @@ async def end(ctx):
         for i2 in player2:
             player2.remove(i2)
         await ctx.channel.send('Играющие удалены!')
+        for move in TheBoard:
+            if TheBoard[move]=='X' or TheBoard[move]=='O':
+                TheBoard[move] = ' '
+                await ctx.channel.send('Ячейка очищена')
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
 
@@ -194,12 +194,6 @@ async def invite(ctx):
     emb = discord.Embed(title='Invite', colour=discord.Color.blue(), url='https://discordapp.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
-
-@client.command(pass_context = True)
-async def marry(ctx,member:discord.Member):
-    author = ctx.message.author
-    await ctx.channel.send(f'!remove-money {author.mention} 20000')
-    await ctx.channel.send(f'{author.mention} вступил в брак с {member.mention}')
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
