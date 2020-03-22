@@ -209,6 +209,9 @@ async def news(ctx, channelid=int(), *, new):
     await ctx.channel.purge(limit=1)
     channel1=discord.utils.get(client.get_all_channels(), id=channelid)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=new)
+    emb.set_author(name=guild.name, icon_url=emb.Empty)
+    emb.set_thumbnail(url=guild.icon)
+    emb.set_footer(text='Администрация ХК', icon_url='https://images.app.goo.gl/xXKFGqGxZsd1rVXL7')
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
 
