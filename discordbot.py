@@ -263,8 +263,6 @@ async def on_raw_reaction_add(payload):
             elif random.choice(NUM)==2 and len(player2)<1:
                 player2.append(member)
                 await channel.send(str(member.name) + ' - играющий за нолик')
-            else:
-                await channel.send('Игра заполнена')
 
             
 @client.event
