@@ -150,7 +150,7 @@ async def turnO(ctx,move=None):
             else:
                 turn = 'O'
     else:
-        await ctx.channe.send('Вы не второй игрок')
+        await ctx.channel.send('Вы не второй игрок')
 
 @client.command()
 @commands.has_role('👱🏿Ведущий "Крестики-нолики"')
