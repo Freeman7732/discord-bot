@@ -256,7 +256,7 @@ async def on_raw_reaction_add(payload):
         member = discord.utils.get(message.guild.members, id=payload.user_id)
         if payload.user_id == 682484467272908809:
             return
-        elif payload.emoji == '✅':
+        else:
             if random.choice(NUM)==1 and len(player1)<1:
                 player1.append(member)
                 await channel.send(str(member.name) + ' - играющий за крестик')
