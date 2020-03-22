@@ -257,10 +257,10 @@ async def on_raw_reaction_add(payload):
         if payload.user_id == 682484467272908809:
             return
         else:
-            if random.choice(NUM)==1 and len(player1)<1:
+            if random.choice(NUM)==1 and len(player1)<1 and emoji==payload.emoji:
                 player1.append(member)
                 await channel.send(str(member.name) + ' - играющий за крестик')
-            elif random.choice(NUM)==2 and len(player2)<1:
+            elif random.choice(NUM)==2 and len(player2)<1 and emoji==payload.emoji:
                 player2.append(member)
                 await channel.send(str(member.name) + ' - играющий за нолик')
             else:
