@@ -210,7 +210,7 @@ async def news(ctx, channelid=int(), *, new):
     channel1=discord.utils.get(client.get_all_channels(), id=channelid)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=new)
     emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
-    emb.set_thumbnail(url=ctx.guild.icon)
+    emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
     emb.set_footer(text='Администрация ХК', icon_url='https://images.app.goo.gl/xXKFGqGxZsd1rVXL7')
     await channel1.send('@евриван')
     await channel1.send(embed=emb)
