@@ -3,6 +3,7 @@ import random
 import time
 import typing
 import os
+from collections import Counter
 from discord.ext import commands
 PREFIX = 'a'
 
@@ -195,7 +196,7 @@ async def on_message(message):
 async def top(ctx):
     await ctx.channel.purge(limit=1)
     list_d=list(dictionary.items())
-    list_f=sorted(list_d, key=dictionary[0],reverse = True)
+    list_f=Counter(list_d)
     for i in list_f:
         await ctx.channel.send(str(i[0]) + ':' + str(i[1]))
 
