@@ -187,15 +187,15 @@ async def on_message(message):
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
     if message.channel.id == 655071504484270100:
-        authors.append(message.author)
-        dictionary[message.author] = authors.count(message.author)
+        authors.append(message.author.name)
+        dictionary[message.author.name] = authors.count(message.author.name)
     
 @client.command()
 @commands.has_permissions(administrator=True)
 async def top(ctx):
     await ctx.channel.purge(limit=1)
     list_d=list(dictionary.items())
-    list_f=sorted(list_d, key=dictionary[message.author],reverse = True)
+    list_f=sorted(list_d, key=dictionary[ctx.message.author],reverse = True)
     for i in list_f:
         await ctx.channel.send(str(i[0]) + ':' + str(i[1]))
 
