@@ -196,7 +196,7 @@ async def on_message(message):
 async def top(ctx):
     await ctx.channel.purge(limit=1)
     list_d=list(dictionary.items())
-    list_f=sorted(list_f, key=lambda x: -x[1])
+    list_f=sorted(list_d, key=lambda x: -x[1])
     for i in list_f:
         await ctx.channel.send(i[0] + ' : ' + str(i[1]))
 
