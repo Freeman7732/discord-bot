@@ -193,10 +193,11 @@ async def on_message(message):
 @client.command()
 @commands.has_permissions(administrator=True)
 async def top(ctx):
+    await ctx.channel.purge(limit=1)
     list_d=list(dictionary.items())
     list_d.sort(key=lambda i: i[1])
     for i in list_d:
-        await ctx.channel.send(i[0] + ':' + str(i[1]))
+        await ctx.channel.send(str(i[0]) + ':' + str(i[1]))
 
 @client.command()
 async def rules(ctx):
