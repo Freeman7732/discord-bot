@@ -196,7 +196,7 @@ async def top(ctx):
     list_d=list(dictionary.items())
     list_d.sort(key=lambda i: i[1])
     for i in list_d:
-        await ctx.channel.send(i[0], ':', i[1])
+        await ctx.channel.send(i[0] + ':' + i[1])
 
 @client.command()
 async def rules(ctx):
