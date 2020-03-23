@@ -186,7 +186,7 @@ async def on_message(message):
         await message.channel.send('{} - первый победитель'.format(message.author.name))
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
-    if channel.id == 655071504484270100:
+    if message.channel.id == 655071504484270100:
         authors.append(message.author)
         dictionary[message.author] = authors.count(message.author)
     
