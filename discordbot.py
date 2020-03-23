@@ -197,7 +197,7 @@ async def top(ctx):
     await ctx.channel.purge(limit=1)
     list_d=list(dictionary.items())
     list_f=Counter(list_d)
-    await ctx.channel.send(list_f.most_common(3))
+    await ctx.channel.send(list_f.most_common(10))
 
 @client.command()
 async def rules(ctx):
