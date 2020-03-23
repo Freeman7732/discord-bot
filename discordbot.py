@@ -175,6 +175,9 @@ async def end(ctx):
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
 
+dictionary={}
+authors=[]
+
 @client.event
 async def on_message(message):
     await client.process_commands(message)
@@ -183,7 +186,17 @@ async def on_message(message):
         await message.channel.send('{} - первый победитель'.format(message.author.name))
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
+    if channel.id == 655071504484270100:
+        authors.append(message.author)
+        dictionary[message.author] = authors.count(message.author)
     
+@client.command()
+@commands.has_permissions(administrator=True)
+async def top(ctx):
+    list_d=list(dictionary.items())
+    list_d.sort(key=lambda i: i[1])
+    for i in list_d:
+        await ctx.channel.send(i[0], ':', i[1])
 
 @client.command()
 async def rules(ctx):
