@@ -192,7 +192,7 @@ async def on_message(message):
         dictionary[message.author.name] = authors.count(message.author.name)
     
 @client.command()
-@commands.has_permissions(administrator=True)
+@commands.has_role('🔔Event Master')
 async def top(ctx):
     await ctx.channel.purge(limit=1)
     list_d=list(dictionary.items())
