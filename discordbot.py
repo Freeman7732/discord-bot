@@ -215,6 +215,13 @@ async def news(ctx, channelid=int(), *, new):
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
 
+@client.command(pass_context = True)
+@commands.has_permissions(administrator=True)
+
+async def critically(ctx,member:discord.Member):
+    role = discord.utils.get(ctx.message.guild.roles, id=655378122597859339)
+    await member.add_roles(role)
+
 @client.command()
 @commands.has_role('Staff')
 async def say(ctx, channelid=int(), *, arg):
