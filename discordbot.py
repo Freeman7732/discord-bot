@@ -91,7 +91,6 @@ TheBoard = {
 player1=[]
 player2=[]
 
-
 @client.command()
 @commands.has_role('👱🏿Ведущий "Крестики-нолики"')
 async def enter(ctx):
@@ -99,12 +98,25 @@ async def enter(ctx):
     emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
     emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
     emoji = '✅'
-    global message12
     message12 = await ctx.channel.send(embed = emb)
+    id12 = message12.id
     await message12.add_reaction(emoji)
-
-id12 = message12.id
-
+    @client.event
+    async def on_raw_reaction_add(payload):
+        if payload.message_id == id12:
+            channel = client.get_channel(payload.channel_id)
+            message = await channel.fetch_message(payload.message_id)
+            member = discord.utils.get(message.guild.members, id=payload.user_id)
+            if payload.user_id == 682484467272908809:
+                return
+            else:
+                if random.choice(NUM)==1 and len(player1)<1:
+                    player1.append(member)
+                    await channel.send(str(member.name) + ' - играющий за крестик')
+                elif random.choice(NUM)==2 and len(player2)<1:
+                    player2.append(member)
+                    await channel.send(str(member.name) + ' - играющий за нолик')
+    
 @client.command()
 async def turnX(ctx,move=None):
     await ctx.channel.purge(limit=1)
@@ -255,19 +267,6 @@ async def on_raw_reaction_add(payload):
             return
         else:
             await member.add_roles(role)
-    if payload.message_id == id12:
-        channel = client.get_channel(payload.channel_id)
-        message = await channel.fetch_message(payload.message_id)
-        member = discord.utils.get(message.guild.members, id=payload.user_id)
-        if payload.user_id == 682484467272908809:
-            return
-        else:
-            if random.choice(NUM)==1 and len(player1)<1:
-                player1.append(member)
-                await channel.send(str(member.name) + ' - играющий за крестик')
-            elif random.choice(NUM)==2 and len(player2)<1:
-                player2.append(member)
-                await channel.send(str(member.name) + ' - играющий за нолик')
 
             
 @client.event
