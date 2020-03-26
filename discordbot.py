@@ -123,11 +123,11 @@ async def enter(ctx):
             message = await channel.fetch_message(payload.message_id)
             member = discord.utils.get(message.guild.members, id=payload.user_id)
             if member in player1:
-                player1.remove(member)
                 await channel.send(str(player1) + ' - играющий за крестик удалён')
+                player1.remove(member)
             elif member in player2:
-                player2.remove(member)
                 await channel.send(str(player2) + ' - играющий за нолик удалён')
+                player2.remove(member)
     
 @client.command()
 async def turnX(ctx,move=None):
