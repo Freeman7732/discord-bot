@@ -116,6 +116,18 @@ async def enter(ctx):
                 elif random.choice(NUM)==2 and len(player2)<1:
                     player2.append(member)
                     await channel.send(str(member.name) + ' - играющий за нолик')
+    @client.event
+    async def on_raw_reaction_remove(payload):
+        if payload.message_id == id12:
+            channel = client.get_channel(payload.channel_id)
+            message = await channel.fetch_message(payload.message_id)
+            member = discord.utils.get(message.guild.members, id=payload.user_id)
+            if member in player1:
+                player1.remove(member)
+                await channel.send(str(player1) + ' - играющий за крестик удалён')
+            elif member in player2:
+                player2.remove(member)
+                await channel.send(str(player2) + ' - играющий за нолик удалён')
     
 @client.command()
 async def turnX(ctx,move=None):
