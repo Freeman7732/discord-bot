@@ -99,12 +99,11 @@ async def enter(ctx):
     emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
     emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
     emoji = '✅'
+    global message12
     message12 = await ctx.channel.send(embed = emb)
     await message12.add_reaction(emoji)
-    global id12
-    id12 = message12.id
-    
 
+id12 = message12.id
 
 @client.command()
 async def turnX(ctx,move=None):
