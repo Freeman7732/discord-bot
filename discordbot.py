@@ -99,8 +99,10 @@ async def enter(ctx):
     emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
     emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
     emoji = '✅'
-    message = await ctx.channel.send(embed = emb)
-    await message.add_reaction(emoji)
+    message12 = await ctx.channel.send(embed = emb)
+    await message12.add_reaction(emoji)
+    global id12
+    id12 = message12.id
     
 
 
@@ -215,12 +217,6 @@ async def news(ctx, channelid=int(), *, new):
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
 
-@client.command(pass_context = True)
-@commands.has_permissions(administrator=True)
-
-async def critically(ctx,member:discord.Member):
-    role = discord.utils.get(ctx.message.guild.roles, id=655378122597859339)
-    await member.add_roles(role)
 
 @client.command()
 @commands.has_role('Staff')
@@ -260,7 +256,7 @@ async def on_raw_reaction_add(payload):
             return
         else:
             await member.add_roles(role)
-    if payload.channel_id == 689817346847670305:
+    if payload.message_id == id12:
         channel = client.get_channel(payload.channel_id)
         message = await channel.fetch_message(payload.message_id)
         member = discord.utils.get(message.guild.members, id=payload.user_id)
