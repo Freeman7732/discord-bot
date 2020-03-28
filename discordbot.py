@@ -214,6 +214,7 @@ without_mean=('привет','как дела','что делать','бот н�
 
 @client.command()
 async def bugreport(ctx,member:discord.Member,*,arg):
+    await ctx.channel.purge(limit=1)
     author=ctx.message.author
     if member.id == 275246622022303754:
         if arg.lower() not in without_mean:
@@ -232,7 +233,7 @@ async def bugreport(ctx,member:discord.Member,*,arg):
             emb.set_footer(text='BugReporter©', icon_url=emb.Empty)
             await member.send(embed=emb)
         else:
-                await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
+            await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
             
 
 @client.command()
