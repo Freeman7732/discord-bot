@@ -210,6 +210,31 @@ async def on_message(message):
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
 
+without_mean=('привет','как дела','что делать','бот не работает')
+
+@client.command()
+async def bugreport(ctx,member:discord.Member,*,arg):
+    author=ctx.message.author
+    if member.id == 275246622022303754:
+        if arg.lower() not in without_mean:
+            emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=str(author.name) + ' Отправил вам репорт о баге - ' + '**' + str(arg) + '**')
+            emb.set_author(name='H😄ppyCommunity', icon_url=emb.Empty)
+            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_footer(text='BugReporter©', icon_url=emb.Empty)
+            await member.send(embed=emb)
+        else:
+            await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
+    elif member.id == 499233697690550273:
+        if arg.lower() not in without_mean:
+            emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=str(author.name) + ' Отправил вам репорт о баге - ' + '**' + str(arg) + '**')
+            emb.set_author(name='H😄ppyCommunity', icon_url=emb.Empty)
+            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_footer(text='BugReporter©', icon_url=emb.Empty)
+            await member.send(embed=emb)
+        else:
+                await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
+            
+
 @client.command()
 async def rules(ctx):
     await ctx.channel.purge(limit=1)
