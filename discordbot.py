@@ -5,7 +5,7 @@ import typing
 import os
 from collections import Counter
 from discord.ext import commands
-PREFIX = 'a'
+PREFIX = '>'
 
 client = commands.Bot(command_prefix=PREFIX)
 client.remove_command('help')
@@ -39,7 +39,7 @@ async def help(ctx):
 guess = []
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def singleguess(ctx, *, arg):
+async def одиночнаяфраза(ctx, *, arg):
     await ctx.channel.purge(limit=1)
     if len(guess)<15:
         guess.append(arg.lower())
@@ -48,7 +48,7 @@ async def singleguess(ctx, *, arg):
         await ctx.channel.send('Слишком много загадок!')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def multiguess(ctx, *args):
+async def многослов(ctx, *args):
     for arg in args:
         if len(guess)<15:
             guess.append(arg.lower())
@@ -57,14 +57,14 @@ async def multiguess(ctx, *args):
             await ctx.channel.send('Слишком много загадок!')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def clearguess(ctx):
+async def очиститьзагадки(ctx):
     await ctx.channel.purge(limit=1)
     for i in guess:
         guess.remove(i)
     await ctx.channel.send('Список успешно стёрт')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def del_guess(ctx, *args):
+async def очиститьмногослов(ctx, *args):
     await ctx.channel.purge(limit=1)
     for arg in args:
         if arg.lower() in guess:
@@ -74,7 +74,7 @@ async def del_guess(ctx, *args):
             await ctx.channel.send('Данная загадка вне списка')
 @client.command(pass_context = True)
 @commands.has_role('🤔Ведущий "Угадай-ка"')
-async def multidel_guess(ctx, *, arg):
+async def очиститьфразу(ctx, *, arg):
     await ctx.channel.purge(limit=1)
     if arg.lower() in guess:
         guess.remove(arg.lower())
@@ -93,7 +93,7 @@ player2=[]
 
 @client.command()
 @commands.has_role('👱🏿Ведущий "Крестики-нолики"')
-async def enter(ctx):
+async def начать(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
     emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
@@ -130,7 +130,7 @@ async def enter(ctx):
                 player2.remove(member)
     
 @client.command()
-async def turnX(ctx,move=None):
+async def ходкрестик(ctx,move=None):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if author in player1:
@@ -152,7 +152,7 @@ async def turnX(ctx,move=None):
     else:
         await ctx.channel.send('Вы не первый игрок')
 @client.command()
-async def turnO(ctx,move=None):
+async def ходнолик(ctx,move=None):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if author in player2:
@@ -180,7 +180,7 @@ async def turnO(ctx,move=None):
 
 @client.command()
 @commands.has_role('👱🏿Ведущий "Крестики-нолики"')
-async def end(ctx):
+async def завершить(ctx):
     await ctx.channel.purge(limit=1)
     if len(player1)==1 and len(player2)==1:
         for i in player1:
@@ -213,7 +213,7 @@ async def on_message(message):
 without_mean=('привет','как дела','что делать','бот не работает')
 
 @client.command()
-async def bugreport(ctx,member:discord.Member,*,arg):
+async def багрепорт(ctx,member:discord.Member,*,arg):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
     if member.id == 275246622022303754:
@@ -237,7 +237,7 @@ async def bugreport(ctx,member:discord.Member,*,arg):
             
 
 @client.command()
-async def rules(ctx):
+async def правила(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
@@ -248,7 +248,7 @@ async def rules(ctx):
 
 @client.command(pass_context = True)
 
-async def invite(ctx):
+async def пригласить(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Invite', colour=discord.Color.blue(), url='https://discordapp.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
@@ -256,7 +256,7 @@ async def invite(ctx):
 
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
-async def news(ctx, channelid=int(), *, new):
+async def новости(ctx, channelid=int(), *, new):
     await ctx.channel.purge(limit=1)
     channel1=discord.utils.get(client.get_all_channels(), id=channelid)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description='**' + str(new) + '**')
@@ -269,7 +269,7 @@ async def news(ctx, channelid=int(), *, new):
 
 @client.command()
 @commands.has_role('Staff')
-async def say(ctx, channelid=int(), *, arg):
+async def сказать(ctx, channelid=int(), *, arg):
     await ctx.channel.purge(limit=1)
     channel=discord.utils.get(client.get_all_channels(), id=channelid)
     await channel.send(arg)
