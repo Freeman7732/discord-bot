@@ -18,22 +18,22 @@ async def on_ready():
 
 @client.command(pass_context = True)
 
-async def help(ctx):
+async def помощь(ctx):
     #Помощь
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Помощь по командам')
-    emb.add_field(name='{}help'.format(PREFIX), value='Помощь')
-    emb.add_field(name='{}rules'.format(PREFIX), value='Правила игры крестики-нолики')
-    emb.add_field(name='{}invite'.format(PREFIX), value='Пригласить бота на сервер')
-    emb.add_field(name='{}singleguess'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
-    emb.add_field(name='{}multiguess'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
-    emb.add_field(name='{}clearguess'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
-    emb.add_field(name='{}del_guess'.format(PREFIX), value='Удалить одно слово из списка(Доступно ведущему)')
-    emb.add_field(name='{}multidel_guess'.format(PREFIX), value='Удалить фразу из списка(Доступно ведущему)')
-    emb.add_field(name='{}enter'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно ведущему)')
-    emb.add_field(name='{}end'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
-    emb.add_field(name='{}turnX + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
-    emb.add_field(name='{}turnO + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
+    emb.add_field(name='{}помощь'.format(PREFIX), value='Помощь')
+    emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
+    emb.add_field(name='{}пригласить'.format(PREFIX), value='Пригласить бота на сервер')
+    emb.add_field(name='{}одиночнаяфраза'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
+    emb.add_field(name='{}многослов'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
+    emb.add_field(name='{}очиститьзагадки'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
+    emb.add_field(name='{}очиститьмногослов'.format(PREFIX), value='Удалить одно слово из списка(Доступно ведущему)')
+    emb.add_field(name='{}очиститьфразу'.format(PREFIX), value='Удалить фразу из списка(Доступно ведущему)')
+    emb.add_field(name='{}начать'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно ведущему)')
+    emb.add_field(name='{}завершить'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
+    emb.add_field(name='{}ходкрестик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
+    emb.add_field(name='{}ходнолик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
     await ctx.send(embed=emb)
 #Угадайка
 guess = []
