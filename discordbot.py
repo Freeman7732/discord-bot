@@ -3,6 +3,7 @@ import random
 import time
 import typing
 import os
+from collections import OrderedDict
 from discord.ext import commands
 PREFIX = '>'
 
@@ -232,11 +233,14 @@ async def создатьбаланс(ctx):
 @client.command()
 async def баланс(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='**Баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(economy[member.name]) + ' HC coins')
-    emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-    emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
-    emb.set_footer(text='Balance©', icon_url=emb.Empty)
-    await ctx.channel.send(embed=emb)
+    if member.name in economy:
+        emb = discord.Embed(title='**Баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(economy[member.name]) + ' HC coins')
+        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+        emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+        emb.set_footer(text='Balance©', icon_url=emb.Empty)
+        await ctx.channel.send(embed=emb)
+    else:
+        await ctx.channel.send('Вы не можете проверить баланс человека не создавшего его')
 
 @client.command()
 async def дать(ctx,member:discord.Member,number=int()):
@@ -289,6 +293,11 @@ async def казино(ctx,number=int()):
     else:
         await ctx.channel.send('Вы не можете играть в казино с нулевым балансом')
 
+@client.command()
+async def лидеры(ctx):
+    sorted_economy = OrderedDict(sorted(economy.items(), key=lambda v: v, reverse=True))
+    for k,v in sorted_economy:
+        await ctx.channel.send(k,v)
 
 without_mean=('привет','как дела','что делать','бот не работает')
 
