@@ -331,7 +331,7 @@ async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if author in economy:
-        def income1():
+        async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
             economy[author.name] = summary5
             emb = discord.Embed(title='**Получил дневной бонус** ' + str(author.name), colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
