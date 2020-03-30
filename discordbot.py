@@ -404,6 +404,7 @@ async def брак(ctx,member:discord.Member):
 
 @client.command()
 async def магазин(ctx):
+    await ctx.channel.purge(limit=1)
     sorted_shop = sorted(магазин1.items(), key=lambda v: v)
     for i1 in sorted_shop:
         await ctx.channel.send('╋━━━━━━◥◣◆◢◤━━━━━━━╋\n'+'**'+str(i1[0])+'**' + ' - ' + '**'+str(i1[1])+'HC coins**\n'+'╋━━━━━━◥◣◆◢◤━━━━━━━╋')
@@ -411,16 +412,19 @@ async def магазин(ctx):
 @client.command()
 @commands.has_permissions(administrator=True)
 async def shopadd(ctx,name=None,price=int()):
+    await ctx.channel.purge(limit=1)
     магазин1[name]=price
     await ctx.channel.send(str(ctx.message.author.mention) + ' добавил в магазин роль ' + str(name) + ' с ценой ' + str(price))
 
 @client.command()
 @commands.has_permissions(administrator=True)
 async def shopdel(ctx):
+    await ctx.channel.purge(limit=1)
     магазин1.clear()
 
 @client.command()
 async def купить(ctx,name1=None):
+    await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if author in economy and economy[author.name]!=0:
         if name1 in магазин1:
