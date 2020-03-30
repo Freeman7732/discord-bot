@@ -373,7 +373,7 @@ async def брак(ctx,member:discord.Member):
                 summa1 = economy[author.name]-2000
                 summa2 = economy[member.name]-2000
                 marry1.append(author.name)
-                def TiMer():
+                async def TiMer():
                     marry1.remove(author.name)
                     await ctx.channel.send(str(member.mention) + ' время вышло')
                 t1 = Timer(30.0,TiMer)
