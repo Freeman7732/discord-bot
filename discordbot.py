@@ -447,7 +447,7 @@ async def shopdel(ctx):
 async def купить(ctx,name1=None):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and economy[author.name]!=0:
+    if author.name in economy and economy[author.name]!=0:
         if name1 in магазин1:
             if economy[author.name]>=магазин1[name1]:
                 summary6 = economy[author.name]-магазин1[name1]
