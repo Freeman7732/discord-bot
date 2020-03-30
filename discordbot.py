@@ -258,15 +258,18 @@ async def дать(ctx,member:discord.Member,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if member.name in economy and economy[author.name] != 0 and member != author and economy[member.name]!=1000000000000 and number<=economy[author.name]:
-        summary = economy[member.name]+number
-        summary1 = economy[author.name]-number
-        economy[member.name] = summary
-        economy[author.name] = summary1
-        emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
-        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-        emb.set_thumbnail(url=ctx.guild.icon_url)
-        emb.set_footer(text='Balance©', icon_url=emb.Empty)
-        await ctx.channel.send(embed=emb)
+        if number>0:
+            summary = economy[member.name]+number
+            summary1 = economy[author.name]-number
+            economy[member.name] = summary
+            economy[author.name] = summary1
+            emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
+            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+            emb.set_thumbnail(url=ctx.guild.icon_url)
+            emb.set_footer(text='Balance©', icon_url=emb.Empty)
+            await ctx.channel.send(embed=emb)
+        else:
+            await ctx.channel.send('Вы не можете дать отрицательную сумму')
     else:
         await ctx.channel.send('Вы не можете дать денег самому себе/человеку не создавшему баланс, либо у вас нулевой баланс, либо баланс человека слишком велик, либо вы пытаетесь дать сумму больше вашего баланса')
 
@@ -291,21 +294,24 @@ async def казино(ctx,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if economy[author.name]!=0 and author.name in economy and number<=6000000000 and number<=economy[author.name]:
-        summary1 = economy[author.name]-number
-        economy[author.name] = summary1
-        await ctx.channel.send('Ждите прокрутку барабана')
-        time.sleep(5)
-        if random.randint(1,8) == 4:
-            twice=number*2
-            summary2 = economy[author.name]+twice
-            economy[author.name] = summary2
-            emb = discord.Embed(title='**Выйграл казино** ' + str(author.name), colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='Casino©', icon_url=emb.Empty)
-            await ctx.channel.send(embed=emb)
+        if number>0:
+            summary1 = economy[author.name]-number
+            economy[author.name] = summary1
+            await ctx.channel.send('Ждите прокрутку барабана')
+            time.sleep(5)
+            if random.randint(1,8) == 4:
+                twice=number*2
+                summary2 = economy[author.name]+twice
+                economy[author.name] = summary2
+                emb = discord.Embed(title='**Выйграл казино** ' + str(author.name), colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='Casino©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
+            else:
+                await ctx.channel.send(str(author.mention) + ' Вы теряете свои средства')
         else:
-            await ctx.channel.send(str(author.mention) + ' Вы теряете свои средства')
+            await ctx.channel.send('Вы не можете поставить отрицательную сумму')
     else:
         await ctx.channel.send('Вы не можете играть в казино с нулевым балансом либо вы не завели баланс, либо у вас ставка выше чем максимальный баланс, либо вы ставите сумму больше вашего баланса')
 
