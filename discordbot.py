@@ -296,9 +296,9 @@ async def казино(ctx,number=int()):
 @client.command()
 async def лидеры(ctx):
     await ctx.channel.purge(limit=1)
-    sorted_economy = OrderedDict(sorted(economy.items(), key=lambda v: v, reverse=True))
+    sorted_economy = sorted(economy.items(), key=lambda x: -x[1])
     for i in sorted_economy:
-        await ctx.channel.send(i[0] + i[1])
+        await ctx.channel.send(str(i[0]) + ':' + str(i[1]))
 
 without_mean=('привет','как дела','что делать','бот не работает')
 
