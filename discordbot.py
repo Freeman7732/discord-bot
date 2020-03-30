@@ -312,7 +312,7 @@ async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if author in economy:
-        def income():
+        async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
             economy[author.name] = summary4
             emb = discord.Embed(title='**Получил прибыль** ' + str(author.name), colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
