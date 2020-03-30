@@ -13,7 +13,7 @@ client.remove_command('help')
 
 async def on_ready():
     print('BOT launched')
-    await client.change_presence(status=discord.Status.online, activity=discord.Game('ahelp'))
+    await client.change_presence(status=discord.Status.online, activity=discord.Game('>помощь'))
 
 @client.command(pass_context = True)
 
@@ -23,7 +23,6 @@ async def помощь(ctx):
     emb = discord.Embed(title='Помощь по командам')
     emb.add_field(name='{}помощь'.format(PREFIX), value='Помощь')
     emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
-    emb.add_field(name='{}пригласить'.format(PREFIX), value='Пригласить бота на сервер')
     emb.add_field(name='{}одиночнаяфраза'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
     emb.add_field(name='{}многослов'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
     emb.add_field(name='{}очиститьзагадки'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
@@ -217,10 +216,11 @@ async def on_message(message):
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
     if author in economy and message.channel.id == 692459364149100645 and economy[author]!=1000000000000:
-        sum(economy[author],3)
+        economy[author]+3
 
 @client.command()
 async def создатьбаланс(ctx):
+    await ctx.channel.purge(limit=1)
     author = ctx.message.author
     economy[author.name] = 0
     emb = discord.Embed(title='**Создал баланс** ' + str(author.name), colour=discord.Color.dark_green(), description='Вы обнулили/создали себе баланс')
@@ -231,6 +231,7 @@ async def создатьбаланс(ctx):
 
 @client.command()
 async def баланс(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='**Баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(economy[member.name]) + ' HC coins')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
@@ -239,9 +240,10 @@ async def баланс(ctx,member:discord.Member):
 
 @client.command()
 async def дать(ctx,member:discord.Member,number=int()):
+    await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if member.name in economy and economy[author.name] != 0 and member != author and economy[member.name]!=1000000000000:
-        sum(economy[member.name],number)
+        economy[member.name]+number
         economy[author.name] - number
         emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(number) + ' HC coins')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
@@ -254,8 +256,9 @@ async def дать(ctx,member:discord.Member,number=int()):
 @client.command()
 @commands.has_permissions(administrator=True)
 async def addmoney(ctx,member:discord.Member,number=int()):
+    await ctx.channel.purge(limit=1)
     if member.name in economy and economy[member.name]!=1000000000000:
-        sum(economy[member.name],number)
+        economy[member.name]+number
         emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(number) + ' HC coins')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
@@ -267,6 +270,7 @@ async def addmoney(ctx,member:discord.Member,number=int()):
 
 @client.command()
 async def казино(ctx,number=int()):
+    await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if economy[author.name]!=0:
         economy[author.name]-number
@@ -274,7 +278,7 @@ async def казино(ctx,number=int()):
         time.sleep(5)
         if random.randint(1,8) == 4:
             twice=number*2
-            sum(economy[author.name],twice)
+            economy[author.name]+twice
             emb = discord.Embed(title='**Выйграл казино** ' + str(author.name), colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
@@ -319,15 +323,6 @@ async def правила(ctx):
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
     emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
-    await ctx.send(embed=emb)
- 
-
-@client.command(pass_context = True)
-
-async def пригласить(ctx):
-    await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Invite', colour=discord.Color.blue(), url='https://discordapp.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot')
-    emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
     await ctx.send(embed=emb)
 
 @client.command(pass_context = True)
