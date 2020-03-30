@@ -247,9 +247,9 @@ async def дать(ctx,member:discord.Member,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if member.name in economy and economy[author.name] != 0 and member != author and economy[member.name]!=1000000000000:
-        economy[member.name]+number
+        summary = economy[member.name]+number
         economy[author.name] - number
-        emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(number) + ' HC coins')
+        emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
         emb.set_footer(text='Balance©', icon_url=emb.Empty)
@@ -262,8 +262,8 @@ async def дать(ctx,member:discord.Member,number=int()):
 async def addmoney(ctx,member:discord.Member,number=int()):
     await ctx.channel.purge(limit=1)
     if member.name in economy and economy[member.name]!=1000000000000:
-        economy[member.name]+number
-        emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(number) + ' HC coins')
+        summary = economy[member.name]+number
+        emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
         emb.set_footer(text='Balance©', icon_url=emb.Empty)
