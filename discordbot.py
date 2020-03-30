@@ -235,7 +235,7 @@ async def создатьбаланс(ctx):
     economy[author.name] = 0
     emb = discord.Embed(title='**Создал баланс** ' + str(author.name), colour=discord.Color.dark_green(), description='Вы обнулили/создали себе баланс')
     emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-    emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+    emb.set_thumbnail(url=guild.icon_url)
     emb.set_footer(text='Balance©', icon_url=emb.Empty)
     await ctx.channel.send(embed=emb)
 
@@ -245,7 +245,7 @@ async def баланс(ctx,member:discord.Member):
     if member.name in economy:
         emb = discord.Embed(title='**Баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(economy[member.name]) + ' HC coins')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-        emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+        emb.set_thumbnail(url=guild.icon_url)
         emb.set_footer(text='Balance©', icon_url=emb.Empty)
         await ctx.channel.send(embed=emb)
     else:
@@ -262,7 +262,7 @@ async def дать(ctx,member:discord.Member,number=int()):
         economy[author.name] = summary1
         emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-        emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+        emb.set_thumbnail(url=guild.icon_url)
         emb.set_footer(text='Balance©', icon_url=emb.Empty)
         await ctx.channel.send(embed=emb)
     else:
@@ -277,7 +277,7 @@ async def addmoney(ctx,member:discord.Member,number=int()):
         economy[member.name] = summary
         emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-        emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+        emb.set_thumbnail(url=guild.icon_url)
         emb.set_footer(text='Balance©', icon_url=emb.Empty)
         await ctx.channel.send(embed=emb)
     else:
@@ -299,7 +299,7 @@ async def казино(ctx,number=int()):
             economy[author.name] = summary2
             emb = discord.Embed(title='**Выйграл казино** ' + str(author.name), colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_thumbnail(url=guild.icon_url)
             emb.set_footer(text='Casino©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
         else:
@@ -317,7 +317,7 @@ async def работать(ctx):
             economy[author.name] = summary4
             emb = discord.Embed(title='**Получил прибыль** ' + str(author.name), colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_thumbnail(url=guild.icon_url)
             emb.set_footer(text='Balance©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
         t2 = Timer(21600.0,income)
@@ -336,7 +336,7 @@ async def халява(ctx):
             economy[author.name] = summary5
             emb = discord.Embed(title='**Получил дневной бонус** ' + str(author.name), colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_thumbnail(url=guild.icon_url)
             emb.set_footer(text='Balance©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
             t3 = Timer(86400.0,income1)
@@ -364,7 +364,7 @@ async def брак(ctx,member:discord.Member):
             if economy[author.name]>=2000 and economy[member.name]>=2000 and author not in marry1 and member not in marry1:
                 emb = discord.Embed(title='**Женится** ' + str(author.name), colour=discord.Color.dark_green(), description=str(author.name) + ' предложил поженится ' + str(member.name)+ '\n' + 'У ' + str(member.name)+ ' 30 секунд нажать на реакцию ниже')
                 emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-                emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+                emb.set_thumbnail(url=guild.icon_url)
                 emb.set_footer(text='Marry©', icon_url=emb.Empty)
                 message2 = await ctx.channel.send(embed=emb)
                 emoji = '✅'
@@ -413,14 +413,18 @@ async def магазин(ctx):
 @commands.has_permissions(administrator=True)
 async def shopadd(ctx,name=None,price=int()):
     await ctx.channel.purge(limit=1)
-    магазин1[name]=price
-    await ctx.channel.send(str(ctx.message.author.mention) + ' добавил в магазин роль ' + str(name) + ' с ценой ' + str(price))
+    if name == None and price==0:
+        return
+    else:
+        магазин1[name]=price
+        await ctx.channel.send(str(ctx.message.author.mention) + ' добавил в магазин роль ' + str(name) + ' с ценой ' + str(price))
 
 @client.command()
 @commands.has_permissions(administrator=True)
 async def shopdel(ctx):
     await ctx.channel.purge(limit=1)
     магазин1.clear()
+    await ctx.channel.send('Вы успешно очистили магазин')
 
 @client.command()
 async def купить(ctx,name1=None):
@@ -449,8 +453,8 @@ async def багрепорт(ctx,member:discord.Member,*,arg):
     if member.id == 275246622022303754:
         if arg.lower() not in without_mean:
             emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=str(author.name) + ' Отправил вам репорт о баге - ' + '**' + str(arg) + '**')
-            emb.set_author(name='H😄ppyCommunity', icon_url=emb.Empty)
-            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_author(name=guild.name, icon_url=emb.Empty)
+            emb.set_thumbnail(url=guild.icon_url)
             emb.set_footer(text='BugReporter©', icon_url=emb.Empty)
             await member.send(embed=emb)
         else:
@@ -458,8 +462,8 @@ async def багрепорт(ctx,member:discord.Member,*,arg):
     elif member.id == 499233697690550273:
         if arg.lower() not in without_mean:
             emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=str(author.name) + ' Отправил вам репорт о баге - ' + '**' + str(arg) + '**')
-            emb.set_author(name='H😄ppyCommunity', icon_url=emb.Empty)
-            emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+            emb.set_author(name=guild.name, icon_url=emb.Empty)
+            emb.set_thumbnail(url=guild.icon_url)
             emb.set_footer(text='BugReporter©', icon_url=emb.Empty)
             await member.send(embed=emb)
         else:
@@ -482,7 +486,7 @@ async def новости(ctx, channelid=int(), *, new):
     channel1=discord.utils.get(client.get_all_channels(), id=channelid)
     emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description='**' + str(new) + '**')
     emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
-    emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
+    emb.set_thumbnail(url=guild.icon_url)
     emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
