@@ -46,6 +46,8 @@ async def помощь(ctx):
     emb.add_field(name='{}shopadd'.format(PREFIX), value='Добавить в магазин роль(Доступно администратору)')
     emb.add_field(name='{}shopdel'.format(PREFIX), value='Удалить магазин(Доступно администратору)')
     emb.add_field(name='{}купить'.format(PREFIX), value='Приобрести роль')
+    emb.add_field(name='{}профиль'.format(PREFIX), value='Получить сведенья о своем профиле')
+    emb.add_field(name='{}развод'.format(PREFIX), value='Развестись')
     await ctx.send(embed=emb)
 #Угадайка
 guess = []
@@ -288,7 +290,7 @@ async def addmoney(ctx,member:discord.Member,number=int()):
 async def казино(ctx,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if economy[author.name]!=0 and author in economy:
+    if economy[author.name]!=0 and author.name in economy and economy[author.name]>=6000000000:
         summary1 = economy[author.name]-number
         economy[author.name] = summary1
         await ctx.channel.send('Ждите прокрутку барабана')
@@ -305,13 +307,16 @@ async def казино(ctx,number=int()):
         else:
             await ctx.channel.send(str(author.mention) + ' Вы теряете свои средства')
     else:
-        await ctx.channel.send('Вы не можете играть в казино с нулевым балансом либо вы не завели баланс')
+        await ctx.channel.send('Вы не можете играть в казино с нулевым балансом либо вы не завели баланс, либо у вас ставка выше чем максимальный баланс')
 
+ограничение=[]
+ограничение2=[]
 @client.command()
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy:
+    if author in economy and author not in ограничение:
+        ограничение.append(author)
         async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
             economy[author.name] = summary4
@@ -320,17 +325,19 @@ async def работать(ctx):
             emb.set_thumbnail(url=ctx.guild.icon_url)
             emb.set_footer(text='Balance©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
+            ограничение.remove(author)
         t2 = Timer(21600.0,income)
         t2.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 6 часов будет прибыль')
     else:
-        await ctx.channel.send('Вы не можете работать не заведя баланс')
+        await ctx.channel.send('Вы не можете работать не заведя баланс, либо вы уже написали данную команду')
 
 @client.command()
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy:
+    if author in economy and author not in ограничение2:
+        ограничение2.append(author)
         async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
             economy[author.name] = summary5
@@ -339,11 +346,12 @@ async def халява(ctx):
             emb.set_thumbnail(url=ctx.guild.icon_url)
             emb.set_footer(text='Balance©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
-            t3 = Timer(86400.0,income1)
-            t3.start()
-            await ctx.channel.send(str(author.mention) + ' жди, через 24 часа будет прибыль')
+            ограничение2.remove(author)
+        t3 = Timer(86400.0,income1)
+        t3.start()
+        await ctx.channel.send(str(author.mention) + ' жди, через 24 часа будет прибыль')
     else:
-        await ctx.channel.send('Вы не можете получить дневной бонус не заведя баланс')
+        await ctx.channel.send('Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду')
 
 @client.command()
 async def лидеры(ctx):
@@ -353,7 +361,7 @@ async def лидеры(ctx):
         await ctx.channel.send('**'+str(i[0])+'**' + ':' + '**'+str(i[1])+'HC coins**')
 
 without_mean=('привет','как дела','что делать','бот не работает')
-marry1=[]
+marry1={}
 
 @client.command()
 async def брак(ctx,member:discord.Member):
@@ -372,9 +380,8 @@ async def брак(ctx,member:discord.Member):
                 await message2.add_reaction(emoji)
                 summa1 = economy[author.name]-2000
                 summa2 = economy[member.name]-2000
-                marry1.append(author.name)
                 async def TiMer():
-                    marry1.remove(author.name)
+                    marry1[author.name]=None
                     await ctx.channel.send(str(member.mention) + ' время вышло')
                 t1 = Timer(30.0,TiMer)
                 t1.start
@@ -391,7 +398,7 @@ async def брак(ctx,member:discord.Member):
                             await ctx.channel.send('Таймер приостановлен')
                             economy[author.name] = summa1
                             economy[member.name] = summa2
-                            marry1.append(member.name)
+                            marry1[author.name]=member.name
                             await ctx.channel.send('Вы успешно поженились')
             else:
                 await ctx.channel.send('Вы не можете подать брак с балансом ниже 2к HC coin-ов, либо тот кому вы предлагаете имеет баланс ниже 2к HC coin-ов(Либо кто-то из вас уже женат)')
@@ -399,6 +406,16 @@ async def брак(ctx,member:discord.Member):
             await ctx.channel.send('Вы не можете подать брак с нулевым балансом, либо тот кому вы предлагаете имеет нулевой баланс')
     else:
         await ctx.channel.send('У одного из вас не создан баланс')
+
+@client.command()
+async def развод(ctx):
+    await ctx.channel.purge(limit=1)
+    author = ctx.message.author
+    if author in marry1 and marry1[author.name]!=None:
+        await ctx.channel.send(str(author.name) + ' успешно развёлся с ' + str(marry1[author.name]))
+        marry1[author.name]=None
+    else:
+        await ctx.channel.send('Вы не женаты')
 
 магазин1={}
 
@@ -445,6 +462,15 @@ async def купить(ctx,name1=None):
     else:
         await ctx.channel.send('Вы не можете купить роль не заведя баланс, либо у вас он нулевой')
 
+@client.command()
+async def профиль(ctx):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    emb = discord.Embed(title='**Профиль** ' + str(author.name), colour=discord.Color.dark_green(), description='Состояние: ' + str(economy[author.name]) + ' HC coins\n' + 'Семейное положение: ' + str(author.name) + ' женат на ' + str(marry1[author.name]))
+    emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+    emb.set_thumbnail(url=ctx.guild.icon_url)
+    emb.set_footer(text='Profile©', icon_url=emb.Empty)
+    await ctx.channel.send(embed=emb)
 
 @client.command()
 async def багрепорт(ctx,member:discord.Member,*,arg):
