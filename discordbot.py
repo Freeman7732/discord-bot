@@ -217,7 +217,8 @@ async def on_message(message):
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
     if author in economy and message.channel.id == 692459364149100645 and economy[author]!=1000000000000:
-        economy[author]+3
+        summary3 = economy[author]+3
+        economy[author] = summary3
 
 @client.command()
 async def создатьбаланс(ctx):
@@ -248,7 +249,9 @@ async def дать(ctx,member:discord.Member,number=int()):
     author = ctx.message.author
     if member.name in economy and economy[author.name] != 0 and member != author and economy[member.name]!=1000000000000:
         summary = economy[member.name]+number
-        economy[author.name] - number
+        summary1 = economy[author.name]-number
+        economy[member.name] = summary
+        economy[author.name] = summary1
         emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
@@ -263,6 +266,7 @@ async def addmoney(ctx,member:discord.Member,number=int()):
     await ctx.channel.purge(limit=1)
     if member.name in economy and economy[member.name]!=1000000000000:
         summary = economy[member.name]+number
+        economy[member.name] = summary
         emb = discord.Embed(title='**Дал баланс** ' + str(member.name), colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
@@ -277,12 +281,14 @@ async def казино(ctx,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if economy[author.name]!=0:
-        economy[author.name]-number
+        summary1 = economy[author.name]-number
+        economy[author.name] = summary1
         await ctx.channel.send('Ждите прокрутку барабана')
         time.sleep(5)
         if random.randint(1,8) == 4:
             twice=number*2
-            economy[author.name]+twice
+            summary2 = economy[author.name]+twice
+            economy[author.name] = summary2
             emb = discord.Embed(title='**Выйграл казино** ' + str(author.name), colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url='https://cdn.discordapp.com/attachments/655072472336564224/691365777781293126/232323.png')
