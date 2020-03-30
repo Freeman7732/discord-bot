@@ -321,7 +321,7 @@ async def казино(ctx,number=int()):
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение and economy[author.name]!=1000000000000:
+    if author.name in economy and author not in ограничение and economy[author.name]!=1000000000000:
         ограничение.append(author)
         async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
@@ -342,7 +342,7 @@ async def работать(ctx):
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение2 and economy[author.name]!=1000000000000:
+    if author.name in economy and author not in ограничение2 and economy[author.name]!=1000000000000:
         ограничение2.append(author)
         async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
