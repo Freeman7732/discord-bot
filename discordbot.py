@@ -290,7 +290,7 @@ async def addmoney(ctx,member:discord.Member,number=int()):
 async def казино(ctx,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if economy[author.name]!=0 and author.name in economy and economy[author.name]>=6000000000:
+    if economy[author.name]!=0 and author.name in economy and number<=6000000000:
         summary1 = economy[author.name]-number
         economy[author.name] = summary1
         await ctx.channel.send('Ждите прокрутку барабана')
@@ -315,7 +315,7 @@ async def казино(ctx,number=int()):
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение:
+    if author in economy and author not in ограничение and economy[author.name]!=1000000000000:
         ограничение.append(author)
         async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
@@ -330,13 +330,13 @@ async def работать(ctx):
         t2.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 6 часов будет прибыль')
     else:
-        await ctx.channel.send('Вы не можете работать не заведя баланс, либо вы уже написали данную команду')
+        await ctx.channel.send('Вы не можете работать не заведя баланс, либо вы уже написали данную команду, либо ваш баланс слишком велик')
 
 @client.command()
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение2:
+    if author in economy and author not in ограничение2 and economy[author.name]!=1000000000000:
         ограничение2.append(author)
         async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
@@ -351,7 +351,7 @@ async def халява(ctx):
         t3.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 24 часа будет прибыль')
     else:
-        await ctx.channel.send('Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду')
+        await ctx.channel.send('Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду, либо ваш баланс слишком велик')
 
 @client.command()
 async def лидеры(ctx):
@@ -454,7 +454,7 @@ async def купить(ctx,name1=None):
                 economy[author.name] = summary6
                 role=discord.utils.get(ctx.message.guild.roles,name=name1)
                 await author.add_roles(role)
-                await ctx.channel.send('Вы успешно приобрели ' + str(магазин1[name1]))
+                await ctx.channel.send('Вы успешно приобрели ' + str(name1) + ' за ' + str(магазин1[name1]))
             else:
                 await ctx.channel.send('У вас недостаточно средств для покупки роли под названием ' + str(магазин1[name1]))
         else:
