@@ -264,7 +264,7 @@ async def дать(ctx,member:discord.Member,number=int()):
         summary1 = economy[author.name]-number
         economy[member.name] = summary
         economy[author.name] = summary1
-        emb = discord.Embed(title='**' + str(author.name) + ' отдал деньги ' + str(member.name) + '-у(-ке)**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
+        emb = discord.Embed(title='**' + str(author.name) + ' отдал деньги ' + str(member.name) + '**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url=ctx.guild.icon_url)
         emb.set_footer(text='An Levi©', icon_url=emb.Empty)
@@ -279,7 +279,7 @@ async def addmoney(ctx,member:discord.Member,number=int()):
     if member.name in economy and economy[member.name]!=1000000000000:
         summary = economy[member.name]+number
         economy[member.name] = summary
-        emb = discord.Embed(title='**' + str(ctx.message.author.name) + ' добавил деньги ' + str(member.name) + '-у(-ке)**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
+        emb = discord.Embed(title='**' + str(ctx.message.author.name) + ' добавил деньги ' + str(member.name) + '**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url=ctx.guild.icon_url)
         emb.set_footer(text='An Levi©', icon_url=emb.Empty)
@@ -322,7 +322,7 @@ async def работать(ctx):
         async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
             economy[author.name] = summary4
-            emb = discord.Embed(title='**'+str(author.name) + ' заработал**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
+            emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
             emb.set_footer(text='An Levi©', icon_url=emb.Empty)
@@ -343,7 +343,7 @@ async def халява(ctx):
         async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
             economy[author.name] = summary5
-            emb = discord.Embed(title='**'+str(author.name)+' получил дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
+            emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
             emb.set_footer(text='An Levi©', icon_url=emb.Empty)
