@@ -317,7 +317,7 @@ async def казино(ctx,number=int()):
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение:
+    if author.name in economy and author not in ограничение:
         ограничение.append(author)
         async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
@@ -338,7 +338,7 @@ async def работать(ctx):
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение2:
+    if author.name in economy and author not in ограничение2:
         ограничение2.append(author)
         async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
@@ -412,7 +412,7 @@ async def брак(ctx,member:discord.Member):
 async def развод(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in marry1 and marry1[author.name]!=None:
+    if author.name in marry1 and marry1[author.name]!=None:
         await ctx.channel.send('**'+str(author.name) + ' успешно развёлся с ' + str(marry1[author.name])+'**')
         marry1[author.name]=None
     else:
