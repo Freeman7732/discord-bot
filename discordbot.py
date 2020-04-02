@@ -389,14 +389,16 @@ async def лидеры(ctx):
     for i in sorted_economy:
         await ctx.channel.send('**'+str(i[0])+'**' + ':' + '**'+str(i[1])+'HC coins**')
 
+async def check(ctx):
+    author=ctx.message.author
+    await ctx.channel.send(f'{author.mention} вы успешно прошли проверку на пидараса, вы пидарас на ' + str(random.randint(1,100)) + '%')
+
 @client.command()
 async def проверитьтаймер(ctx):
     author=ctx.message.author
     await ctx.channel.purge(limit=1)
     await ctx.channel.send(f'{author.mention} решился(-ась) пройти проверку на пидараса, ждите 1 минуту')
-    async def check():
-        await ctx.channel.send(f'{author.mention} вы успешно прошли проверку на пидараса, вы пидарас на ' + str(random.randint(1,100)) + '%')
-    t2 = Timer(600,check())
+    t2 = Timer(60,check,[ctx])
     t2.start()
 
 without_mean=('привет','как дела','что делать','бот не работает')
