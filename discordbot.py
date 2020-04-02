@@ -319,7 +319,7 @@ async def работать(ctx):
     author = ctx.message.author
     if author.name in economy and author not in ограничение:
         ограничение.append(author)
-        async def income():
+        await async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
             economy[author.name] = summary4
             emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
@@ -340,7 +340,7 @@ async def халява(ctx):
     author = ctx.message.author
     if author.name in economy and author not in ограничение2:
         ограничение2.append(author)
-        async def income1():
+        await async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
             economy[author.name] = summary5
             emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
