@@ -345,7 +345,7 @@ async def работать(ctx):
                 emb.set_footer(text='An Levi©', icon_url=emb.Empty)
                 await ctx.channel.send(embed=emb)
                 ограничение.remove(author)
-        t2 = Timer(21600.0,await income)
+        t2 = Timer(21600.0,income)
         t2.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 6 часов будет прибыль')
     else:
@@ -375,7 +375,7 @@ async def халява(ctx):
                 emb.set_footer(text='An Levi©', icon_url=emb.Empty)
                 await ctx.channel.send(embed=emb)
                 ограничение2.remove(author)
-        t3 = Timer(86400.0,await income1)
+        t3 = Timer(86400.0,income1)
         t3.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 24 часа будет прибыль')
     else:
@@ -410,7 +410,7 @@ async def брак(ctx,member:discord.Member):
                 async def TiMer():
                     marry1[author.name]=None
                     await ctx.channel.send(str(member.mention) + ' время вышло')
-                t1 = Timer(30.0,await TiMer)
+                t1 = Timer(30.0,TiMer)
                 t1.start
                 @client.event
                 async def on_raw_reaction_add(payload):
