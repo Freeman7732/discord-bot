@@ -399,6 +399,7 @@ async def проверитьтаймер(ctx):
     await ctx.channel.purge(limit=1)
     await ctx.channel.send(f'{author.mention} решился(-ась) пройти проверку на пидараса, ждите 1 минуту')
     asyncio.sleep(60)
+    check(ctx)
 
 without_mean=('привет','как дела','что делать','бот не работает')
 
