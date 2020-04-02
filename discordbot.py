@@ -392,11 +392,12 @@ async def лидеры(ctx):
 @client.command()
 async def проверитьтаймер(ctx):
     author=ctx.message.author
+    await ctx.channel.purge(limit=1)
     await ctx.channel.send(f'{author.mention} решился(-ась) пройти проверку на пидараса, ждите 1 минуту')
     async def check():
-        await проверитьтаймер(ctx)
         await ctx.channel.send(f'{author.mention} вы успешно прошли проверку на пидараса, вы пидарас на ' + random.randint(1,100) + '%')
-    t2 = Timer(60.0,asyncio.run(check()))
+    await check()
+    t2 = Timer(60.0,await check())
     t2.start()
 
 without_mean=('привет','как дела','что делать','бот не работает')
