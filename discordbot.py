@@ -396,7 +396,6 @@ async def проверитьтаймер(ctx):
     await ctx.channel.send(f'{author.mention} решился(-ась) пройти проверку на пидараса, ждите 1 минуту')
     async def check():
         await ctx.channel.send(f'{author.mention} вы успешно прошли проверку на пидараса, вы пидарас на ' + str(random.randint(1,100)) + '%')
-    await check()
     t2 = Timer(60.0,await check())
     t2.start()
 
