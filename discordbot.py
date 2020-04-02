@@ -295,8 +295,6 @@ async def казино(ctx,number=int()):
     if economy[author.name]!=0 and author.name in economy and economy[author.name]>=6000000000:
         summary1 = economy[author.name]-number
         economy[author.name] = summary1
-        await ctx.channel.send('Ждите прокрутку барабана')
-        time.sleep(5)
         if random.randint(1,8) == 4:
             twice=number*2
             summary2 = economy[author.name]+twice
@@ -317,9 +315,9 @@ async def казино(ctx,number=int()):
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author.name in economy and author not in ограничение:
+    if author in economy and author not in ограничение:
         ограничение.append(author)
-        await async def income():
+        async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
             economy[author.name] = summary4
             emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
@@ -328,7 +326,7 @@ async def работать(ctx):
             emb.set_footer(text='An Levi©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
             ограничение.remove(author)
-        t2 = Timer(21600.0,income)
+        t2 = Timer(21600.0,await income)
         t2.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 6 часов будет прибыль')
     else:
@@ -338,9 +336,9 @@ async def работать(ctx):
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author.name in economy and author not in ограничение2:
+    if author in economy and author not in ограничение2:
         ограничение2.append(author)
-        await async def income1():
+        async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
             economy[author.name] = summary5
             emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
@@ -349,7 +347,7 @@ async def халява(ctx):
             emb.set_footer(text='An Levi©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
             ограничение2.remove(author)
-        t3 = Timer(86400.0,income1)
+        t3 = Timer(86400.0,await income1)
         t3.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 24 часа будет прибыль')
     else:
@@ -384,7 +382,7 @@ async def брак(ctx,member:discord.Member):
                 async def TiMer():
                     marry1[author.name]=None
                     await ctx.channel.send(str(member.mention) + ' время вышло')
-                t1 = Timer(30.0,TiMer)
+                t1 = Timer(30.0,await TiMer)
                 t1.start
                 @client.event
                 async def on_raw_reaction_add(payload):
@@ -412,7 +410,7 @@ async def брак(ctx,member:discord.Member):
 async def развод(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author.name in marry1 and marry1[author.name]!=None:
+    if author in marry1 and marry1[author.name]!=None:
         await ctx.channel.send('**'+str(author.name) + ' успешно развёлся с ' + str(marry1[author.name])+'**')
         marry1[author.name]=None
     else:
