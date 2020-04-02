@@ -398,9 +398,7 @@ async def проверитьтаймер(ctx):
     author=ctx.message.author
     await ctx.channel.purge(limit=1)
     await ctx.channel.send(f'{author.mention} решился(-ась) пройти проверку на пидараса, ждите 1 минуту')
-    await client.loop.create_task(check(ctx))
-    t2 = Timer(60,check,[ctx])
-    t2.start()
+    asyncio.sleep(60)
 
 without_mean=('привет','как дела','что делать','бот не работает')
 
