@@ -259,7 +259,8 @@ async def баланс(ctx,member:discord.Member):
 async def дать(ctx,member:discord.Member,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if member.name in economy and economy[author.name] != 0 and member != author and economy[member.name]!=1000000000000:
+    summa0=number+economy[member.name]
+    if member.name in economy and economy[author.name] != 0 and member != author and economy[member.name]!=1000000000000 and summa0!=1000000000001 and number<=economy[author.name]:
         summary = economy[member.name]+number
         summary1 = economy[author.name]-number
         economy[member.name] = summary
@@ -270,13 +271,14 @@ async def дать(ctx,member:discord.Member,number=int()):
         emb.set_footer(text='An Levi©', icon_url=emb.Empty)
         await ctx.channel.send(embed=emb)
     else:
-        await ctx.channel.send('Вы не можете дать денег самому себе/человеку не создавшему баланс, либо у вас нулевой баланс, либо баланс человека слишком велик')
+        await ctx.channel.send('Вы не можете дать денег самому себе/человеку не создавшему баланс, либо у вас нулевой баланс, либо баланс человека слишком велик, либо вы пытаетесь дать денег выше лимита, либо вы пытаетесь дать денег больше чем у тебя есть')
 
 @client.command()
 @commands.has_permissions(administrator=True)
 async def addmoney(ctx,member:discord.Member,number=int()):
     await ctx.channel.purge(limit=1)
-    if member.name in economy and economy[member.name]!=1000000000000:
+    summa0=number+economy[member.name]
+    if member.name in economy and economy[member.name]!=1000000000000 and summa0!=1000000000001:
         summary = economy[member.name]+number
         economy[member.name] = summary
         emb = discord.Embed(title='**' + str(ctx.message.author.name) + ' добавил деньги ' + str(member.name) + '**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
@@ -285,29 +287,37 @@ async def addmoney(ctx,member:discord.Member,number=int()):
         emb.set_footer(text='An Levi©', icon_url=emb.Empty)
         await ctx.channel.send(embed=emb)
     else:
-        await ctx.channel.send('Вы не можете дать денег человеку не создавшему баланс либо баланс человека слишком велик')
+        await ctx.channel.send('Вы не можете дать денег человеку не создавшему баланс либо баланс человека слишком велик, либо вы пытаетесь дать денег выше лимита')
 
 
 @client.command()
 async def казино(ctx,number=int()):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if economy[author.name]!=0 and author.name in economy and economy[author.name]>=6000000000:
+    if economy[author.name]!=0 and author.name in economy and number<=6000000000 and number<=economy[author.name]:
         summary1 = economy[author.name]-number
         economy[author.name] = summary1
         if random.randint(1,8) == 4:
             twice=number*2
             summary2 = economy[author.name]+twice
-            economy[author.name] = summary2
-            emb = discord.Embed(title='**'+str(author.name) + ' выйграл(-a) казино', colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await ctx.channel.send(embed=emb)
+            if summary2<=1000000000000:
+                economy[author.name] = summary2
+                emb = discord.Embed(title='**'+str(author.name) + ' выйграл(-a) казино', colour=discord.Color.dark_green(), description=str(twice) + ' HC coins')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
+            else:
+                economy[author.name] = 1000000000000
+                emb = discord.Embed(title='**'+str(author.name) + ' выйграл(-a) казино', colour=discord.Color.dark_green(), description='1000000000000 HC coins')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
         else:
             await ctx.channel.send(str(author.mention) + ' Вы теряете свои средства')
     else:
-        await ctx.channel.send('Вы не можете играть в казино с нулевым балансом либо вы не завели баланс, либо у вас ставка выше чем максимальный баланс')
+        await ctx.channel.send('Вы не можете играть в казино с нулевым балансом либо вы не завели баланс, либо у вас ставка выше чем половина максимального баланса, либо вы ставите больше чем ваш баланс')
 
 ограничение=[]
 ограничение2=[]
@@ -315,17 +325,26 @@ async def казино(ctx,number=int()):
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение:
+    if author.name in economy and author not in ограничение:
         ограничение.append(author)
         async def income():
             summary4 = economy[author.name]+random.randint(100,1000)
-            economy[author.name] = summary4
-            emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await ctx.channel.send(embed=emb)
-            ограничение.remove(author)
+            if summary4<=1000000000000:
+                economy[author.name] = summary4
+                emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
+                ограничение.remove(author)
+            else:
+                economy[author.name] = 1000000000000
+                emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description='1000000000000 HC coins - новый баланс данного человека')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
+                ограничение.remove(author)
         t2 = Timer(21600.0,await income)
         t2.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 6 часов будет прибыль')
@@ -336,17 +355,26 @@ async def работать(ctx):
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and author not in ограничение2:
+    if author.name in economy and author not in ограничение2:
         ограничение2.append(author)
         async def income1():
             summary5 = economy[author.name]+random.randint(1000,10000)
-            economy[author.name] = summary5
-            emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await ctx.channel.send(embed=emb)
-            ограничение2.remove(author)
+            if summary5<=1000000000000:
+                economy[author.name] = summary5
+                emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
+                ограничение2.remove(author)
+            else:
+                economy[author.name] = 1000000000000
+                emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description='1000000000000 HC coins - новый баланс данного человека')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await ctx.channel.send(embed=emb)
+                ограничение2.remove(author)
         t3 = Timer(86400.0,await income1)
         t3.start()
         await ctx.channel.send(str(author.mention) + ' жди, через 24 часа будет прибыль')
@@ -368,7 +396,7 @@ async def брак(ctx,member:discord.Member):
     author = ctx.message.author
     if author.name in economy and member.name in economy:
         if economy[author.name]!=0 and economy[member.name]!=0:
-            if economy[author.name]>=2000 and economy[member.name]>=2000 and author not in marry1 and member not in marry1:
+            if economy[author.name]>=2000 and economy[member.name]>=2000 and marry1[author.name]==None and marry1[member.name]==None:
                 emb = discord.Embed(title='**'+str(author.name)+' женится**', colour=discord.Color.dark_green(), description=str(author.name) + ' предложил поженится ' + str(member.name)+ '\n' + 'У ' + str(member.name)+ ' 30 секунд нажать на реакцию ниже')
                 emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
                 emb.set_thumbnail(url=ctx.guild.icon_url)
@@ -398,6 +426,7 @@ async def брак(ctx,member:discord.Member):
                             economy[author.name] = summa1
                             economy[member.name] = summa2
                             marry1[author.name]=member.name
+                            marry1[member.name]=author.name
                             await ctx.channel.send('Вы успешно поженились')
             else:
                 await ctx.channel.send('Вы не можете подать брак с балансом ниже 2к HC coin-ов, либо тот кому вы предлагаете имеет баланс ниже 2к HC coin-ов(Либо кто-то из вас уже женат)')
@@ -410,7 +439,7 @@ async def брак(ctx,member:discord.Member):
 async def развод(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in marry1 and marry1[author.name]!=None:
+    if author.namw in marry1 and marry1[author.name]!=None:
         await ctx.channel.send('**'+str(author.name) + ' успешно развёлся с ' + str(marry1[author.name])+'**')
         marry1[author.name]=None
     else:
@@ -446,7 +475,7 @@ async def shopdel(ctx):
 async def купить(ctx,name1=None):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in economy and economy[author.name]!=0:
+    if author.name in economy and economy[author.name]!=0:
         if name1 in магазин1:
             if economy[author.name]>=магазин1[name1]:
                 summary6 = economy[author.name]-магазин1[name1]
