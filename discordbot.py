@@ -382,10 +382,11 @@ async def халява(ctx):
         await ctx.channel.send('Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду')
 
 ограничение3=[]
-
+x = 1
 @client.command()
 async def start(ctx):
-    while True:
+    await ctx.channel.purge(limit=1)
+    while x==1:
         for member in ctx.guild.members:
             if member.name not in ограничение3 and member.name in economy:
                 role1 = discord.utils.get(ctx.guild.roles, id=655071265048231938)
@@ -426,9 +427,14 @@ async def start(ctx):
                 else:
                     return
             else:
-                return
+                await ctx.channel.send('Цикл остановлен')
 
-
+@client.command()
+async def stop(ctx):
+    await ctx.channel.purge(limit=1)
+    x = 2
+    await ctx.channel.send('Вы успешно остановили цикл')
+    
 
 @client.command()
 async def лидеры(ctx):
