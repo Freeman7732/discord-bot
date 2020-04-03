@@ -387,49 +387,37 @@ async def халява(ctx):
 async def start(ctx):
     while True:
         for member in ctx.guild.members:
-            role1 = discord.utils.get(ctx.guild.roles, id=655071265048231938)
-            role2 = discord.utils.get(ctx.guild.roles, id=655071258563837993)
-            role3 = discord.utils.get(ctx.guild.roles, id=655071258236551171)
-            role4 = discord.utils.get(ctx.guild.roles, id=655071254516072488)
-            role5 = discord.utils.get(ctx.guild.roles, id=673217046129147925)
-            if role1 in member.roles:
-                if member.name in economy and member.name not in ограничение3:
+            if member.name not in ограничение3 and member.name in economy:
+                role1 = discord.utils.get(ctx.guild.roles, id=655071265048231938)
+                role2 = discord.utils.get(ctx.guild.roles, id=655071258563837993)
+                role3 = discord.utils.get(ctx.guild.roles, id=655071258236551171)
+                role4 = discord.utils.get(ctx.guild.roles, id=655071254516072488)
+                role5 = discord.utils.get(ctx.guild.roles, id=673217046129147925)
+                if role1 in member.roles:
                     ограничение3.append(member.name)
                     asyncio.sleep(86400)
                     summa = economy[member.name]+500
                     economy[member.name] = summa
                     ограничение3.remove(member.name)
-                else:
-                    return
-            elif role2 in member.roles:
-                if member.name in economy and member.name not in ограничение3:
+                elif role2 in member.roles:
                     ограничение3.append(member.name)
                     asyncio.sleep(86400)
                     summaa = economy[member.name]+1000
                     economy[member.name] = summaa
                     ограничение3.remove(member.name)
-                else:
-                    return
-            elif role3 in member.roles:
-                if member.name in economy and member.name not in ограничение3:
+                elif role3 in member.roles:
                     ограничение3.append(member.name)
                     asyncio.sleep(86400)
                     summab = economy[member.name]+2000
                     economy[member.name] = summab
                     ограничение3.remove(member.name)
-                else:
-                    return
-            elif role4 in member.roles:
-                if member.name in economy and member.name not in ограничение3:
+                elif role4 in member.roles:
                     ограничение3.append(member.name)
                     asyncio.sleep(86400)
                     summac = economy[member.name]+3000
                     economy[member.name] = summac
                     ограничение3.remove(member.name)
-                else:
-                    return
-            elif role5 in member.roles:
-                if member.name in economy and member.name not in ограничение3:
+                elif role5 in member.roles:
                     ограничение3.append(member.name)
                     asyncio.sleep(86400)
                     summad = economy[member.name]+3750
