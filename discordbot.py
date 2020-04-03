@@ -382,58 +382,13 @@ async def халява(ctx):
         await ctx.channel.send('Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду')
 
 ограничение3=[]
-x = 1
 @client.command()
 async def start(ctx):
     await ctx.channel.purge(limit=1)
-    while x==1:
-        for member in ctx.guild.members:
-            if member.name not in ограничение3 and member.name in economy:
-                role1 = discord.utils.get(ctx.guild.roles, id=655071265048231938)
-                role2 = discord.utils.get(ctx.guild.roles, id=655071258563837993)
-                role3 = discord.utils.get(ctx.guild.roles, id=655071258236551171)
-                role4 = discord.utils.get(ctx.guild.roles, id=655071254516072488)
-                role5 = discord.utils.get(ctx.guild.roles, id=673217046129147925)
-                if role1 in member.roles:
-                    ограничение3.append(member.name)
-                    asyncio.sleep(86400)
-                    summa = economy[member.name]+500
-                    economy[member.name] = summa
-                    ограничение3.remove(member.name)
-                elif role2 in member.roles:
-                    ограничение3.append(member.name)
-                    asyncio.sleep(86400)
-                    summaa = economy[member.name]+1000
-                    economy[member.name] = summaa
-                    ограничение3.remove(member.name)
-                elif role3 in member.roles:
-                    ограничение3.append(member.name)
-                    asyncio.sleep(86400)
-                    summab = economy[member.name]+2000
-                    economy[member.name] = summab
-                    ограничение3.remove(member.name)
-                elif role4 in member.roles:
-                    ограничение3.append(member.name)
-                    asyncio.sleep(86400)
-                    summac = economy[member.name]+3000
-                    economy[member.name] = summac
-                    ограничение3.remove(member.name)
-                elif role5 in member.roles:
-                    ограничение3.append(member.name)
-                    asyncio.sleep(86400)
-                    summad = economy[member.name]+3750
-                    economy[member.name] = summad
-                    ограничение3.remove(member.name)
-                else:
-                    return
-            else:
-                await ctx.channel.send('Цикл остановлен')
 
 @client.command()
 async def stop(ctx):
     await ctx.channel.purge(limit=1)
-    x = 2
-    await ctx.channel.send('Вы успешно остановили цикл')
     
 
 @client.command()
