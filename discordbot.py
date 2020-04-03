@@ -18,12 +18,12 @@ async def on_ready():
     await client.change_presence(status=discord.Status.online, activity=discord.Game('>помощь'))
 
 @client.command(pass_context = True)
-
 async def помощь(ctx):
     #Помощь
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по командам')
-    emb.add_field(name='{}помощь'.format(PREFIX), value='Помощь')
+    emb = discord.Embed(title='Помощь по основным командам')
+    emb.add_field(name='{}помощь'.format(PREFIX), value='Помощь по основным командам')
+    emb.add_field(name='{}помощьэконом'.format(PREFIX), value='Помощь по играм')
     emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
     emb.add_field(name='{}одиночнаяфраза'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
     emb.add_field(name='{}многослов'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
@@ -34,6 +34,11 @@ async def помощь(ctx):
     emb.add_field(name='{}завершить'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
     emb.add_field(name='{}ходкрестик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
     emb.add_field(name='{}ходнолик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
+    await ctx.send(embed=emb)
+
+@client.command(pass_context = True)
+async def помощьэконом(ctx):
+    emb = discord.Embed(title='Помощь по экономике')
     emb.add_field(name='{}создатьбаланс'.format(PREFIX), value='Создать/обнулить свой баланс')
     emb.add_field(name='{}баланс'.format(PREFIX), value='Посмотреть баланс человека(В том числе себя)')
     emb.add_field(name='{}дать'.format(PREFIX), value='Дать денег человеку')
@@ -54,6 +59,7 @@ async def помощь(ctx):
     emb.add_field(name='{}приобрести'.format(PREFIX), value='Купить бизнес')
     emb.add_field(name='{}продать'.format(PREFIX), value='Продать бизнес')
     await ctx.send(embed=emb)
+
 #Угадайка
 guess = []
 @client.command(pass_context = True)
