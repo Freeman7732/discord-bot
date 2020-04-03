@@ -21,23 +21,22 @@ async def on_ready():
 async def помощь(ctx):
     #Помощь
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по основным командам')
-    emb.add_field(name='{}помощь'.format(PREFIX), value='Помощь по основным командам')
-    emb.add_field(name='{}помощьэконом'.format(PREFIX), value='Помощь по играм')
-    emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
-    emb.add_field(name='{}одиночнаяфраза'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
-    emb.add_field(name='{}многослов'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
-    emb.add_field(name='{}очиститьзагадки'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
-    emb.add_field(name='{}очиститьмногослов'.format(PREFIX), value='Удалить одно слово из списка(Доступно ведущему)')
-    emb.add_field(name='{}очиститьфразу'.format(PREFIX), value='Удалить фразу из списка(Доступно ведущему)')
-    emb.add_field(name='{}начать'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно ведущему)')
-    emb.add_field(name='{}завершить'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
-    emb.add_field(name='{}ходкрестик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
-    emb.add_field(name='{}ходнолик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
-    await ctx.send(embed=emb)
+    emb = discord.Embed(title='**Помощь по разделам**', colour=discord.Color.dark_red(), description='''
+┍━━━━╝🔶️╚━━━━┑
+Узнать подробнее об экономике:
+➥ >экономика
+
+Узнать подробнее о других командах:
+➥ >команды
+┕━━━━╗🔶️️╔━━━━┙
+''')
+    emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+    emb.set_thumbnail(url=ctx.guild.icon_url)
+    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
 
 @client.command(pass_context = True)
-async def помощьэконом(ctx):
+async def экономика(ctx):
+    await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Помощь по экономике')
     emb.add_field(name='{}создатьбаланс'.format(PREFIX), value='Создать/обнулить свой баланс')
     emb.add_field(name='{}баланс'.format(PREFIX), value='Посмотреть баланс человека(В том числе себя)')
@@ -58,6 +57,24 @@ async def помощьэконом(ctx):
     emb.add_field(name='{}бизнесы'.format(PREFIX), value='Посмотреть список бизнесов')
     emb.add_field(name='{}приобрести'.format(PREFIX), value='Купить бизнес')
     emb.add_field(name='{}продать'.format(PREFIX), value='Продать бизнес')
+    await ctx.send(embed=emb)
+
+@client.command(pass_context = True)
+async def команды(ctx):
+    await ctx.channel.purge(limit=1)
+    emb = discord.Embed(title='Помощь по основным командам')
+    emb.add_field(name='{}помощь'.format(PREFIX), value='Помощь по разделам')
+    emb.add_field(name='{}экономика'.format(PREFIX), value='Помощь по экономике')
+    emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
+    emb.add_field(name='{}одиночнаяфраза'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
+    emb.add_field(name='{}многослов'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
+    emb.add_field(name='{}очиститьзагадки'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
+    emb.add_field(name='{}очиститьмногослов'.format(PREFIX), value='Удалить одно слово из списка(Доступно ведущему)')
+    emb.add_field(name='{}очиститьфразу'.format(PREFIX), value='Удалить фразу из списка(Доступно ведущему)')
+    emb.add_field(name='{}начать'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно ведущему)')
+    emb.add_field(name='{}завершить'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
+    emb.add_field(name='{}ходкрестик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
+    emb.add_field(name='{}ходнолик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
     await ctx.send(embed=emb)
 
 #Угадайка
