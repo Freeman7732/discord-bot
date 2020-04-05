@@ -413,15 +413,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         message3 = await ctx.channel.send(embed=emb)
                         await message3.add_reaction(emoji1)
                         @client.event
-                            async def on_raw_reaction_add(payload):
-                                if payload.message_id == message3.id:
-                                    channel = client.get_channel(payload.channel_id)
-                                    message = await channel.fetch_message(payload.message_id)
-                                    member = discord.utils.get(message.guild.members, id=payload.user_id)
-                                    if payload.user_id == 682484467272908809:
-                                        return
-                                    else:
-                                        участники.append(member)
+                        async def on_raw_reaction_add(payload):
+                            if payload.message_id == message3.id:
+                                channel = client.get_channel(payload.channel_id)
+                                message = await channel.fetch_message(payload.message_id)
+                                member = discord.utils.get(message.guild.members, id=payload.user_id)
+                                if payload.user_id == 682484467272908809:
+                                    return
+                                else:
+                                    участники.append(member)
                         @client.event
                         async def on_raw_reaction_remove(payload):
                             if payload.message_id == message3.id:
