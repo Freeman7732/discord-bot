@@ -377,7 +377,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     if payload.user_id == 682484467272908809:
                                         return
                                     elif role in member.roles:
-                                        участники.append(member)
+                                        участники.append(member.name)
                                     else:
                                         await message3.remove_reaction(emoji1,member)
                             @client.event
@@ -386,7 +386,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     channel = client.get_channel(payload.channel_id)
                                     message = await channel.fetch_message(payload.message_id)
                                     member = discord.utils.get(message.guild.members, id=payload.user_id)
-                                    участники.remove(member)
+                                    участники.remove(member.name)
                             await asyncio.sleep(time1)
                             emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                             f'''
@@ -421,14 +421,14 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 if payload.user_id == 682484467272908809:
                                     return
                                 else:
-                                    участники.append(member)
+                                    участники.append(member.name)
                         @client.event
                         async def on_raw_reaction_remove(payload):
                             if payload.message_id == message3.id:
                                 channel = client.get_channel(payload.channel_id)
                                 message = await channel.fetch_message(payload.message_id)
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
-                                участники.remove(member)
+                                участники.remove(member.name)
                         await asyncio.sleep(time1)
                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                         f'''
@@ -554,7 +554,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     if payload.user_id == 682484467272908809:
                                         return
                                     elif role in member.roles:
-                                        участники.append(member)
+                                        участники.append(member.name)
                                     else:
                                         await message3.remove_reaction(emoji1,member)
                             @client.event
@@ -563,7 +563,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     channel = client.get_channel(payload.channel_id)
                                     message = await channel.fetch_message(payload.message_id)
                                     member = discord.utils.get(message.guild.members, id=payload.user_id)
-                                    участники.remove(member)
+                                    участники.remove(member.name)
                             await asyncio.sleep(time1)
                             emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                             f'''
