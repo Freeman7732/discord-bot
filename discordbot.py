@@ -539,6 +539,9 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
             else:
                 if time1!=0 and time1>0:
                     if winners!=0 and winners>0:
+                        minute = time1/60
+                        hour = minute/60           
+                        emoji1 = '👌'
                         emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
                         f'''
                         Нажмите реакцию {emoji1} ниже, чтобы участвовать
