@@ -17,7 +17,7 @@ async def on_ready():
     await client.change_presence(status=discord.Status.online, activity=discord.Game(':помощь'))
 @client.command(pass_context = True)
 async def помощь(ctx):
-    emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.dark_gold,description=
+    emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.dark_gold(),description=
     '''
     ┍━━━━╝🔶️╚━━━━┑
     Узнать подробнее об экономике:
