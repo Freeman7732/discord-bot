@@ -268,15 +268,13 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
             if role0!=0 and role0>0:
                 if time1!=0 and time1>0:
                     if winners!=0 and winners>0:
-                        minute = time1/60
-                        hour = minute/60
                         emoji1 = '👌'
                         channel1 = discord.utils.get(client.get_all_channels(), id=chan_id)
                         if channel1 in ctx.guild.channels:
                             emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
                             f'''
                             Нажмите реакцию {emoji1} ниже, чтобы участвовать
-                            Время до окончания - {hour} часов {minute} минут {time1} секунд
+                            Время до окончания - {time1} секунд
                             Составил - {author.mention}
                             ''')
                             message3 = await channel1.send(embed=emb)
@@ -308,6 +306,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 {random.sample(участники, winners)}
                                 ''')
                                 await channel1.send(embed=emb2)
+                                участники.clear()
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
@@ -317,15 +316,13 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                 else:
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')
             else:
-                minute = time1/60
-                hour = minute/60
                 emoji1 = '👌'
                 channel1 = discord.utils.get(client.get_all_channels(), id=chan_id)
                 if channel1 in ctx.guild.channels:
                     emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
                     f'''
                     Нажмите реакцию {emoji1} ниже, чтобы участвовать
-                    Время до окончания - {hour} часов {minute} минут {time1} секунд
+                    Время до окончания - {time1} секунд
                     Составил - {author.mention}
                     ''')
                     message3 = await channel1.send(embed=emb)
@@ -353,16 +350,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                     {random.sample(участники, winners)}
                     ''')
                     await channel1.send(embed=emb2)
+                    участники.clear()
                 else:
                     await ctx.channel.send(f'Канала под айди {chan_id} нет')
-        else:
-            minute = time1/60
-            hour = minute/60           
+        else: 
             emoji1 = '👌'
             emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
             f'''
             Нажмите реакцию {emoji1} ниже, чтобы участвовать
-            Время до окончания - {hour} часов {minute} минут {time1} секунд
+            Время до окончания - {time1} секунд
             Составил - {author.mention}
             ''')
             message3 = await ctx.channel.send(embed=emb)
@@ -394,6 +390,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                 {random.sample(участники, winners)}
                 ''')
                 await ctx.channel.send(embed=emb2)
+                участники.clear()
             else:
                 await ctx.channel.send(f'Роли под айди {role0} нет')
     else:
@@ -401,15 +398,13 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
             if role0!=0 and role0>0:
                 if time1!=0 and time1>0:
                     if winners!=0 and winners>0:
-                        minute = time1/60
-                        hour = minute/60
                         emoji1 = '👌'
                         channel1 = discord.utils.get(client.get_all_channels(), id=chan_id)
                         if channel1 in ctx.guild.channels:
                             emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
                             f'''
                             Нажмите реакцию {emoji1} ниже, чтобы участвовать
-                            Время до окончания - {hour} часов {minute} минут {time1} секунд
+                            Время до окончания - {time1} секунд
                             Составил - {author.mention}
                             ''')
                             message3 = await channel1.send(embed=emb)
@@ -441,6 +436,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 {random.sample(участники, winners)}
                                 ''')
                                 await channel1.send(embed=emb2)
+                                участники.clear()
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
@@ -450,15 +446,13 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                 else:
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')
             else:
-                minute = time1/60
-                hour = minute/60
                 emoji1 = '👌'
                 channel1 = discord.utils.get(client.get_all_channels(), id=chan_id)
                 if channel1 in ctx.guild.channels:
                     emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
                     f'''
                     Нажмите реакцию {emoji1} ниже, чтобы участвовать
-                    Время до окончания - {hour} часов {minute} минут {time1} секунд
+                    Время до окончания - {time1} секунд
                     Составил - {author.mention}
                     ''')
                     message3 = await channel1.send(embed=emb)
@@ -486,19 +480,18 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                     {random.sample(участники, winners)}
                     ''')
                     await channel1.send(embed=emb2)
+                    участники.clear()
                 else:
                     await ctx.channel.send(f'Канала под айди {chan_id} нет')
         else:
             if role0!=0 and role0>0:
                 if time1!=0 and time1>0:
-                    if winners!=0 and winners>0:
-                        minute = time1/60
-                        hour = minute/60           
+                    if winners!=0 and winners>0: 
                         emoji1 = '👌'
-                        emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
+                        emb = discord.Embed(title=f'',colour=discord.Color.dark_purple(),description=
                         f'''
                         Нажмите реакцию {emoji1} ниже, чтобы участвовать
-                        Время до окончания - {hour} часов {minute} минут {time1} секунд
+                        Время до окончания - {time1} секунд
                         Составил - {author.mention}
                         ''')
                         message3 = await ctx.channel.send(embed=emb)
@@ -530,6 +523,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             {random.sample(участники, winners)}
                             ''')
                             await ctx.channel.send(embed=emb2)
+                            участники.clear()
                         else:
                             await ctx.channel.send(f'Роли под айди {role0} нет')
                     else:
@@ -538,14 +532,12 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')       
             else:
                 if time1!=0 and time1>0:
-                    if winners!=0 and winners>0:
-                        minute = time1/60
-                        hour = minute/60           
+                    if winners!=0 and winners>0:     
                         emoji1 = '👌'
-                        emb = discord.Embed(title=f'**{name}**',colour=discord.Color.dark_purple(),description=
+                        emb = discord.Embed(title=f'',colour=discord.Color.dark_purple(),description=
                         f'''
                         Нажмите реакцию {emoji1} ниже, чтобы участвовать
-                        Время до окончания - {hour} часов {minute} минут {time1} секунд
+                        Время до окончания - {time1} секунд
                         Составил - {author.mention}
                         ''')
                         message3 = await ctx.channel.send(embed=emb)
@@ -573,6 +565,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         {random.sample(участники, winners)}
                         ''')
                         await ctx.channel.send(embed=emb2)
+                        участники.clear()
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
