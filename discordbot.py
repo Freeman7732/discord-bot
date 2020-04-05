@@ -17,6 +17,7 @@ async def on_ready():
     await client.change_presence(status=discord.Status.online, activity=discord.Game(':помощь'))
 @client.command(pass_context = True)
 async def помощь(ctx):
+    await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.dark_gold(),description=
     '''
     ┍━━━━╝🔶️╚━━━━┑
@@ -260,6 +261,7 @@ async def багрепорт(ctx,member:discord.Member,*,arg):
 @client.command()
 @commands.has_permissions(administrator=True)
 async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),role0=int()):
+    await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if name!=None:
         if chan_id!=0 and chan_id>0:
