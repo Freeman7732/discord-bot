@@ -14,12 +14,26 @@ client.remove_command('help')
 @client.event
 async def on_ready():
     print('BOT launched')
-    await client.change_presence(status=discord.Status.online, activity=discord.Game('>команды'))
+    await client.change_presence(status=discord.Status.online, activity=discord.Game(':помощь'))
+@client.command(pass_context = True)
+async def помощь(ctx):
+    emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.dark_gold,description=
+    '''
+    ┍━━━━╝🔶️╚━━━━┑
+    Узнать подробнее об экономике:
+    ➥ *экономика
+
+    Узнать подробнее о других командах:
+    ➥ :команды
+    ┕━━━━╗🔶️️╔━━━━┙
+    ''')
+    await ctx.send(embed=emb)
+
 @client.command(pass_context = True)
 async def команды(ctx):
     #Помощь
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по основным командам')
+    emb = discord.Embed(title='**Помощь по основным командам**')
     emb.add_field(name='{}команды'.format(PREFIX), value='Помощь по командам')
     emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
     emb.add_field(name='{}одиночнаяфраза'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
@@ -88,6 +102,8 @@ TheBoard = {
          'lowL':' ', 'lowM':' ', 'lowR':' '}
 player1=[]
 player2=[]
+
+NUM=(1,2)
 
 @client.command()
 @commands.has_role('👱🏿Ведущий "Крестики-нолики"')
@@ -269,44 +285,76 @@ ROLES={
     '🤔':670337311602638914,
     '🤠':690187973878349899
 }
+ROLES2={
+    '👍':692671316532265030
+}
 @client.command()
 @commands.has_permissions(administrator=True)
 async def reaction_checker(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='', colour=discord.Color.purple(), description='🐍 - Лесная возня\n\n🤔 - Угадай-ка\n\n🤠 - Крестики-нолики')
-    message = await ctx.channel.send(embed=emb)
+    message1 = await ctx.channel.send(embed=emb)
     emoji1 = '🐍'
     emoji2 = '🤔'
     emoji3 = '🤠'
-    await message.add_reaction(emoji1)
-    await message.add_reaction(emoji2)
-    await message.add_reaction(emoji3)
+    emoji4 = '👍'
+    await message1.add_reaction(emoji1)
+    await message1.add_reaction(emoji2)
+    await message1.add_reaction(emoji3)
+    emb2 = discord.Embed(title='📰**Для ивентов!**', colour=discord.Color.purple(), description=
+    '''
+    **Чтобы не отвлекать людей, которые не хотят участвовать в ивентах. Мы 
+    сделали вот такую штучку. Нажмите на реакцию и вы будете получать пинг 
+    на ивент, а если не хотите, тогда не нажимайте. В ивентах различные призы.
+    Также и рулетки.**
 
-NUM=(1,2)
-@client.event
-async def on_raw_reaction_add(payload):
-    if payload.channel_id == 661255191051501568:
-        channel = client.get_channel(payload.channel_id)
-        message = await channel.fetch_message(payload.message_id)
-        member = discord.utils.get(message.guild.members, id=payload.user_id)
-        emoji=str(payload.emoji)
-        role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
-        if payload.user_id == 682484467272908809:
-            return
-        else:
-            await member.add_roles(role)
 
-            
-@client.event
-async def on_raw_reaction_remove(payload):
-    if payload.channel_id == 661255191051501568:
-        channel = client.get_channel(payload.channel_id)
-        message = await channel.fetch_message(payload.message_id)
-        member = discord.utils.get(message.guild.members, id=payload.user_id)
-        emoji=str(payload.emoji)
-        role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
-        await member.remove_roles(role)
-
+    **Нажмите, чтобы получить роль -** @Events
+    ''')
+    emb2.set_footer(text='Администрация ХК',icon_url=ctx.guild.icon_url)
+    message2 = await ctx.channel.send(embed=emb2)
+    await message2.add_reaction(emoji4)
+    @client.event
+    async def on_raw_reaction_add(payload):
+        if payload.message_id == message1.id:
+            channel = client.get_channel(payload.channel_id)
+            message = await channel.fetch_message(payload.message_id)
+            member = discord.utils.get(message.guild.members, id=payload.user_id)
+            emoji=str(payload.emoji)
+            role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
+            if payload.user_id == 682484467272908809:
+                return
+            else:
+                await member.add_roles(role)
+        elif payload.message_id == message2.id:
+            channel = client.get_channel(payload.channel_id)
+            message = await channel.fetch_message(payload.message_id)
+            member = discord.utils.get(message.guild.members, id=payload.user_id)
+            emoji=str(payload.emoji)
+            role = discord.utils.get(message.guild.roles, id=ROLES2[emoji])
+            if payload.user_id == 682484467272908809:
+                return
+            else:
+                await member.add_roles(role)
+    @client.event
+    async def on_raw_reaction_remove(payload):
+        if payload.message_id == message1.id:
+            channel = client.get_channel(payload.channel_id)
+            message = await channel.fetch_message(payload.message_id)
+            member = discord.utils.get(message.guild.members, id=payload.user_id)
+            emoji=str(payload.emoji)
+            role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
+            await member.remove_roles(role)        
+        elif payload.message_id == message2.id:
+            channel = client.get_channel(payload.channel_id)
+            message = await channel.fetch_message(payload.message_id)
+            member = discord.utils.get(message.guild.members, id=payload.user_id)
+            emoji=str(payload.emoji)
+            role = discord.utils.get(message.guild.roles, id=ROLES2[emoji])
+            if payload.user_id == 682484467272908809:
+                return
+            else:
+                await member.remove_roles(role)
 
 token = os.environ.get('BOT_TOKEN')
 client.run(token)
