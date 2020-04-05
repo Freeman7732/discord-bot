@@ -548,7 +548,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         Время до окончания - {hour} часов {minute} минут {time1} секунд
                         Составил - {author.mention}
                         ''')
-                        message3 = await channel1.send(embed=emb)
+                        message3 = await ctx.channel.send(embed=emb)
                         await message3.add_reaction(emoji1)
                         @client.event
                         async def on_raw_reaction_add(payload):
@@ -572,7 +572,7 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         f'''
                         {random.sample(участники, winners)}
                         ''')
-                        await channel1.send(embed=emb2)
+                        await ctx.channel.send(embed=emb2)
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
