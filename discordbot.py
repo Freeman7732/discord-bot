@@ -618,6 +618,11 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                 else:
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')
 
+@client.command(pass_context = True)
+@commands.has_permissions(administrator=True)
+async def проверочка(ctx):
+    await ctx.channel.send(f'{list(участники)} - наши участники')
+
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
