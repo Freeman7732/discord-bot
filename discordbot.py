@@ -5,10 +5,8 @@ import os
 from discord.ext import commands,tasks
 import asyncio
 PREFIX = ':'
-
 client = commands.Bot(command_prefix=PREFIX)
 client.remove_command('help')
-
 @client.event
 async def on_ready():
     print('BOT launched')
@@ -23,14 +21,13 @@ async def помощь(ctx):
     ➥ *экономика
     
     Узнать подробнее об лвлах:
-    ➥ _лвлы
+    ➥ :лвлы
 
     Узнать подробнее о других командах:
     ➥ :команды
     ┕━━━━╗🔶️️╔━━━━┙
     ''')
     await ctx.send(embed=emb)
-
 @client.command()
 async def команды(ctx):
     #Помощь
@@ -52,8 +49,20 @@ async def команды(ctx):
     emb.add_field(name='{}сказать'.format(PREFIX), value='Написать в чат через бота(Доступно Staff)')
     emb.add_field(name='{}новости'.format(PREFIX), value='Написать новость(Доступно администрации)')
     emb.add_field(name='{}рулетка'.format(PREFIX), value='Сделать рулетку, (time),(winners_count),[name],[chanel_id],[role_id](Доступно администрации)')
+    emb.add_field(name='{}лвлы'.format(PREFIX), value='Помощь по лвлам')
+    emb.add_field(name='{}ранк'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
+    emb.add_field(name='{}лидеры'.format(PREFIX), value='Посмотреть лидеров по лвлу')
+    emb.add_field(name='{}перезапустить_лвлы'.format(PREFIX), value='Перезапуск системы лвлов(Доступно администрации)')
     await ctx.send(embed=emb)
-
+@client.command(pass_context = True)
+async def лвлы(ctx):
+    await ctx.channel.purge(limit=1)
+    emb = discord.Embed(title='Помощь по экономике')
+    emb.add_field(name='{}лвлы'.format(PREFIX), value='Помощь по лвлам')
+    emb.add_field(name='{}ранк'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
+    emb.add_field(name='{}лидеры'.format(PREFIX), value='Посмотреть лидеров по лвлу')
+    emb.add_field(name='{}перезапустить_лвлы'.format(PREFIX), value='Перезапуск системы лвлов(Доступно администрации)')
+    await ctx.send(embed=emb)
 #Угадайка
 guess = []
 @client.command()
@@ -100,8 +109,6 @@ async def очиститьфразу(ctx, *, arg):
         await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
     else:
         await ctx.channel.send('Данная загадка вне списка')
-
-
 #Крестики-нолики
 TheBoard = {
          'topL':' ', 'topM':' ', 'topR':' ',
@@ -109,9 +116,7 @@ TheBoard = {
          'lowL':' ', 'lowM':' ', 'lowR':' '}
 player1=[]
 player2=[]
-
 NUM=(1,2)
-
 @client.command()
 @commands.has_role(686912849041424385)
 async def начать(ctx):
@@ -148,8 +153,7 @@ async def начать(ctx):
                 player1.remove(member)
             elif member in player2:
                 await channel.send(str(player2) + ' - играющий за нолик удалён')
-                player2.remove(member)
-    
+                player2.remove(member)   
 @client.command()
 async def ходкрестик(ctx,move=None):
     await ctx.channel.purge(limit=1)
@@ -198,7 +202,6 @@ async def ходнолик(ctx,move=None):
                 turn = 'O'
     else:
         await ctx.channel.send('Вы не второй игрок')
-
 @client.command()
 @commands.has_role(686912849041424385)
 async def завершить(ctx):
@@ -221,7 +224,9 @@ async def завершить(ctx):
         await ctx.channel.send('Ячейки очищены')
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
-
+leveling1={} #экспи
+leveling2={} #лвлы
+limit=[]
 @client.event
 async def on_message(message):
     await client.process_commands(message)
@@ -231,9 +236,45 @@ async def on_message(message):
         await message.channel.send('{} - первый победитель'.format(author))
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
+    if message.channel.id == 692459364149100645 and leveling2[author.name]!=100 and leveling1[author.name]!=55100 and author.name not in limit:
+        if author.name in leveling1 and author.name in leveling2:
+            limit.append(author.name)
+            leveling1[author.name]+=random.randint(15,25)
+            await asyncio.sleep(60)
+            limit.remove(author.name)
+        else:
+            leveling1[author.name]=0
+            leveling2[author.name]=0
+@client.command()
+async def ранк(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    author = ctx.message.author
+    if member.name in leveling1 and member.name in leveling2:
+        exp = 5*leveling2[author.name]**2+50*leveling2[author.name]+100
+        if leveling1[author.name]>=exp:
+            leveling2[author.name]+=1
+        emb = discord.Embed(title='**Rank**', colour=discord.Color.dark_green(), description=f'{author.name} лвл - {leveling2}, {leveling1[author.name]}/{exp}')
+        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+        emb.set_thumbnail(url=ctx.guild.icon_url)
+        emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+        await ctx.channel.send(embed=emb)
+    else:
+        leveling1[author.name]=0
+        leveling2[author.name]=0
+@client.command()
+async def лидеры(ctx):
+    await ctx.channel.purge(limit=1)
+    sorted_lvls = sorted(leveling2.items(), key=lambda x: -x[1])
+    for i in sorted_lvls:
+        await ctx.channel.send('**'+str(i[0])+'**' + ':' + '**'+str(i[1])+' Лвл**')
+@client.command()
+async def перезапустить_лвлы(ctx):
+    await ctx.channel.purge(limit=1)
+    leveling1.clear()
+    leveling2.clear()
+    limit.clear()
 
 without_mean=('привет','как дела','что делать','бот не работает')
-
 @client.command()
 async def багрепорт(ctx,member:discord.Member,*,arg):
     await ctx.channel.purge(limit=1)
@@ -256,9 +297,7 @@ async def багрепорт(ctx,member:discord.Member,*,arg):
             await member.send(embed=emb)
         else:
             await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
-
 участники=[]
-
 @client.command()
 @commands.has_permissions(administrator=True)
 async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),role0=int()):
@@ -626,7 +665,6 @@ async def правила(ctx):
     emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
     emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
     await ctx.send(embed=emb)
-
 @client.command(pass_context = True)
 @commands.has_permissions(administrator=True)
 async def новости(ctx, channelid=int(), *, new):
@@ -638,15 +676,12 @@ async def новости(ctx, channelid=int(), *, new):
     emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
-
-
 @client.command()
 @commands.has_role('Staff')
 async def сказать(ctx, channelid=int(), *, arg):
     await ctx.channel.purge(limit=1)
     channel=discord.utils.get(client.get_all_channels(), id=channelid)
     await channel.send(arg)
-
 ROLES={
     '🐍':661254521393250363,
     '🤔':670337311602638914,
@@ -722,6 +757,5 @@ async def reaction_checker(ctx):
                 return
             else:
                 await member.remove_roles(role)
-
 token = os.environ.get('BOT_TOKEN')
 client.run(token)
