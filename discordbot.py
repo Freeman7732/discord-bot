@@ -239,8 +239,8 @@ async def on_message(message):
         await message.channel.send('{} - первый победитель'.format(author))
         guess.remove(msg)
         await message.channel.send('Данная загадка теперь удалена из списка')
-    if message.channel.id == 692459364149100645 and leveling2[author.name]!=100 and leveling1[author.name]!=55100 and author.name not in limit:
-        if author.name in leveling1 and author.name in leveling2:
+    if message.channel.id == 692459364149100645 and author.name not in limit:
+        if author.name in leveling1 and author.name in leveling2 and leveling2[author.name]!=100 and leveling1[author.name]!=55100:
             limit.append(author.name)
             leveling1[author.name]+=random.randint(15,25)
             await asyncio.sleep(60)
@@ -295,7 +295,6 @@ async def перезапустить_лвлы(ctx):
     leveling1.clear()
     leveling2.clear()
     limit.clear()
-
 without_mean=('привет','как дела','что делать','бот не работает')
 @client.command()
 async def багрепорт(ctx,member:discord.Member,*,arg):
@@ -679,6 +678,43 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')
+@client.command()
+@commands.has_role(655752102148177941)
+async def мут(ctx,member:discord.Member,time2=int(),*,reason=None):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    if reason==None:
+        role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+        if role not in member.roles:
+            await member.add_roles(role)
+            await member.send(f'{author.name} замутил вас на {time2} секунд, без причины')
+            await ctx.channel.send(f'{author.name} вы замутили {member.name} на {time2} секунд, без причины')
+            await asyncio.sleep(time2)
+            await member.remove_roles(role)
+        else:
+            return
+    else:
+        if role not in member.roles:
+            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+            await member.add_roles(role)
+            await member.send(f'{author.name} замутил вас на {time2} секунд, по причине {reason}')
+            await ctx.channel.send(f'{author.name} вы замутили {member.name} на {time2} секунд, по причине {reason}')
+            await asyncio.sleep(time2)
+            await member.remove_roles(role)
+        else:
+            return
+@client.command()
+@commands.has_role(655752102148177941)
+async def анмут(ctx,member:discord.Member):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+    if role in member.roles:
+        await member.remove_roles(role)
+        await member.send(f'{member.name} вас размутил {author.name}')
+        await ctx.channel.send(f'{author.name} вы размутили {member.name}')
+    else:
+        await ctx.channel.send(f'{author.name} у {member.name} нету роли Muted')
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
