@@ -50,6 +50,7 @@ async def команды(ctx):
     emb.add_field(name='{}сказать'.format(PREFIX), value='Написать в чат через бота(Доступно Staff)')
     emb.add_field(name='{}новости'.format(PREFIX), value='Написать новость(Доступно администрации)')
     emb.add_field(name='{}рулетка'.format(PREFIX), value='Сделать рулетку, (time),(winners_count),[name],[chanel_id],[role_id](Доступно администрации)')
+    emb.add_field(name='{}экстрзав'.format(PREFIX), value='Экстренно завершить рулетку(Доступно администратору)')
     emb.add_field(name='{}лвлы'.format(PREFIX), value='Помощь по лвлам')
     emb.add_field(name='{}ранк'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
     emb.add_field(name='{}лидеры'.format(PREFIX), value='Посмотреть лидеров по лвлу')
@@ -678,6 +679,22 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')
+@client.command()
+@commands.has_permissions(administrator=True)
+async def экстреннодоб(ctx,members: commands.Greedy[discord.Member]):
+    await ctx.channel.purge(limit=1)
+    for member in members:
+        участники.append(member.name)
+@client.command()
+@commands.has_permissions(administrator=True)
+async def эктрзав(ctx,winners=int()):
+    await ctx.channel.purge(limit=1)
+    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+    f'''
+    {random.sample(участники, winners)}
+    ''')
+    await ctx.channel.send(embed=emb2)
+    участники.clear()
 @client.command()
 @commands.has_role(655752102148177941)
 async def мут(ctx,member:discord.Member,time2=int(),*,reason=None):
