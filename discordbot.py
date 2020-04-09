@@ -1,9 +1,7 @@
 import discord
 import random
-import time
 import typing
 import os
-from threading import Timer
 from discord.ext import commands,tasks
 import asyncio
 PREFIX = ':'
@@ -15,7 +13,7 @@ client.remove_command('help')
 async def on_ready():
     print('BOT launched')
     await client.change_presence(status=discord.Status.online, activity=discord.Game(':помощь'))
-@client.command(pass_context = True)
+@client.command()
 async def помощь(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.dark_gold(),description=
@@ -33,7 +31,7 @@ async def помощь(ctx):
     ''')
     await ctx.send(embed=emb)
 
-@client.command(pass_context = True)
+@client.command()
 async def команды(ctx):
     #Помощь
     await ctx.channel.purge(limit=1)
@@ -58,8 +56,8 @@ async def команды(ctx):
 
 #Угадайка
 guess = []
-@client.command(pass_context = True)
-@commands.has_role('🤔Ведущий "Угадай-ка"')
+@client.command()
+@commands.has_role(670337141745778688)
 async def одиночнаяфраза(ctx, *, arg):
     await ctx.channel.purge(limit=1)
     if len(guess)<15:
@@ -67,8 +65,8 @@ async def одиночнаяфраза(ctx, *, arg):
         await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
     else:
         await ctx.channel.send('Слишком много загадок!')
-@client.command(pass_context = True)
-@commands.has_role('🤔Ведущий "Угадай-ка"')
+@client.command()
+@commands.has_role(670337141745778688)
 async def многослов(ctx, *args):
     for arg in args:
         if len(guess)<15:
@@ -76,15 +74,15 @@ async def многослов(ctx, *args):
             await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
         else:
             await ctx.channel.send('Слишком много загадок!')
-@client.command(pass_context = True)
-@commands.has_role('🤔Ведущий "Угадай-ка"')
+@client.command()
+@commands.has_role(670337141745778688)
 async def очиститьзагадки(ctx):
     await ctx.channel.purge(limit=1)
     for i in guess:
         guess.remove(i)
     await ctx.channel.send('Список успешно стёрт')
-@client.command(pass_context = True)
-@commands.has_role('🤔Ведущий "Угадай-ка"')
+@client.command()
+@commands.has_role(670337141745778688)
 async def очиститьмногослов(ctx, *args):
     await ctx.channel.purge(limit=1)
     for arg in args:
@@ -93,8 +91,8 @@ async def очиститьмногослов(ctx, *args):
             await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
         else:
             await ctx.channel.send('Данная загадка вне списка')
-@client.command(pass_context = True)
-@commands.has_role('🤔Ведущий "Угадай-ка"')
+@client.command()
+@commands.has_role(670337141745778688)
 async def очиститьфразу(ctx, *, arg):
     await ctx.channel.purge(limit=1)
     if arg.lower() in guess:
@@ -115,7 +113,7 @@ player2=[]
 NUM=(1,2)
 
 @client.command()
-@commands.has_role('👱🏿Ведущий "Крестики-нолики"')
+@commands.has_role(686912849041424385)
 async def начать(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
@@ -202,7 +200,7 @@ async def ходнолик(ctx,move=None):
         await ctx.channel.send('Вы не второй игрок')
 
 @client.command()
-@commands.has_role('👱🏿Ведущий "Крестики-нолики"')
+@commands.has_role(686912849041424385)
 async def завершить(ctx):
     await ctx.channel.purge(limit=1)
     if len(player1)==1 and len(player2)==1:
