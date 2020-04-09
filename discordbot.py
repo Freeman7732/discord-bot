@@ -23,6 +23,9 @@ async def помощь(ctx):
     ┍━━━━╝🔶️╚━━━━┑
     Узнать подробнее об экономике:
     ➥ *экономика
+    
+    Узнать подробнее об лвлах:
+    ➥ _лвлы
 
     Узнать подробнее о других командах:
     ➥ :команды
@@ -617,12 +620,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
                     await ctx.channel.send(f'Нельзя установить таймер на {time1} секунд')
-
-@client.command(pass_context = True)
-@commands.has_permissions(administrator=True)
-async def проверочка(ctx):
-    await ctx.channel.send(f'{list(участники)} - наши участники')
-
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
