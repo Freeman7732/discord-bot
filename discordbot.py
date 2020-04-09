@@ -253,7 +253,7 @@ async def on_message(message):
     results1 = re.findall(r'discord[\w./]+', anti_spam[author.name])
     if len(results1)==0:
         for i in anti_spam:
-            anti_spam.pop(i.name)
+            anti_spam.pop(i)
     else:
         await message.channel.purge(limit=1)
         await message.channel.send(f'{author.mention} запрещено использовать invite links!')
