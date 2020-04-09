@@ -250,7 +250,7 @@ async def on_message(message):
             leveling1[author.name]=0
             leveling2[author.name]=0
     anti_spam.append(msg)
-    results1 = re.findall(r'discord[\w./]+', str(anti_spam))
+    results1 = re.findall(r'discord\.gg/\w+', anti_spam)
     if len(results1)==0:
         for i in anti_spam:
             anti_spam.remove(i)
