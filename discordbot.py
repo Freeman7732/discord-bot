@@ -2,6 +2,7 @@ import discord
 import random
 import typing
 import os
+import re
 from discord.ext import commands,tasks
 import asyncio
 PREFIX = ':'
@@ -224,13 +225,15 @@ async def завершить(ctx):
         await ctx.channel.send('Ячейки очищены')
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
+anti_spam={}
+warnings=[]
 leveling1={} #экспи
 leveling2={} #лвлы
 limit=[]
 @client.event
 async def on_message(message):
     await client.process_commands(message)
-    author=message.author.name
+    author=message.author
     msg = message.content.lower()
     if msg in guess and message.channel.id == 670335107617390678:
         await message.channel.send('{} - первый победитель'.format(author))
@@ -245,6 +248,25 @@ async def on_message(message):
         else:
             leveling1[author.name]=0
             leveling2[author.name]=0
+    anti_spam[author.name]=msg
+    results1 = re.findall(r'https[\w:/discord.gg]+', anti_spam[author.name])
+    if len(results1)==0:
+        for i in anti_spam:
+            anti_spam.pop(i.name)
+    else:
+        await message.channel.purge(limit=1)
+        await message.channel.send(f'{author.mention} запрещено использовать invite links!')
+        warnings.append(author.name)
+        if warnings.count(author.name)==2:
+            role = discord.utils.get(message.guild.roles,id=655356144965124096)
+            await author.add_roles(role)
+            await author.send(f'{author.mention} вас замутили на 1 час')
+            await asyncio.sleep(60)
+            await author.remove_roles(role)
+            for i in warnings:
+                warnings.remove(i.name)
+        else:
+            return
 @client.command()
 async def ранк(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
