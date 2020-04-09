@@ -249,7 +249,7 @@ async def on_message(message):
             leveling1[author.name]=0
             leveling2[author.name]=0
     anti_spam[author.name]=msg
-    results1 = re.findall(r'https[\w:/discord.gg]+', anti_spam[author.name])
+    results1 = re.findall(r'discord[\w./]+', anti_spam[author.name])
     if len(results1)==0:
         for i in anti_spam:
             anti_spam.pop(i.name)
