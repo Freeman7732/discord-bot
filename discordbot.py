@@ -52,7 +52,8 @@ async def команды(ctx):
     emb.add_field(name='{}ходкрестик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
     emb.add_field(name='{}ходнолик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
     emb.add_field(name='{}reactionchecker'.format(PREFIX), value='Запустить проверку на реакцию(Доступно администрации)')
-    emb.add_field(name='{}багрепорт(@member),(text)'.format(PREFIX), value='Отправить репорт о баге бота')
+    emb.add_field(name='{}багрепорт(text)'.format(PREFIX), value='Отправить репорт о баге бота')
+    emb.add_field(name='{}репорт(text)'.format(PREFIX), value='Отправить репорт о человеке')
     emb.add_field(name='{}сказать(channel_id),(text)'.format(PREFIX), value='Написать в чат через бота(Доступно Staff)')
     emb.add_field(name='{}новости(channel_id),(text)'.format(PREFIX), value='Написать новость(Доступно администрации)')
     emb.add_field(name='{}рулетка(time),(winners_count),[name],[channel_id],[role_id]'.format(PREFIX), value='Сделать рулетку,(Доступно администрации)')
@@ -311,27 +312,40 @@ async def перезапустить_лвлы(ctx):
     limit.clear()
 without_mean=('привет','как дела','что делать','бот не работает')
 @client.command()
-async def багрепорт(ctx,member:discord.Member,*,arg):
+async def багрепорт(ctx,*,arg=None):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
-    if member.id == 275246622022303754:
-        if arg.lower() not in without_mean:
-            emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=str(author.name) + ' Отправил вам репорт о баге - ' + '**' + str(arg) + '**')
-            emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await member.send(embed=emb)
-        else:
-            await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
-    elif member.id == 499233697690550273:
-        if arg.lower() not in without_mean:
-            emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=str(author.name) + ' Отправил вам репорт о баге - ' + '**' + str(arg) + '**')
-            emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await member.send(embed=emb)
-        else:
-            await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
+    if arg!=None:
+        for member in ctx.guild.members:
+            role = discord.utils.get(ctx.guild.roles,id=655062300633333797)
+            if role in member.roles:
+                if arg.lower() not in without_mean:
+                    emb = discord.Embed(title='**Был обнаружен баг**', colour=discord.Color.red(), description=f'{author.mention} Отправил вам репорт о баге - **{arg}**')
+                    emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
+                    emb.set_thumbnail(url=ctx.guild.icon_url)
+                    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                    await member.send(embed=emb)
+                else:
+                    await ctx.channel.send(str(author.mention) + ' - не пытайтесь отправить бессмысленный репорт')
+    else:
+        await ctx.channel.send(f'{author.mention} - не пытайтесь отправить бессмысленный репорт')
+@client.command()
+async def репорт(ctx,*,arg):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    if arg!=None:
+        for member in ctx.guild.members:
+            role = discord.utils.get(ctx.guild.roles,id=655752102148177941)
+            if role in member.roles:
+                emb = discord.Embed(title='**Репорт**', colour=discord.Color.red(), description=f'{author.mention} Отправил вам репорт о человеке - **{arg}**')
+                emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await member.send(embed=emb)
+            else:
+                return
+    else:
+        await ctx.channel.send(f'{author.mention} - не пытайтесь отправить бессмысленный репорт')
 участники=[]
 @client.command()
 @commands.has_permissions(administrator=True)
@@ -777,7 +791,8 @@ async def on_raw_bulk_message_delete(payload):
     member = discord.utils.get(message.guild.members, id=payload.user_id)
     emb = discord.Embed(colour=discord.Color.blue())
     emb.add_field(name='Сообщения удалены в:',value=f'{channel.mention}\n')
-    emb.add_field(name='Содержание:',value=f'{for i in message: i}\n')
+    for i in message:
+        emb.add_field(name='Содержание:',value=f'{i}\n')
     emb.set_author(name=member.name, icon_url=member.avatar_url)
     emb.set_footer(text='An Levi©', icon_url=emb.Empty)
     channel1 = discord.utils.get(message.guild.channels,id=655071977815408640)
@@ -790,7 +805,7 @@ async def on_member_join(member):
     emb.add_field(name='Кол-во участников:',value=f'{member.guild.member_count}')
     emb.set_author(name=member.name, icon_url=member.avatar_url)
     emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-    channel1 = discord.utils.get(message.guild.channels,id=655071977815408640)
+    channel1 = discord.utils.get(member.guild.channels,id=655071977815408640)
     await channel1.send(embed=emb)
 @client.event
 async def on_member_remove(member):
@@ -799,7 +814,7 @@ async def on_member_remove(member):
     emb.add_field(name='ID:',value=f'```User - {member.id}```')
     emb.set_author(name=member.name, icon_url=member.avatar_url)
     emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-    channel1 = discord.utils.get(message.guild.channels,id=655071977815408640)
+    channel1 = discord.utils.get(member.guild.channels,id=655071977815408640)
     await channel1.send(embed=emb)
 @client.command()
 async def правила(ctx):
