@@ -4,6 +4,7 @@ import typing
 import os
 import re
 import threading
+import youtube_dl
 from discord.ext import commands,tasks
 import asyncio
 PREFIX = ':'
@@ -263,7 +264,7 @@ async def on_message(message):
             leveling1[author.name]=0
             leveling2[author.name]=0
     results1 = re.findall(r'discord\.gg/\w+', msg)
-    if len(results1)==0 and len(results0)==0:
+    if len(results1)==0:
         return
     else:
         if len(results1)>0:
@@ -782,7 +783,16 @@ async def правила(ctx):
     emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
     emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
     await ctx.send(embed=emb)
-@client.command(pass_context = True)
+@client.command()
+@commands.has_role(655078028975669248)
+async def проиграть(ctx, url=None):
+    await ctx.channel.purge(limit=1)
+    guild = ctx.guild
+    voice = discord.utils.get(guild.voice_channels,id=655078853311725590)
+    await voice.connect(timeout=120.0,reconnect=True)
+    player = await guild.voice_client.create_ytdl_player(url)
+    player.start()
+@client.command()
 @commands.has_permissions(administrator=True)
 async def новости(ctx, channelid=int(), *, new):
     await ctx.channel.purge(limit=1)
