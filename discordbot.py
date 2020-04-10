@@ -262,22 +262,32 @@ async def on_message(message):
             leveling1[author.name]=0
             leveling2[author.name]=0
     results1 = re.findall(r'discord\.gg/\w+', msg)
-    if len(results1)==0:
+    results0 = re.findall(r'[a-zA-Zа-яА-Я]{15}',msg)
+    if len(results1)==0 and len(results0)==0:
         return
     else:
-        await message.channel.purge(limit=1)
-        await message.channel.send(f'{author.mention} запрещено использовать invite links!')
-        warnings.append(author.name)
-        if warnings.count(author.name)==2:
+        if len(results1)>0:
+            await message.channel.purge(limit=1)
+            await message.channel.send(f'{author.mention} запрещено использовать invite links!')
+            warnings.append(author.name)
+            if warnings.count(author.name)==2:
+                role = discord.utils.get(message.guild.roles,id=655356144965124096)
+                await author.add_roles(role)
+                await author.send(f'{author.mention} вас замутили на 1 час')
+                await asyncio.sleep(60)
+                await author.remove_roles(role)
+                for i in warnings:
+                    warnings.remove(i.name)
+            else:
+                return
+        if len(results0)>0:
+            await message.channel.purge(limit=1)
+            await message.channel.send(f'{author.mention} запрещено флудить!')
             role = discord.utils.get(message.guild.roles,id=655356144965124096)
             await author.add_roles(role)
-            await author.send(f'{author.mention} вас замутили на 1 час')
-            await asyncio.sleep(60)
+            await author.send(f'{author.mention} вас замутили на 2 часа')
+            await asyncio.sleep(120)
             await author.remove_roles(role)
-            for i in warnings:
-                warnings.remove(i.name)
-        else:
-            return
 @client.command()
 async def ранк(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
@@ -286,7 +296,7 @@ async def ранк(ctx,member:discord.Member):
         exp = 5*leveling2[author.name]**2+50*leveling2[author.name]+100
         if leveling1[author.name]>=exp:
             leveling2[author.name]+=1
-        emb = discord.Embed(title='**Rank**', colour=discord.Color.dark_green(), description=f'{author.name} лвл - {leveling2}, {leveling1[author.name]}/{exp}')
+        emb = discord.Embed(title='**Rank**', colour=discord.Color.dark_green(), description=f'{author.name} лвл - {leveling2[author.name]}, {leveling1[author.name]}/{exp}')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url=ctx.guild.icon_url)
         emb.set_footer(text='An Levi©', icon_url=emb.Empty)
@@ -767,51 +777,6 @@ async def варн(ctx,member:discord.Member,*,reason=None):
     else:
         await member.send(f'{member.name} вас предупредили {author.name} без причины')
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} без причины')
-@client.event
-async def on_raw_message_delete(payload):
-    channel = client.get_channel(payload.channel_id)
-    message = payload.cached_message
-    member = discord.utils.get(message.guild.members, id=message.author)
-    emb = discord.Embed(colour=discord.Color.purple())
-    emb.add_field(name='Сообщение удалено в:',value=f'{channel.mention}\n')
-    emb.add_field(name='Содержание:',value=f'{message}\n')
-    emb.add_field(name='ID:',value=f'```User = {member}\nMessage = {message.id}```')
-    emb.set_author(name=member.name, icon_url=member.avatar_url)
-    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-    channel1 = discord.utils.get(message.guild.channels,id=655071977815408640)
-    await channel1.send(embed=emb)
-@client.event
-async def on_raw_bulk_message_delete(payload):
-    channel = client.get_channel(payload.channel_id)
-    message = payload.cached_messages
-    member = discord.utils.get(message.guild.members, id=message.author)
-    emb = discord.Embed(colour=discord.Color.blue())
-    emb.add_field(name='Сообщения удалены в:',value=f'{channel.mention}\n')
-    for i in message:
-        emb.add_field(name='Содержание:',value=f'{i}\n')
-    emb.set_author(name=member.name, icon_url=member.avatar_url)
-    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-    channel1 = discord.utils.get(message.guild.channels,id=655071977815408640)
-    await channel1.send(embed=emb)
-@client.event
-async def on_member_join(member):
-    emb = discord.Embed(colour=discord.Color.green(), description=f'{member.mention} зашёл\n')
-    emb.add_field(name='Дата захода:',value=f'{member.joined_at}\n')
-    emb.add_field(name='Возраст аккаунта:',value=f'{member.created_at}')
-    emb.add_field(name='Кол-во участников:',value=f'{member.guild.member_count}')
-    emb.set_author(name=member.name, icon_url=member.avatar_url)
-    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-    channel1 = discord.utils.get(member.guild.channels,id=655071977815408640)
-    await channel1.send(embed=emb)
-@client.event
-async def on_member_remove(member):
-    emb = discord.Embed(colour=discord.Color.red(), description=f'{member.mention} вышел\n')
-    emb.add_field(name='Роли:',value=f'{member.roles}\n')
-    emb.add_field(name='ID:',value=f'```User - {member.id}```')
-    emb.set_author(name=member.name, icon_url=member.avatar_url)
-    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-    channel1 = discord.utils.get(member.guild.channels,id=655071977815408640)
-    await channel1.send(embed=emb)
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
