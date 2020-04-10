@@ -74,7 +74,7 @@ async def лвлы(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Помощь по экономике',colour=discord.Color.purple())
     emb.add_field(name='{}лвлы'.format(PREFIX), value='Помощь по лвлам')
-    emb.add_field(name='{}ранк(@member)'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
+    emb.add_field(name='{}ранг(@member)'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
     emb.add_field(name='{}лидеры'.format(PREFIX), value='Посмотреть лидеров по лвлу')
     emb.add_field(name='{}перезапустить_лвлы'.format(PREFIX), value='Перезапуск системы лвлов(Доступно администрации)')
     await ctx.send(embed=emb)
@@ -255,14 +255,14 @@ async def on_message(message):
     if message.channel.id == 692459364149100645 and author.name not in limit:
         if author.name in leveling1 and author.name in leveling2 and leveling2[author.name]!=100 and leveling1[author.name]!=55100:
             limit.append(author.name)
-            leveling1[author.name]+=random.randint(15,25)
+            result = leveling1[author.name]+random.randint(14,25)
+            leveling1[author.name]=result
             await asyncio.sleep(60)
             limit.remove(author.name)
         else:
             leveling1[author.name]=0
             leveling2[author.name]=0
     results1 = re.findall(r'discord\.gg/\w+', msg)
-    results0 = re.findall(r'[a-zA-Zа-яА-Я]{15}',msg)
     if len(results1)==0 and len(results0)==0:
         return
     else:
@@ -274,28 +274,25 @@ async def on_message(message):
                 role = discord.utils.get(message.guild.roles,id=655356144965124096)
                 await author.add_roles(role)
                 await author.send(f'{author.mention} вас замутили на 1 час')
-                await asyncio.sleep(60)
+                await asyncio.sleep(3600)
                 await author.remove_roles(role)
                 for i in warnings:
                     warnings.remove(i.name)
             else:
                 return
-        if len(results0)>0:
-            await message.channel.purge(limit=1)
-            await message.channel.send(f'{author.mention} запрещено флудить!')
-            role = discord.utils.get(message.guild.roles,id=655356144965124096)
-            await author.add_roles(role)
-            await author.send(f'{author.mention} вас замутили на 2 часа')
-            await asyncio.sleep(120)
-            await author.remove_roles(role)
 @client.command()
-async def ранк(ctx,member:discord.Member):
+async def ранг(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     if member.name in leveling1 and member.name in leveling2:
         exp = 5*leveling2[author.name]**2+50*leveling2[author.name]+100
         if leveling1[author.name]>=exp:
             leveling2[author.name]+=1
+            emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {leveling2[author.name]} лвл,чем выше у тебя уровень, тем больше шансов сняться в видео с ХеппиФрешом .**')
+            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+            emb.set_thumbnail(url=ctx.guild.icon_url)
+            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+            await author.send(embed=emb)
         emb = discord.Embed(title='**Rank**', colour=discord.Color.dark_green(), description=f'{author.name} лвл - {leveling2[author.name]}, {leveling1[author.name]}/{exp}')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url=ctx.guild.icon_url)
