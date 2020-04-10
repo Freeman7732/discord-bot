@@ -678,13 +678,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         ''')
                         message3 = await ctx.channel.send(embed=emb)
                         await message3.add_reaction(emoji1)
-                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                        f'''
-                        {random.sample(участники, winners)}
-                        ''')
-                        doing = lambda: await channel1.send(embed=emb2), участники.clear()
-                        t1 = threading.Timer(time1,doing)
-                        t1.start()
                         @client.event
                         async def on_raw_reaction_add(payload):
                             if payload.message_id == message3.id:
@@ -702,6 +695,13 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 message = await channel.fetch_message(payload.message_id)
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
                                 участники.remove(member.mention)
+                        await asyncio.sleep(time1)
+                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                            f'''
+                            {random.sample(участники, winners)}
+                            ''')
+                            await channel1.send(embed=emb2)
+                            участники.clear()
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
