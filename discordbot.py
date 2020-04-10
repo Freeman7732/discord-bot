@@ -3,6 +3,7 @@ import random
 import typing
 import os
 import re
+import threading
 from discord.ext import commands,tasks
 import asyncio
 PREFIX = ':'
@@ -226,7 +227,6 @@ async def завершить(ctx):
         await ctx.channel.send('Ячейки очищены')
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
-anti_spam=[]
 warnings=[]
 leveling1={} #экспи
 leveling2={} #лвлы
@@ -249,11 +249,9 @@ async def on_message(message):
         else:
             leveling1[author.name]=0
             leveling2[author.name]=0
-    anti_spam.append(msg)
-    results1 = re.findall(r'discord\.gg/\w+', anti_spam)
+    results1 = re.findall(r'discord\.gg/\w+', msg)
     if len(results1)==0:
-        for i in anti_spam:
-            anti_spam.remove(i)
+        return
     else:
         await message.channel.purge(limit=1)
         await message.channel.send(f'{author.mention} запрещено использовать invite links!')
@@ -343,6 +341,13 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             await message3.add_reaction(emoji1)
                             role = discord.utils.get(ctx.guild.roles, id=role0)
                             if role in ctx.guild.roles:
+                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                f'''
+                                {random.sample(участники, winners)}
+                                ''')
+                                sending = lambda: await channel1.send(embed=emb2), участники.clear()
+                                t1=threading.Timer(time1, sending)
+                                t1.start()
                                 @client.event
                                 async def on_raw_reaction_add(payload):
                                     if payload.message_id == message3.id:
@@ -362,13 +367,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                         message = await channel.fetch_message(payload.message_id)
                                         member = discord.utils.get(message.guild.members, id=payload.user_id)
                                         участники.remove(member.mention)
-                                await asyncio.sleep(time1)
-                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                f'''
-                                {random.sample(участники, winners)}
-                                ''')
-                                await channel1.send(embed=emb2)
-                                участники.clear()
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
