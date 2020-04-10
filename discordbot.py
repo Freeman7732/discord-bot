@@ -696,12 +696,12 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
                                 участники.remove(member.mention)
                         await asyncio.sleep(time1)
-                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                            f'''
-                            {random.sample(участники, winners)}
-                            ''')
-                            await channel1.send(embed=emb2)
-                            участники.clear()
+                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                        f'''
+                        {random.sample(участники, winners)}
+                        ''')
+                        await channel1.send(embed=emb2)
+                        участники.clear()
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
