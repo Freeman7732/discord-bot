@@ -770,7 +770,7 @@ async def варн(ctx,member:discord.Member,*,reason=None):
 @client.event
 async def on_raw_message_delete(payload):
     channel = client.get_channel(payload.channel_id)
-    message = await channel.fetch_message(payload.cached_message)
+    message = payload.cached_message
     member = discord.utils.get(message.guild.members, id=payload.user_id)
     emb = discord.Embed(colour=discord.Color.purple())
     emb.add_field(name='Сообщение удалено в:',value=f'{channel.mention}\n')
@@ -783,11 +783,11 @@ async def on_raw_message_delete(payload):
 @client.event
 async def on_raw_bulk_message_delete(payload):
     channel = client.get_channel(payload.channel_id)
-    message = await channel.fetch_message(payload.cached_messages)
+    messages = payload.cached_messages
     member = discord.utils.get(message.guild.members, id=payload.user_id)
     emb = discord.Embed(colour=discord.Color.blue())
     emb.add_field(name='Сообщения удалены в:',value=f'{channel.mention}\n')
-    for i in message:
+    for i in messages:
         emb.add_field(name='Содержание:',value=f'{i}\n')
     emb.set_author(name=member.name, icon_url=member.avatar_url)
     emb.set_footer(text='An Levi©', icon_url=emb.Empty)
