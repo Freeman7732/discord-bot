@@ -4,9 +4,9 @@ import typing
 import os
 import re
 import threading
-import youtube_dl
 from discord.ext import commands,tasks
 import asyncio
+import youtube_dl
 PREFIX = ':'
 client = commands.Bot(command_prefix=PREFIX)
 client.remove_command('help')
