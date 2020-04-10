@@ -239,7 +239,6 @@ async def завершить(ctx):
         await ctx.channel.send('Ячейки очищены')
     else:
         await ctx.channel.send('Слишком мало игроков для стирания списка')
-anti_spam=[]
 warnings=[]
 leveling1={} #экспи
 leveling2={} #лвлы
@@ -262,12 +261,9 @@ async def on_message(message):
         else:
             leveling1[author.name]=0
             leveling2[author.name]=0
-    anti_spam.append(msg)
-    
-    results1 = re.findall(r'discord\.gg/\w+', anti_spam)
+    results1 = re.findall(r'discord\.gg/\w+', msg)
     if len(results1)==0:
-        for i in anti_spam:
-            anti_spam.remove(i)
+        return
     else:
         await message.channel.purge(limit=1)
         await message.channel.send(f'{author.mention} запрещено использовать invite links!')
