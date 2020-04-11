@@ -786,13 +786,13 @@ async def бан(ctx,id1=int(),*,reason=None):
     if reason!=None:
         for member in ctx.guild.members:
             if member.id==id1:
-                await member.ban()
+                await ctx.guild.ban(member,reason=reason)
                 await member.send(f'{member.name} вас забанил(-а) {author.name} по причине {reason}')
                 await ctx.channel.send(f'{author.name} вы забанили {member.name} по причине {reason}')
     else:
         for member in ctx.guild.members:
             if member.id==id1:
-                await member.ban()
+                await ctx.guild.ban(member,reason=reason)
                 await member.send(f'{member.name} вас забанил(-а) {author.name} без причины')
                 await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
 @client.command()
