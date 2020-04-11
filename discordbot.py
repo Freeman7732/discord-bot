@@ -789,8 +789,9 @@ async def бан(ctx,member: discord.Member,*,reason='без причины'):
 async def очисть(ctx,number=5):
     await ctx.channel.purge(limit=number)
 @client.command()
-async def роли(ctx):
-    await ctx.channel.send(ctx.guild.roles)
+@commands.has_permissions(administrator=True)
+async def шейп(ctx):
+    await ctx.guild.create_text_channel(name='шейп-хуй')
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
