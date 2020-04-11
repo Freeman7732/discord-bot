@@ -68,8 +68,8 @@ async def мод(ctx):
     emb.add_field(name='{}анмут(@member)'.format(PREFIX), value='Размутить человека')
     emb.add_field(name='{}варн(@member),[reason]'.format(PREFIX), value='Предупредить человека')
     emb.add_field(name='{}подозрение(@member),[reason]'.format(PREFIX), value='Добавить в подозреваемые человека')
-    emb.add_field(name='{}бан(@member),[reason]'.format(PREFIX), value='Забанить человека')
-    emb.add_field(name='{}очисть(number),[member_id]'.format(PREFIX), value='Забанить человека')
+    emb.add_field(name='{}очисть(number)'.format(PREFIX), value='Очистить чат')
+    emb.add_field(name='{}кик(@member)'.format(PREFIX), value='Кикнуть человека')
     await ctx.send(embed=emb)
 @client.command()
 async def лвлы(ctx):
@@ -779,22 +779,13 @@ async def варн(ctx,member:discord.Member,*,reason=None):
         await member.send(f'{member.name} вас предупредил(-a) {author.name} без причины')
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} без причины')
 @client.command()
-@commands.has_role('🛠Гл.Модератор🛠')
-async def бан(ctx,id1=int(),*,reason=None):
+@commands.has_role('Staff')
+async def кик(ctx,member: discord.Member):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
-    if reason!=None:
-        for member in ctx.guild.members:
-            if member.id==id1:
-                await ctx.guild.ban(member,reason=reason)
-                await member.send(f'{member.name} вас забанил(-а) {author.name} по причине {reason}')
-                await ctx.channel.send(f'{author.name} вы забанили {member.name} по причине {reason}')
-    else:
-        for member in ctx.guild.members:
-            if member.id==id1:
-                await ctx.guild.ban(member,reason=reason)
-                await member.send(f'{member.name} вас забанил(-а) {author.name} без причины')
-                await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
+    await member.kick(reason=None)
+    await member.send(f'{member.name} вас кикнул(-a) {author.name}')
+    await ctx.channel.send(f'{author.name} вы кикнули {member.name}')
 @client.command()
 @commands.has_role(655752102148177941)
 async def очисть(ctx,number=5):
