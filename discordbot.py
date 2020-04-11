@@ -779,7 +779,7 @@ async def варн(ctx,member:discord.Member,*,reason=None):
         await member.send(f'{member.name} вас предупредил(-a) {author.name} без причины')
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} без причины')
 @client.command()
-@commands.has_permissions(ban_members=True)
+@commands.has_role(655073166154137620)
 async def бан(ctx,id1=int(),*,reason=None):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
@@ -798,6 +798,7 @@ async def бан(ctx,id1=int(),*,reason=None):
 @client.command()
 @commands.has_role(655752102148177941)
 async def очисть(ctx,number: 5,member: discord.Member):
+    author = ctx.message.author
     if number!=0:
         await ctx.channel.purge(limit=number)
     else:
