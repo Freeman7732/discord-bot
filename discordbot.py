@@ -784,17 +784,17 @@ async def бан(ctx,id1=int(),*,reason=None):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
     if reason!=None:
-        for member in ctx.guild.members:
+        for member in guild.get_all_members():
             if member.id==id1:
-                await ctx.guild.ban(member,reason=reason)
-                await member.send(f'{member.name} вас забанил(-а) {author.name} по причине {reason}')
-                await ctx.channel.send(f'{author.name} вы забанили {member.name} по причине {reason}')
+            await member.ban()
+            await member.send(f'{member.name} вас забанил(-а) {author.name} по причине {reason}')
+            await ctx.channel.send(f'{author.name} вы забанили {member.name} по причине {reason}')
     else:
-        for member in ctx.guild.members:
+        for member in guild.get_all_members():
             if member.id==id1:
-                await ctx.guild.ban(member,reason=None)
-                await member.send(f'{member.name} вас забанил(-а) {author.name} без причины')
-                await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
+            await member.ban()
+            await member.send(f'{member.name} вас забанил(-а) {author.name} без причины')
+            await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
 @client.command()
 @commands.has_role(655752102148177941)
 async def очисть(ctx,number=5):
