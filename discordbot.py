@@ -779,12 +779,12 @@ async def варн(ctx,member:discord.Member,*,reason=None):
         await member.send(f'{member.name} вас предупредил(-a) {author.name} без причины')
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} без причины')
 @client.command()
-@commands.has_role('Staff')
+@commands.has_role(655752102148177941)
 async def кик(ctx,member: discord.Member):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
-    await member.kick(reason=None)
     await member.send(f'{member.name} вас кикнул(-a) {author.name}')
+    await member.kick(reason=None)
     await ctx.channel.send(f'{author.name} вы кикнули {member.name}')
 @client.command()
 @commands.has_role(655752102148177941)
