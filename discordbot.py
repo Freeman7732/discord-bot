@@ -797,7 +797,7 @@ async def бан(ctx,id1=int(),*,reason=None):
                 await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
 @client.command()
 @commands.has_role(655752102148177941)
-async def очисть(ctx,number: 5,member: discord.Member):
+async def очисть(ctx,number=5):
     author = ctx.message.author
     if number!=0:
         await ctx.channel.purge(limit=number)
