@@ -784,30 +784,22 @@ async def бан(ctx,id1=int(),*,reason=None):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
     if reason!=None:
-        for member in get_all_members():
+        for member in ctx.guild.members:
             if member.id==id1:
-                await ctx.guild.ban(member,reason=reason,delete_message_days=0)
+                await ctx.guild.ban(member,reason=reason)
                 await member.send(f'{member.name} вас забанил(-а) {author.name} по причине {reason}')
                 await ctx.channel.send(f'{author.name} вы забанили {member.name} по причине {reason}')
     else:
-        for member in get_all_members():
+        for member in ctx.guild.members:
             if member.id==id1:
-                await ctx.guild.ban(member,reason=None,delete_message_days=0)
+                await ctx.guild.ban(member,reason=None)
                 await member.send(f'{member.name} вас забанил(-а) {author.name} без причины')
                 await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
 @client.command()
 @commands.has_role(655752102148177941)
-async def очисть(ctx,amount=int(),id1=int()):
-    def is_me(m):
-        return m.author.id==id1
-    user = ctx.message.author
-    if amount!=0:
-        if id1!=0:
-            for member in ctx.guild.members:
-                if member.id==id1:
-                    await ctx.channel.purge(limit=amount,check=is_me)
-        else:
-            await ctx.channel.purge(limit=amount)
+async def очисть(ctx,number: 5,member: discord.Member):
+    if number!=0:
+        await ctx.channel.purge(limit=number)
     else:
         await ctx.channel.send(f'{author.name} невозможно удалить 0 сообщений')
 @client.command()
