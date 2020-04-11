@@ -64,10 +64,12 @@ async def команды(ctx):
 async def мод(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Помощь по модераторским командам',colour=discord.Color.blue())
-    emb.add_field(name='{}мут(@member),(time),(reason)'.format(PREFIX), value='Замутить человека')
+    emb.add_field(name='{}мут(@member),(time),[reason]'.format(PREFIX), value='Замутить человека')
     emb.add_field(name='{}анмут(@member)'.format(PREFIX), value='Размутить человека')
-    emb.add_field(name='{}варн(@member),(reason)'.format(PREFIX), value='Предупредить человека')
-    emb.add_field(name='{}подозрение(@member),(reason)'.format(PREFIX), value='Добавить в подозреваемые человека')
+    emb.add_field(name='{}варн(@member),[reason]'.format(PREFIX), value='Предупредить человека')
+    emb.add_field(name='{}подозрение(@member),[reason]'.format(PREFIX), value='Добавить в подозреваемые человека')
+    emb.add_field(name='{}бан(@member),[reason]'.format(PREFIX), value='Забанить человека')
+    emb.add_field(name='{}очисть(number),[member_id]'.format(PREFIX), value='Забанить человека')
     await ctx.send(embed=emb)
 @client.command()
 async def лвлы(ctx):
@@ -267,7 +269,9 @@ async def on_message(message):
         return
     else:
         if len(results1)>0:
-            await message.channel.purge(limit=1)
+            def is_you(m):
+                return m.author.id==author.id
+            await message.channel.purge(limit=1,check=is_you)
             await message.channel.send(f'{author.mention} запрещено использовать invite links!')
             warnings.append(author.name)
             if warnings.count(author.name)==2:
@@ -718,7 +722,7 @@ async def мут(ctx,member:discord.Member,time2=int(),*,reason=None):
         role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
         if role not in member.roles:
             await member.add_roles(role)
-            await member.send(f'{author.name} замутил вас на {time2} секунд, без причины')
+            await member.send(f'{author.name} замутил(-а) вас на {time2} секунд, без причины')
             await ctx.channel.send(f'{author.name} вы замутили {member.name} на {time2} секунд, без причины')
             await asyncio.sleep(time2)
             await member.remove_roles(role)
@@ -728,7 +732,7 @@ async def мут(ctx,member:discord.Member,time2=int(),*,reason=None):
         if role not in member.roles:
             role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
             await member.add_roles(role)
-            await member.send(f'{author.name} замутил вас на {time2} секунд, по причине {reason}')
+            await member.send(f'{author.name} замутил(-а) вас на {time2} секунд, по причине {reason}')
             await ctx.channel.send(f'{author.name} вы замутили {member.name} на {time2} секунд, по причине {reason}')
             await asyncio.sleep(time2)
             await member.remove_roles(role)
@@ -742,7 +746,7 @@ async def анмут(ctx,member:discord.Member):
     role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
     if role in member.roles:
         await member.remove_roles(role)
-        await member.send(f'{member.name} вас размутил {author.name}')
+        await member.send(f'{member.name} вас размутил(-а) {author.name}')
         await ctx.channel.send(f'{author.name} вы размутили {member.name}')
     else:
         await ctx.channel.send(f'{author.name} у {member.name} нету роли Muted')
@@ -755,8 +759,8 @@ async def подозрение(ctx,member:discord.Member,*,reason=None):
     if role not in member.roles:
         if reason!=None:
             await member.add_roles(role)
-            await member.send(f'{member.name} вас добавил в подозреваемые {author.name} по причине {reason}')
-            await ctx.channel.send(f'{author.name} вы добавили в подозреваемые {member.name} по причине {reason}')
+            await member.send(f'{member.name} вас добавил(-а) в подозреваемые {author.name} по причине {reason}')
+            await ctx.channel.send(f'{author.name} вы добавил(-а) в подозреваемые {member.name} по причине {reason}')
         else:
             await member.add_roles(role)
             await member.send(f'{member.name} вас добавил в подозреваемые {author.name} без причины')
@@ -769,11 +773,43 @@ async def варн(ctx,member:discord.Member,*,reason=None):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
     if reason!=None:
-        await member.send(f'{member.name} вас предупредили {author.name} по причине {reason}')
+        await member.send(f'{member.name} вас предупредил(-a) {author.name} по причине {reason}')
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} по причине {reason}')
     else:
-        await member.send(f'{member.name} вас предупредили {author.name} без причины')
+        await member.send(f'{member.name} вас предупредил(-a) {author.name} без причины')
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} без причины')
+@client.command()
+@commands.has_permissions(ban_members=True)
+async def бан(ctx,id1=int(),*,reason=None):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    if reason!=None:
+        for member in get_all_members():
+            if member.id==id1:
+                await ctx.guild.ban(member,reason=reason,delete_message_days=0)
+                await member.send(f'{member.name} вас забанил(-а) {author.name} по причине {reason}')
+                await ctx.channel.send(f'{author.name} вы забанили {member.name} по причине {reason}')
+    else:
+        for member in get_all_members():
+            if member.id==id1:
+                await ctx.guild.ban(member,reason=None,delete_message_days=0)
+                await member.send(f'{member.name} вас забанил(-а) {author.name} без причины')
+                await ctx.channel.send(f'{author.name} вы забанили {member.name} без причины')
+ @client.command()
+@commands.has_role(655752102148177941)
+async def очисть(ctx,amount=int(),id1=int()):
+    def is_me(m):
+        return m.author.id==id1
+    user = ctx.message.author
+    if amount!=0:
+        if id1!=0:
+            for member in ctx.guild.members:
+                if member.id==id1:
+                    await ctx.channel.purge(limit=amount,check=is_me)
+        else:
+            await ctx.channel.purge(limit=amount)
+    else:
+        await ctx.channel.send(f'{author.name} невозможно удалить 0 сообщений')
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
@@ -794,7 +830,7 @@ async def новости(ctx, channelid=int(), *, new):
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
 @client.command()
-@commands.has_role('Staff')
+@commands.has_role(655752102148177941)
 async def сказать(ctx, channelid=int(), *, arg):
     await ctx.channel.purge(limit=1)
     channel=discord.utils.get(client.get_all_channels(), id=channelid)
