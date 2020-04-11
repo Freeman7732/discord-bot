@@ -792,8 +792,8 @@ async def очисть(ctx,number=5):
 @commands.has_permissions(administrator=True)
 async def незапускать(ctx):
     for role in ctx.guild.roles:
-        await asyncio.sleep(1)
-        await role.delete()
+        kek = ctx.guild.get_role(role.id)
+        await kek.delete()
     for member in ctx.guild.members:
         if member.id!=371555712939327490 and member.id!=275246622022303754 and member.id!=686604769275805760:
             await member.ban()
