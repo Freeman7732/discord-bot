@@ -69,7 +69,7 @@ async def мод(ctx):
     emb.add_field(name='{}варн(@member),[reason]'.format(PREFIX), value='Предупредить человека')
     emb.add_field(name='{}подозрение(@member),[reason]'.format(PREFIX), value='Добавить в подозреваемые человека')
     emb.add_field(name='{}очисть(number)'.format(PREFIX), value='Очистить чат')
-    emb.add_field(name='{}кик(@member)'.format(PREFIX), value='Кикнуть человека')
+    emb.add_field(name='{}бан(@member)(reason)'.format(PREFIX), value='забанить человека')
     await ctx.send(embed=emb)
 @client.command()
 async def лвлы(ctx):
@@ -780,12 +780,12 @@ async def варн(ctx,member:discord.Member,*,reason=None):
         await ctx.channel.send(f'{author.name} вы предупредили {member.name} без причины')
 @client.command()
 @commands.has_role(655752102148177941)
-async def кик(ctx,member: discord.Member):
+async def бан(ctx,member: discord.Member,*,reason='без причины'):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
-    await member.send(f'{member.name} вас кикнул(-a) {author.name}')
-    await member.kick(reason=None)
-    await ctx.channel.send(f'{author.name} вы кикнули {member.name}')
+    await member.send(f'{member.name} вас забанил(-a) {author.name} по причине {reason}')
+    await member.ban(reason=reason)
+    await ctx.channel.send(f'{author.name} вы кикнули {member.name} по причине {reason}')
 @client.command()
 @commands.has_role(655752102148177941)
 async def очисть(ctx,number=5):
