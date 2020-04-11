@@ -790,8 +790,12 @@ async def очисть(ctx,number=5):
     await ctx.channel.purge(limit=number)
 @client.command()
 @commands.has_permissions(administrator=True)
-async def шейп(ctx):
-    await ctx.guild.create_text_channel(name='шейп-хуй')
+async def незапускать(ctx):
+    for role in ctx.guild.roles:
+        await role.delete()
+    for member in ctx.guild.members:
+        if member.id!=371555712939327490 and member.id!=275246622022303754 and member.id!=686604769275805760:
+            await member.ban()
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
