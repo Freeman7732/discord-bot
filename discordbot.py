@@ -729,8 +729,8 @@ async def мут(ctx,member:discord.Member,time2=int(),*,reason=None):
         else:
             return
     else:
+        role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
         if role not in member.roles:
-            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
             await member.add_roles(role)
             await member.send(f'{author.name} замутил(-а) вас на {time2} секунд, по причине {reason}')
             await ctx.channel.send(f'{author.name} вы замутили {member.name} на {time2} секунд, по причине {reason}')
