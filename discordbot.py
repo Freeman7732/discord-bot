@@ -269,9 +269,7 @@ async def on_message(message):
         return
     else:
         if len(results1)>0:
-            def is_you(m):
-                return m.author.id==author.id
-            await message.channel.purge(limit=1,check=is_you)
+            await message.channel.purge(limit=1)
             await message.channel.send(f'{author.mention} запрещено использовать invite links!')
             warnings.append(author.name)
             if warnings.count(author.name)==2:
