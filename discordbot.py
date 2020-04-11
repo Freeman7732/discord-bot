@@ -789,12 +789,6 @@ async def бан(ctx,member: discord.Member,*,reason='без причины'):
 async def очисть(ctx,number=5):
     await ctx.channel.purge(limit=number)
 @client.command()
-@commands.has_permissions(administrator=True)
-async def незапускать(ctx):
-    for member in ctx.guild.members:
-        if member.id!=371555712939327490 and member.id!=275246622022303754 and member.id!=686604769275805760:
-            await member.ban()
-@client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
