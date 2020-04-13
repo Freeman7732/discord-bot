@@ -257,7 +257,7 @@ async def on_message(message):
     if message.channel.id == 692459364149100645 and author.name not in limit:
         if author.name in leveling1 and author.name in leveling2 and leveling2[author.name]!=100 and leveling1[author.name]!=55100:
             limit.append(author.name)
-            result = leveling1[author.name]+random.randint(14,25)
+            result = leveling1[author.name]+random.randint(15,25)
             leveling1[author.name]=result
             await asyncio.sleep(60)
             limit.remove(author.name)
@@ -307,8 +307,16 @@ async def ранг(ctx,member:discord.Member):
 async def лидеры(ctx):
     await ctx.channel.purge(limit=1)
     sorted_lvls = sorted(leveling2.items(), key=lambda x: -x[1])
-    for i in sorted_lvls:
-        await ctx.channel.send('**'+str(i[0])+'**' + ':' + '**'+str(i[1])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[0])+'**' + ':' + '**'+str(sorted_lvls[1])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[2])+'**' + ':' + '**'+str(sorted_lvls[3])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[4])+'**' + ':' + '**'+str(sorted_lvls[5])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[6])+'**' + ':' + '**'+str(sorted_lvls[7])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[8])+'**' + ':' + '**'+str(sorted_lvls[9])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[10])+'**' + ':' + '**'+str(sorted_lvls[11])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[12])+'**' + ':' + '**'+str(sorted_lvls[13])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[14])+'**' + ':' + '**'+str(sorted_lvls[15])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[16])+'**' + ':' + '**'+str(sorted_lvls[17])+' Лвл**')
+    await ctx.channel.send('**'+str(sorted_lvls[18])+'**' + ':' + '**'+str(sorted_lvls[19])+' Лвл**')
 @client.command()
 async def перезапустить_лвлы(ctx):
     await ctx.channel.purge(limit=1)
