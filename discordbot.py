@@ -1,5 +1,6 @@
 import discord
 import random
+import time
 import typing
 import os
 import re
@@ -258,13 +259,16 @@ async def on_message(message):
         if author.name in leveling1 and author.name in leveling2 and leveling2[author.name]!=100 and leveling1[author.name]!=55100:
             limit.append(author.name)
             result = leveling1[author.name]+random.randint(15,25)
+            exp = 5*leveling2[author.name]**2+50*leveling2[author.name]+100
+            if leveling1[author.name]>=exp:
+                leveling2[author.name]+=1
             leveling1[author.name]=result
             await asyncio.sleep(60)
             limit.remove(author.name)
-        else:
+        elif author.name not in leveling1 and author.name not in leveling2:
             leveling1[author.name]=0
             leveling2[author.name]=0
-    results1 = re.findall(r'discord\.gg/\w+', msg)
+    results1 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', msg)
     if len(results1)==0:
         return
     else:
@@ -307,16 +311,22 @@ async def ранг(ctx,member:discord.Member):
 async def лидеры(ctx):
     await ctx.channel.purge(limit=1)
     sorted_lvls = sorted(leveling2.items(), key=lambda x: -x[1])
-    await ctx.channel.send('**'+str(sorted_lvls[0])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[1])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[2])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[3])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[4])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[5])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[6])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[7])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[8])+' Лвл**')
-    await ctx.channel.send('**'+str(sorted_lvls[9])+' Лвл**')
+    emb = discord.Embed(title='**Ranks**', colour=discord.Color.dark_green(), description=
+    f'''
+    **{sorted_lvls[0]} Лвл**
+    **{sorted_lvls[1]} Лвл**
+    **{sorted_lvls[2]} Лвл**
+    **{sorted_lvls[3]} Лвл**
+    **{sorted_lvls[4]} Лвл**
+    **{sorted_lvls[5]} Лвл**
+    **{sorted_lvls[6]} Лвл**
+    **{sorted_lvls[7]} Лвл**
+    **{sorted_lvls[8]} Лвл**
+    **{sorted_lvls[9]} Лвл**
+    ''')
+    emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+    emb.set_thumbnail(url=ctx.guild.icon_url)
+    emb.set_footer(text='An Levi©', icon_url=emb.Empty)
 @client.command()
 async def перезапустить_лвлы(ctx):
     await ctx.channel.purge(limit=1)
@@ -402,13 +412,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                         message = await channel.fetch_message(payload.message_id)
                                         member = discord.utils.get(message.guild.members, id=payload.user_id)
                                         участники.remove(member.mention)
-                                await asyncio.sleep(time1)
-                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                f'''
-                                {random.sample(участники, winners)}
-                                ''')
-                                await channel1.send(embed=emb2)
-                                участники.clear()
+                                @tasks.loop(seconds=1)
+                                async def timer(ctx):
+                                    if int(time.time())==time1:
+                                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                        f'''
+                                        {random.sample(участники, winners)}
+                                        ''')
+                                        await channel1.send(embed=emb2)
+                                        участники.clear()
+                                    else:
+                                        return
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
@@ -446,13 +460,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             message = await channel.fetch_message(payload.message_id)
                             member = discord.utils.get(message.guild.members, id=payload.user_id)
                             участники.remove(member.mention)
-                    await asyncio.sleep(time1)
-                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                    f'''
-                    {random.sample(участники, winners)}
-                    ''')
-                    await channel1.send(embed=emb2)
-                    участники.clear()
+                    @tasks.loop(seconds=1)
+                    async def timer(ctx):
+                        if int(time.time())==time1:
+                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                            f'''
+                            {random.sample(участники, winners)}
+                            ''')
+                            await channel1.send(embed=emb2)
+                            участники.clear()
+                        else:
+                            return
                 else:
                     await ctx.channel.send(f'Канала под айди {chan_id} нет')
         else:
@@ -489,13 +507,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     message = await channel.fetch_message(payload.message_id)
                                     member = discord.utils.get(message.guild.members, id=payload.user_id)
                                     участники.remove(member.name)
-                            await asyncio.sleep(time1)
-                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                            f'''
-                            {random.sample(участники, winners)}
-                            ''')
-                            await channel1.send(embed=emb2)
-                            участники.clear()
+                            @tasks.loop(seconds=1)
+                            async def timer(ctx):
+                                if int(time.time())==time1:
+                                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                    f'''
+                                    {random.sample(участники, winners)}
+                                    ''')
+                                    await channel1.send(embed=emb2)
+                                    участники.clear()
+                                else:
+                                    return
                         else:
                             await ctx.channel.send(f'Роли под айди {role0} нет')
                     else:
@@ -531,13 +553,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 message = await channel.fetch_message(payload.message_id)
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
                                 участники.remove(member.name)
-                        await asyncio.sleep(time1)
-                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                        f'''
-                        {random.sample(участники, winners)}
-                        ''')
-                        await channel1.send(embed=emb2)
-                        участники.clear()
+                        @tasks.loop(seconds=1)
+                        async def timer(ctx):
+                            if int(time.time())==time1:
+                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                f'''
+                                {random.sample(участники, winners)}
+                                ''')
+                                await channel1.send(embed=emb2)
+                                участники.clear()
+                            else:
+                                return
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
@@ -579,13 +605,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                         message = await channel.fetch_message(payload.message_id)
                                         member = discord.utils.get(message.guild.members, id=payload.user_id)
                                         участники.remove(member.mention)
-                                await asyncio.sleep(time1)
-                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                f'''
-                                {random.sample(участники, winners)}
-                                ''')
-                                await channel1.send(embed=emb2)
-                                участники.clear()
+                                @tasks.loop(seconds=1)
+                                async def timer(ctx):
+                                    if int(time.time())==time1:
+                                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                        f'''
+                                        {random.sample(участники, winners)}
+                                        ''')
+                                        await channel1.send(embed=emb2)
+                                        участники.clear()
+                                    else:
+                                        return
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
@@ -623,13 +653,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             message = await channel.fetch_message(payload.message_id)
                             member = discord.utils.get(message.guild.members, id=payload.user_id)
                             участники.remove(member.mention)
-                    await asyncio.sleep(time1)
-                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                    f'''
-                    {random.sample(участники, winners)}
-                    ''')
-                    await channel1.send(embed=emb2)
-                    участники.clear()
+                    @tasks.loop(seconds=1)
+                    async def timer(ctx):
+                        if int(time.time())==time1:
+                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                            f'''
+                            {random.sample(участники, winners)}
+                            ''')
+                            await channel1.send(embed=emb2)
+                            участники.clear()
+                        else:
+                            return
                 else:
                     await ctx.channel.send(f'Канала под айди {chan_id} нет')
         else:
@@ -666,13 +700,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     message = await channel.fetch_message(payload.message_id)
                                     member = discord.utils.get(message.guild.members, id=payload.user_id)
                                     участники.remove(member.name)
-                            await asyncio.sleep(time1)
-                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                            f'''
-                            {random.sample(участники, winners)}
-                            ''')
-                            await channel1.send(embed=emb2)
-                            участники.clear()
+                            @tasks.loop(seconds=1)
+                            async def timer(ctx):
+                                if int(time.time())==time1:
+                                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                    f'''
+                                    {random.sample(участники, winners)}
+                                    ''')
+                                    await channel1.send(embed=emb2)
+                                    участники.clear()
+                                else:
+                                    return
                         else:
                             await ctx.channel.send(f'Роли под айди {role0} нет')
                     else:
@@ -708,13 +746,17 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 message = await channel.fetch_message(payload.message_id)
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
                                 участники.remove(member.mention)
-                        await asyncio.sleep(time1)
-                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                        f'''
-                        {random.sample(участники, winners)}
-                        ''')
-                        await channel1.send(embed=emb2)
-                        участники.clear()
+                        @tasks.loop(seconds=1)
+                        async def timer(ctx):
+                            if int(time.time())==time1:
+                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                f'''
+                                {random.sample(участники, winners)}
+                                ''')
+                                await channel1.send(embed=emb2)
+                                участники.clear()
+                            else:
+                                return
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
