@@ -311,7 +311,7 @@ async def ранг(ctx,member:discord.Member):
 async def лидеры(ctx):
     await ctx.channel.purge(limit=1)
     sorted_lvls = sorted(leveling2.items(), key=lambda x: -x[1])
-    emb = discord.Embed(title='**Ranks**', colour=discord.Color.dark_green(), description=
+    emb = discord.Embed(title='**Ranks**', colour=discord.Color.red(), description=
     f'''
     **{sorted_lvls[0]} Лвл**
     **{sorted_lvls[1]} Лвл**
