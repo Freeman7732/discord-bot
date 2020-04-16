@@ -262,6 +262,12 @@ async def on_message(message):
             exp = 5*leveling2[author.name]**2+50*leveling2[author.name]+100
             if leveling1[author.name]>=exp:
                 leveling2[author.name]+=1
+                leveling1[author.name]=0
+                emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {leveling2[author.name]} лвл,чем выше у тебя уровень, тем больше шансов сняться в видео с ХеппиФрешом .**')
+                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                emb.set_thumbnail(url=message.guild.icon_url)
+                emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+                await author.send(embed=emb)
             leveling1[author.name]=result
             await asyncio.sleep(60)
             limit.remove(author.name)
@@ -292,13 +298,6 @@ async def ранг(ctx,member:discord.Member):
     author = ctx.message.author
     if member.name in leveling1 and member.name in leveling2:
         exp = 5*leveling2[author.name]**2+50*leveling2[author.name]+100
-        if leveling1[author.name]>=exp:
-            leveling2[author.name]+=1
-            emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {leveling2[author.name]} лвл,чем выше у тебя уровень, тем больше шансов сняться в видео с ХеппиФрешом .**')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await author.send(embed=emb)
         emb = discord.Embed(title='**Rank**', colour=discord.Color.dark_green(), description=f'{author.name} лвл - {leveling2[author.name]}, {leveling1[author.name]}/{exp}')
         emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
         emb.set_thumbnail(url=ctx.guild.icon_url)
