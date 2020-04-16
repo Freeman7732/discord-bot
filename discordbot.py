@@ -268,6 +268,32 @@ async def on_message(message):
                 emb.set_thumbnail(url=message.guild.icon_url)
                 emb.set_footer(text='An Levi©', icon_url=emb.Empty)
                 await author.send(embed=emb)
+                if leveling2[author.name]==1:
+                    role = discord.utils.get(message.guild.roles,id=673215840174211081)
+                    await author.add_roles(role)
+                elif leveling2[author.name]==5:
+                    role1 = discord.utils.get(message.guild.roles,id=673215840174211081)
+                    await author.remove_roles(role1)
+                    role2 = discord.utils.get(message.guild.roles,id=655071265048231938)
+                    await author.add_roles(role2)
+                elif leveling2[author.name]==10:
+                    role2 = discord.utils.get(message.guild.roles,id=655071258563837993)
+                    await author.add_roles(role2)
+                elif leveling2[author.name]==15:
+                    role1 = discord.utils.get(message.guild.roles,id=655071258563837993)
+                    await author.remove_roles(role1)
+                    role2 = discord.utils.get(message.guild.roles,id=655071258236551171)
+                    await author.add_roles(role2)
+                elif leveling2[author.name]==20:
+                    role1 = discord.utils.get(message.guild.roles,id=655071258236551171)
+                    await author.remove_roles(role1)
+                    role2 = discord.utils.get(message.guild.roles,id=655071254516072488)
+                    await author.add_roles(role2)
+                elif leveling2[author.name]==30:
+                    role1 = discord.utils.get(message.guild.roles,id=655071254516072488)
+                    await author.remove_roles(role1)
+                    role2 = discord.utils.get(message.guild.roles,id=673217046129147925)
+                    await author.add_roles(role2)
             leveling1[author.name]=result
             await asyncio.sleep(60)
             limit.remove(author.name)
