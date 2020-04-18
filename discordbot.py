@@ -263,7 +263,7 @@ async def on_message(message):
             if leveling1[author.name]>=exp:
                 leveling2[author.name]+=1
                 leveling1[author.name]=0
-                emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {leveling2[author.name]} лвл,чем выше у тебя уровень, тем больше шансов сняться в видео с ХеппиФрешом .**')
+                emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {leveling2[author.name]} лвл**')
                 emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
                 emb.set_thumbnail(url=message.guild.icon_url)
                 emb.set_footer(text='An Levi©', icon_url=emb.Empty)
@@ -300,6 +300,8 @@ async def on_message(message):
         elif author.name not in leveling1 and author.name not in leveling2:
             leveling1[author.name]=0
             leveling2[author.name]=0
+        else:
+            return
     results1 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', msg)
     if len(results1)==0:
         return
