@@ -71,6 +71,7 @@ async def мод(ctx):
     emb.add_field(name='{}подозрение(@member),[reason]'.format(PREFIX), value='Добавить в подозреваемые человека')
     emb.add_field(name='{}очисть(number)'.format(PREFIX), value='Очистить чат')
     emb.add_field(name='{}бан(@member)(reason)'.format(PREFIX), value='забанить человека')
+    emb.add_field(name='{}новправила'.format(PREFIX), value='новые правила(Доступно администратору)')
     await ctx.send(embed=emb)
 @client.command()
 async def лвлы(ctx):
@@ -420,6 +421,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             await message3.add_reaction(emoji1)
                             role = discord.utils.get(ctx.guild.roles, id=role0)
                             if role in ctx.guild.roles:
+                                @tasks.loop(seconds=1,count=time1)
+                                async def timer():
+                                    if int(time.time())==time1:
+                                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                        f'''
+                                        {random.sample(участники, winners)}
+                                        ''')
+                                        await channel1.send(embed=emb2)
+                                        участники.clear()                              
                                 @client.event
                                 async def on_raw_reaction_add(payload):
                                     if payload.message_id == message3.id:
@@ -439,17 +449,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                         message = await channel.fetch_message(payload.message_id)
                                         member = discord.utils.get(message.guild.members, id=payload.user_id)
                                         участники.remove(member.mention)
-                                @tasks.loop(seconds=1)
-                                async def timer(ctx):
-                                    if int(time.time())==time1:
-                                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                        f'''
-                                        {random.sample(участники, winners)}
-                                        ''')
-                                        await channel1.send(embed=emb2)
-                                        участники.clear()
-                                    else:
-                                        return
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
@@ -470,6 +469,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                     ''')
                     message3 = await channel1.send(embed=emb)
                     await message3.add_reaction(emoji1)
+                    @tasks.loop(seconds=1,count=time1)
+                    async def timer():
+                        if int(time.time())==time1:
+                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                            f'''
+                            {random.sample(участники, winners)}
+                            ''')
+                            await channel1.send(embed=emb2)
+                            участники.clear()                 
                     @client.event
                     async def on_raw_reaction_add(payload):
                         if payload.message_id == message3.id:
@@ -487,17 +495,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             message = await channel.fetch_message(payload.message_id)
                             member = discord.utils.get(message.guild.members, id=payload.user_id)
                             участники.remove(member.mention)
-                    @tasks.loop(seconds=1)
-                    async def timer(ctx):
-                        if int(time.time())==time1:
-                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                            f'''
-                            {random.sample(участники, winners)}
-                            ''')
-                            await channel1.send(embed=emb2)
-                            участники.clear()
-                        else:
-                            return
                 else:
                     await ctx.channel.send(f'Канала под айди {chan_id} нет')
         else:
@@ -515,6 +512,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         await message3.add_reaction(emoji1)
                         role = discord.utils.get(ctx.guild.roles, id=role0)
                         if role in ctx.guild.roles:
+                            @tasks.loop(seconds=1,count=time1)
+                            async def timer():
+                                if int(time.time())==time1:
+                                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                    f'''
+                                    {random.sample(участники, winners)}
+                                    ''')
+                                    await channel1.send(embed=emb2)
+                                    участники.clear()                          
                             @client.event
                             async def on_raw_reaction_add(payload):
                                 if payload.message_id == message3.id:
@@ -534,17 +540,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     message = await channel.fetch_message(payload.message_id)
                                     member = discord.utils.get(message.guild.members, id=payload.user_id)
                                     участники.remove(member.name)
-                            @tasks.loop(seconds=1)
-                            async def timer(ctx):
-                                if int(time.time())==time1:
-                                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                    f'''
-                                    {random.sample(участники, winners)}
-                                    ''')
-                                    await channel1.send(embed=emb2)
-                                    участники.clear()
-                                else:
-                                    return
                         else:
                             await ctx.channel.send(f'Роли под айди {role0} нет')
                     else:
@@ -563,6 +558,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         ''')
                         message3 = await ctx.channel.send(embed=emb)
                         await message3.add_reaction(emoji1)
+                        @tasks.loop(seconds=1,count=time1)
+                        async def timer():
+                            if int(time.time())==time1:
+                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                f'''
+                                {random.sample(участники, winners)}
+                                ''')
+                                await channel1.send(embed=emb2)
+                                участники.clear()                        
                         @client.event
                         async def on_raw_reaction_add(payload):
                             if payload.message_id == message3.id:
@@ -580,17 +584,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 message = await channel.fetch_message(payload.message_id)
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
                                 участники.remove(member.name)
-                        @tasks.loop(seconds=1)
-                        async def timer(ctx):
-                            if int(time.time())==time1:
-                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                f'''
-                                {random.sample(участники, winners)}
-                                ''')
-                                await channel1.send(embed=emb2)
-                                участники.clear()
-                            else:
-                                return
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
@@ -613,6 +606,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             await message3.add_reaction(emoji1)
                             role = discord.utils.get(ctx.guild.roles, id=role0)
                             if role in ctx.guild.roles:
+                                @tasks.loop(seconds=1,count=time1)
+                                async def timer():
+                                    if int(time.time())==time1:
+                                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                        f'''
+                                        {random.sample(участники, winners)}
+                                        ''')
+                                        await channel1.send(embed=emb2)
+                                        участники.clear()                                
                                 @client.event
                                 async def on_raw_reaction_add(payload):
                                     if payload.message_id == message3.id:
@@ -632,17 +634,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                         message = await channel.fetch_message(payload.message_id)
                                         member = discord.utils.get(message.guild.members, id=payload.user_id)
                                         участники.remove(member.mention)
-                                @tasks.loop(seconds=1)
-                                async def timer(ctx):
-                                    if int(time.time())==time1:
-                                        emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                        f'''
-                                        {random.sample(участники, winners)}
-                                        ''')
-                                        await channel1.send(embed=emb2)
-                                        участники.clear()
-                                    else:
-                                        return
                             else:
                                 await ctx.channel.send(f'Роли под айди {role0} нет')
                         else:
@@ -663,6 +654,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                     ''')
                     message3 = await channel1.send(embed=emb)
                     await message3.add_reaction(emoji1)
+                    @tasks.loop(seconds=1,count=time1)
+                    async def timer():
+                        if int(time.time())==time1:
+                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                            f'''
+                            {random.sample(участники, winners)}
+                            ''')
+                            await channel1.send(embed=emb2)
+                            участники.clear()                    
                     @client.event
                     async def on_raw_reaction_add(payload):
                         if payload.message_id == message3.id:
@@ -680,17 +680,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                             message = await channel.fetch_message(payload.message_id)
                             member = discord.utils.get(message.guild.members, id=payload.user_id)
                             участники.remove(member.mention)
-                    @tasks.loop(seconds=1)
-                    async def timer(ctx):
-                        if int(time.time())==time1:
-                            emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                            f'''
-                            {random.sample(участники, winners)}
-                            ''')
-                            await channel1.send(embed=emb2)
-                            участники.clear()
-                        else:
-                            return
                 else:
                     await ctx.channel.send(f'Канала под айди {chan_id} нет')
         else:
@@ -708,6 +697,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         await message3.add_reaction(emoji1)
                         role = discord.utils.get(ctx.guild.roles, id=role0)
                         if role in ctx.guild.roles:
+                            @tasks.loop(seconds=1,count=time1)
+                            async def timer():
+                                if int(time.time())==time1:
+                                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                    f'''
+                                    {random.sample(участники, winners)}
+                                    ''')
+                                    await channel1.send(embed=emb2)
+                                    участники.clear()                            
                             @client.event
                             async def on_raw_reaction_add(payload):
                                 if payload.message_id == message3.id:
@@ -727,17 +725,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                     message = await channel.fetch_message(payload.message_id)
                                     member = discord.utils.get(message.guild.members, id=payload.user_id)
                                     участники.remove(member.name)
-                            @tasks.loop(seconds=1)
-                            async def timer(ctx):
-                                if int(time.time())==time1:
-                                    emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                    f'''
-                                    {random.sample(участники, winners)}
-                                    ''')
-                                    await channel1.send(embed=emb2)
-                                    участники.clear()
-                                else:
-                                    return
                         else:
                             await ctx.channel.send(f'Роли под айди {role0} нет')
                     else:
@@ -756,6 +743,15 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                         ''')
                         message3 = await ctx.channel.send(embed=emb)
                         await message3.add_reaction(emoji1)
+                        @tasks.loop(seconds=1,count=time1)
+                        async def timer():
+                            if int(time.time())==time1:
+                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
+                                f'''
+                                {random.sample(участники, winners)}
+                                ''')
+                                await channel1.send(embed=emb2)
+                                участники.clear()                        
                         @client.event
                         async def on_raw_reaction_add(payload):
                             if payload.message_id == message3.id:
@@ -773,17 +769,6 @@ async def рулетка(ctx,time1=int(),winners=int(),name=None,chan_id=int(),r
                                 message = await channel.fetch_message(payload.message_id)
                                 member = discord.utils.get(message.guild.members, id=payload.user_id)
                                 участники.remove(member.mention)
-                        @tasks.loop(seconds=1)
-                        async def timer(ctx):
-                            if int(time.time())==time1:
-                                emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
-                                f'''
-                                {random.sample(участники, winners)}
-                                ''')
-                                await channel1.send(embed=emb2)
-                                участники.clear()
-                            else:
-                                return
                     else:
                         await ctx.channel.send(f'Нельзя установить кол-во победителей на {winners}')
                 else:
@@ -859,7 +844,7 @@ async def бан(ctx,member: discord.Member,*,reason='без причины'):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
     await member.send(f'{member.name} вас забанил(-a) {author.name} по причине {reason}')
-    await member.ban(reason=reason)
+    await member.ban(reason=reason,delete_message_days=0)
     await ctx.channel.send(f'{author.name} вы кикнули {member.name} по причине {reason}')
 @client.command()
 @commands.has_role(655752102148177941)
@@ -884,6 +869,44 @@ async def новости(ctx, channelid=int(), *, new):
     emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
     await channel1.send('@everyone')
     await channel1.send(embed=emb)
+@client.command()
+@commands.has_permissions(administrator=True)
+async def новправила(ctx,*, rule):
+    await ctx.channel.purge(limit=1)
+    channel1=discord.utils.get(client.get_all_channels(),id=655078219887804454)
+    emb0 = discord.Embed(title='**Приветствие**', colour=discord.Color.red(),description=f'Добро пожаловать в текстовый канал - {channel1.mention}')
+    emb0.set_image(url='https://media.discordapp.net/attachments/549130055037747212/660439467445714944/1234.png')
+    emb0.set_footer(text='Обращение к новеньким, читайте все правила, чтобы потом в лс модерации не писать: "Почему мне дали мут я же не нарушал!". За неадекватное поведение в лс и оскорбления,вас смело модератор может заблокировать в личных сообщениях!**')
+    await channel1.send(embed=emb0)
+    emb1 = discord.Embed(colour=discord.Color.red(),description='''
+    ```md
+    [1][Запрещен бред, чушь, капс, спам, флуд, накрутка лвл'а]
+    [2][Запрещены оскорбления, мат и грубые выражения (на любом языке)]
+    [3][Запрещено устраивать торговую площадку и т.п.]
+    [4][Запрещена неадекватная Ава и Никнейм]
+    [5][Запрещены подозрительные ссылки]
+    [6][Запрещено скидывать изображения NSFW (18+, шок контент и т.п.)]
+    [7][Запрещен обман участников сервера, в том числе и в лс]
+    [8][Не злоупотреблять выделением текста]
+    [9][Нельзя использовать сторонние шрифты, также запрещено использовать в нике иероглифы]
+    [10][Запрещена национальная и рассовая ненависть, экстремизм и прочая дребедень в этом духе]
+    [11][Запрещены угрозы/принижения/насмешки/унижение/подражание и провокация игроков/админов/модераторов]
+    [12][Запрещено обсуждать действия Администратора/модератора]
+    [-][За нарушения правил пользователь получает mute на определенное время или БАН на неопределенный срок]
+    [-][Нельзя пиариться без согласия Хеппи карается снятием роли, мутом, в крайнем случае баном.]
+    
+    [-][Сылки только по разрешению ,сылки на игры можно.]
+    [13][Запрещено выдавать себя за представителя администрации,если таковым Вы им не являетесь.]
+    [14][Запрещено попрошайничать.]
+    [15][Запрещено заказывать музыку в чате для общения]  
+    [16][СПОНСОРАМ запрещено удалять сообщения без причины!]
+
+
+    [-]Администрация сервера оставляет последнее слово за собой
+    ```
+    ''')
+    await channel1.send('__**Правила -HappyCommunity-**__')
+    await channel1.send(embed=emb1)
 @client.command()
 @commands.has_role(655752102148177941)
 async def сказать(ctx, channelid=int(), *, arg):
