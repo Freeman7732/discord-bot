@@ -880,6 +880,7 @@ async def новправила(ctx):
     await channel1.send(embed=emb0)
     emb1 = discord.Embed(colour=discord.Color.red(),description='''
     ```md
+    
     [1][Запрещен бред, чушь, капс, спам, флуд, накрутка лвл'а]
     [2][Запрещены оскорбления, мат и грубые выражения (на любом языке)]
     [3][Запрещено устраивать торговую площадку и т.п.]
@@ -990,4 +991,3 @@ async def reaction_checker(ctx):
                 await member.remove_roles(role)
 token = os.environ.get('BOT_TOKEN')
 client.run(token)
-
