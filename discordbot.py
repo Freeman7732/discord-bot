@@ -871,7 +871,7 @@ async def новости(ctx, channelid=int(), *, new):
     await channel1.send(embed=emb)
 @client.command()
 @commands.has_permissions(administrator=True)
-async def новправила(ctx,*, rule):
+async def новправила(ctx):
     await ctx.channel.purge(limit=1)
     channel1=discord.utils.get(client.get_all_channels(),id=655078219887804454)
     emb0 = discord.Embed(title='**Приветствие**', colour=discord.Color.red(),description=f'Добро пожаловать в текстовый канал - {channel1.mention}')
@@ -990,3 +990,4 @@ async def reaction_checker(ctx):
                 await member.remove_roles(role)
 token = os.environ.get('BOT_TOKEN')
 client.run(token)
+
