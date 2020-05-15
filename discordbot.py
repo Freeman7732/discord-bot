@@ -19,7 +19,7 @@ async def on_ready():
     idol=0
     for guild in client.guilds:
         idol+=len(guild.members)
-    await client.change_presence(status=discord.Status.online, activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} servers | {idol} users"))
+    await client.change_presence(status=discord.Status.online, activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {idol} людей"))
 @client.command()
 async def помощь(ctx):
     await ctx.channel.purge(limit=1)
