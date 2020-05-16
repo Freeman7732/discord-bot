@@ -285,6 +285,8 @@ filename2='limit_data.json'
 limit=[]#ограничение
 limit1=[]#ограничение
 warnings=[]#предупреждения
+warnings2=[]#предупреждения №2
+muted20=[]#список замьюченных
 economy={}#состояние
 marry1={}#на ком женат
 бизнесы1={}#цена
@@ -407,6 +409,11 @@ async def on_message(message):
                     json.dump(json_data1,f1,indent=2,ensure_ascii=False)
             await asyncio.sleep(150)
             limit1.remove(str(author.id))
+        now = time.time()
+        endT = now+150
+        endD = datetime.fromtimestamp(endT)
+        if datetime.today()<=endD:
+            limit1.remove(str(author.id))
         elif str(author.id) not in json_data1[0] and str(author.id) not in json_data1[1]:
             with open(filename1, mode='r') as fff:
                 json_data1 = json.load(fff)
@@ -444,6 +451,35 @@ async def on_message(message):
                 json_data[4][author.id]=None
                 json.dump(json_data,f,indent=2,ensure_ascii=False)
     results1 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', msg)
+    @client.event(on_message_edit)
+    async def on_message_edit(before,after):
+        results000 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', after.content.lower())
+        if len(results000)==0:
+            return
+        else:
+            if len(results000)>0:
+                await message.channel.purge(limit=1)
+                await message.channel.send(f'**🚩 {author.mention} запрещено использовать приглашения на другой сервер!**')
+                warnings2.append(str(author.id))
+                if warnings2.count(str(author.id))==2:
+                    role = discord.utils.get(message.guild.roles,id=655356144965124096)
+                    if str(after.author.id) not in muted20:
+                        await author.add_roles(role)
+                        muted20.append(str(after.author.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
+                    await author.send(f'**🚩{author.mention} вас замутили на 1 час!**')
+                    if str(after.author.id) in muted20:
+                        await asyncio.sleep(3600)
+                        await author.remove_roles(role)
+                        muted20.remove(str(after.author.id))
+                    for i in warnings2:
+                        if i==str(author.id):
+                            warnings2.remove(i)
+                else:
+                    return
     if len(results1)==0:
         return
     else:
@@ -453,12 +489,21 @@ async def on_message(message):
             warnings.append(str(author.id))
             if warnings.count(str(author.id))==2:
                 role = discord.utils.get(message.guild.roles,id=655356144965124096)
-                await author.add_roles(role)
+                if str(author.id) not in muted20:
+                    await author.add_roles(role)
+                    muted20.append(str(author.id))
+                    @client.event(on_member_join)
+                    async def on_member_join(member):
+                        if str(member.id) in muted20:
+                            await author.add_roles(role)
                 await author.send(f'**🚩{author.mention} вас замутили на 1 час!**')
-                await asyncio.sleep(3600)
-                await author.remove_roles(role)
+                if str(author.id) in muted20:
+                    await asyncio.sleep(3600)
+                    await author.remove_roles(role)
+                    muted20.remove(str(author.id))
                 for i in warnings:
-                    warnings.remove(i)
+                    if i==str(author.id):
+                        warnings.remove(i)
             else:
                 return
 @client.command()
@@ -950,7 +995,7 @@ async def купить(ctx,*,name1=None):
                 await author.add_roles(role)
                 await ctx.channel.send(f'**Вы успешно приобрели {name1} ✅**')
             else:
-                await ctx.channel.send('**❌ У вас недостаточно средств для покупки роли под названием ' + str(магазин1[name1]) + '**!**' + '**')
+                await ctx.channel.send('**❌ У вас недостаточно средств для покупки роли под названием ' + str(name1) + '**!**' + '**')
         else:
             await ctx.channel.send('**❌ Такой роли нет! **')
     else:
@@ -3443,7 +3488,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3452,8 +3503,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} секунд')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1))
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1))
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3470,7 +3523,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3479,8 +3538,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} минут')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1)*60)
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1)*60)
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3497,7 +3558,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3506,8 +3573,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} часов')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1)*3600)
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1)*3600)
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3524,7 +3593,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3533,8 +3608,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} дней')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1)*86400)
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1)*86400)
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3551,7 +3628,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3560,8 +3643,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} недель')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1)*604800)
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1)*604800)
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3578,7 +3663,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3587,8 +3678,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} месяцев')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1)*2419200)
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1)*2419200)
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3605,7 +3698,13 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                 role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
                 member = discord.utils.get(ctx.guild.members,id=mem_id)
                 if role not in member.roles:
-                    await member.add_roles(role)
+                    if str(member.id) not in muted20:
+                        await member.add_roles(role)
+                        muted20.append(str(member.id))
+                        @client.event(on_member_join)
+                        async def on_member_join(member):
+                            if str(member.id) in muted20:
+                                await author.add_roles(role)
                     emb0 = discord.Embed(colour=discord.Color.red(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3614,8 +3713,10 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'**✅ {member.name} замутили на {int(time1)} лет.**')
                     await ctx.channel.send(embed=emb0)
-                    await asyncio.sleep(int(time1)*29030400)
-                    await member.remove_roles(role)
+                    if str(member.id) in muted20:
+                        await asyncio.sleep(int(time1)*29030400)
+                        await member.remove_roles(role)
+                        muted20.remove(str(member.id))
                     emb2 = discord.Embed(colour=discord.Color.green(),description=
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
@@ -3940,4 +4041,67 @@ async def reaction_checker(ctx):
                 return
             else:
                 await member.remove_roles(role)
+@client.command()
+async def ковид(ctx, country):
+    await ctx.channel.purge(limit=1)
+    for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
+        if item['country'] == country: 
+            colour = discord.Color.orange()
+            embed = discord.Embed(title=f'Короновирус в {country}')
+            embed.add_field(name='Выздоровело:',          value=f'{item["recovered"]} человек')
+            embed.add_field(name='Заболело:',          value=f'{item["cases"]} человек')
+            embed.add_field(name='Погибло:',              value=f'{item["deaths"]} человек')
+            embed.add_field(name='Проведено тестов:',     value=f'{item["tests"]} человек')
+            embed.set_thumbnail(url=item["countryInfo"]['flag'])
+            await ctx.send(embed=embed)
+@client.command(pass_context = True)
+@commands.has_role(655078028975669248)
+async def стоп(ctx):
+    await ctx.channel.purge(limit=1)
+    for x in client.voice_clients:
+        if(x.guild == ctx.message.guild):
+            await x.disconnect()
+    await ctx.channel.send("**❗ Прослушивание музыки завершенно!**")
+@client.command(pass_context = True)
+@commands.has_role(655078028975669248)
+async def плей(ctx, url: str):
+    await ctx.channel.purge(limit=1)
+    channel = ctx.message.author.voice.channel
+    global voice
+    voice = discord.utils.get(client.voice_clients)
+    if voice and voice.is_connected():
+        await voice.move_to(channel)
+    else:
+        voice = await channel.connect()
+        await ctx.channel.send("**✅ Бот успешно подключился к каналу!**")
+    song_there = os.path.isfile('song.mp3')
+    try:
+        if song_there:
+            os.remove('song.mp3')
+            print("[LOGDJ]: Старый файл музыки удалён!")
+    except PermissionError:
+        print("[LOG-DJ]: Не удалось удалить файл!")
+    await ctx.channel.send("**🌐Пожалуйста ожидайте!**")
+    voice = discord.utils.get(client.voice_clients, guild = ctx.guild)
+    ydl_opts = {
+        'format' : 'bestausio/best',
+        'postprocessors' : [{
+            'key' : 'FFmpegExtractAudio',
+            'preferredcodec' : 'mp3',
+            'preferredquality' : '192'
+        }],
+    }
+    with youtube_dl.YoutubeDL(ydl_opts) as ydl:
+        print('[LOG]: Загружаю музыку')
+        ydl.download([url])
+    for file in os.listdir('./'):
+        if file.endswith('.mp3'):
+            name = file
+            print(f'[LOGDJ]: Переименовываю файл: {file}')
+            os.rename(file, 'song.mp3')
+    voice.play(discord.FFmpegPCMAudio('song.mp3'), after = lambda e: print(f'[LOGDJ]: {name}, музыка закончила своё проигрывание'))
+    voice.source = discord.PCMVolumeTransformer(voice.source)
+    voice.source.volume = 0.07
+    song_name = name.rsplit('-', 2)
+    await ctx.send(f'**Сейчас проигрывает {song_name[0]}!**')
 client.run('NjgyNDg0NDY3MjcyOTA4ODA5.Xqkuqw.Ave_PhAsUq9OmOniDKen99B1JPo')
