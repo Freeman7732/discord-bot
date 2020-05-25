@@ -6,26 +6,29 @@ import os
 import json
 import re
 import asyncio
+import youtube_dl
+import requests
 from datetime import datetime
 from collections import Counter
 from threading import Timer
 from discord.ext import commands,tasks
+from discord.ext.commands import BucketType
 PREFIX = '='
 client = commands.Bot(command_prefix=PREFIX)
 client.remove_command('help')
 @client.event
 async def on_ready():
     print('BOT launched')
-    idol=0
-    for guild in client.guilds:
-        idol+=len(guild.members)
-    await client.change_presence(status=discord.Status.online, activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {idol} людей"))
+    async def change_status():
+        while True:
+            await client.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {len(client.users)} людей"))
+            await asyncio.sleep(300.0)
+    await change_status()
 @client.command()
 async def помощь(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.red(),description=
     f'''
-    ┍━━━━╝🔶️╚━━━━┑
     Узнать подробнее об экономике:
     ➥ {PREFIX}экономика
     
@@ -35,9 +38,11 @@ async def помощь(ctx):
     Узнать подробнее об модераторских командах:
     ➥ {PREFIX}мод
 
+    Узнать подробнее об диджейских командах:
+    ➥ {PREFIX}DJ
+
     Узнать подробнее о других командах:
     ➥ {PREFIX}команды
-    ┕━━━━╗🔶️️╔━━━━┙
     ''')
     await ctx.send(embed=emb)
 @client.command()
@@ -61,13 +66,15 @@ async def команды(ctx):
     emb.add_field(name='{}reactionchecker'.format(PREFIX), value='Запустить проверку на реакцию(Доступно администрации)')
     emb.add_field(name='{}багрепорт(text)'.format(PREFIX), value='Отправить репорт о баге бота')
     emb.add_field(name='{}репорт(text)'.format(PREFIX), value='Отправить репорт о человеке')
-    emb.add_field(name='{}сказать(channel_id),(text)'.format(PREFIX), value='Написать в чат через бота(Доступно Staff)')
     emb.add_field(name='{}новости(channel_id),(text)'.format(PREFIX), value='Написать новость(Доступно администрации)')
     emb.add_field(name='{}рулетка(time[сек,мин,ч,д,нед,мес]),(winners_count),[name],[channel_id],[role_id]'.format(PREFIX), value='Сделать рулетку,(Доступно администрации)')
     emb.add_field(name='{}рерол(winners_count)'.format(PREFIX),value='Сделать реролл (Доступно администрации)')
     emb.add_field(name='{}экстрзав(winners_count)'.format(PREFIX), value='Экстренно завершить рулетку(Доступно администратору)')
+    emb.add_field(name='{}стоп'.format(PREFIX),value='Остановить музыку.')
+    emb.add_field(name='{}плей(youtube_link)'.format(PREFIX),value='Проиграть музыку.')
+    emb.add_field(name='{}ковид(страна_на_английском)'.format(PREFIX),value='Статистика по SARS-COVID-19')
     await ctx.send(embed=emb)
-@client.command(pass_context = True)
+@client.command()
 async def экономика(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title='Помощь по экономике',colour=discord.Color.dark_orange())
@@ -101,12 +108,13 @@ async def мод(ctx):
     emb.add_field(name='{}анмут(@member)'.format(PREFIX), value='Размутить человека.')
     emb.add_field(name='{}варн(@member),[reason]'.format(PREFIX), value='Предупредить человека.')
     emb.add_field(name='{}подозрение(@member),[reason]'.format(PREFIX), value='Добавить в подозреваемые человека.')
-    emb.add_field(name='{}очисть[member_id](number)'.format(PREFIX), value='Очистить чат.')
+    emb.add_field(name='{}очисть[number](member_id)'.format(PREFIX), value='Очистить чат.')
     emb.add_field(name='{}бан(@member)(reason)'.format(PREFIX), value='Забанить человека.')
     emb.add_field(name='{}новправила'.format(PREFIX), value='Новые правила(Доступно администратору).')
     emb.add_field(name='{}блок'.format(PREFIX), value='Заблокировать текущий канал.')
     emb.add_field(name='{}анблок'.format(PREFIX), value='Разблокировать текущий канал.')
-    emb.add_field(name='{}массроль (добавь,убери)(role_id)(role_id)'.format(PREFIX), value='Массово добавить или удалить роль')
+    emb.add_field(name='{}лс(member)'.format(PREFIX), value='Просмотреть лс бота и человека')
+    emb.add_field(name='{}массроль (добавить,убрать)(role)(role)'.format(PREFIX), value='Массово добавить или удалить роль')
     await ctx.send(embed=emb)
 @client.command()
 async def лвлы(ctx):
@@ -116,6 +124,17 @@ async def лвлы(ctx):
     emb.add_field(name='{}ранг(@member)'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
     emb.add_field(name='{}лидеры(лвл)'.format(PREFIX), value='Посмотреть лидеров по лвлу')
     emb.add_field(name='{}перезапустить(лвлы)'.format(PREFIX), value='Перезапуск системы лвлов(Доступно администрации)')
+    await ctx.send(embed=emb)
+@client.command()
+@commands.has_role(655078028975669248)
+async def DJ(ctx):
+    await ctx.channel.purge(limit=1)
+    emb = discord.Embed(title='Помощь по DJ',colour=discord.Color.gold())
+    emb.add_field(name='{}пауза'.format(PREFIX), value='Приостановить музыку')
+    emb.add_field(name='{}продолжить'.format(PREFIX), value='Возобновить проигрывание музыки')
+    emb.add_field(name='{}подсоединить'.format(PREFIX), value='Подключить бота к каналу в котором сидишь')
+    emb.add_field(name='{}отключить'.format(PREFIX), value='Отключить бота от сессии на сервере')
+    emb.add_field(name='{}плей(youtube_url)'.format(PREFIX), value='Проиграть музыку из ютуба(Лимит - 30 минут)')
     await ctx.send(embed=emb)
 #Угадайка
 guess = []
@@ -204,10 +223,10 @@ async def начать(ctx):
             message = await channel.fetch_message(payload.message_id)
             member = discord.utils.get(message.guild.members, id=payload.user_id)
             if member in player1:
-                await channel.send(str(player1) + '** - играющий за крестик удалён!**')
+                await channel.send(str(member.name) + '** - играющий за крестик удалён!**')
                 player1.remove(member)
             elif member in player2:
-                await channel.send(str(player2) + '** - играющий за нолик удалён!**')
+                await channel.send(str(member.name) + '** - играющий за нолик удалён!**')
                 player2.remove(member)   
 @client.command()
 async def ходкрестик(ctx,move=None):
@@ -408,12 +427,14 @@ async def on_message(message):
                     json_data1[0][author.id]=result
                     json.dump(json_data1,f1,indent=2,ensure_ascii=False)
             await asyncio.sleep(150)
-            limit1.remove(str(author.id))
+            if str(author.id) in limit1:
+                limit1.remove(str(author.id))
         now = time.time()
         endT = now+150
         endD = datetime.fromtimestamp(endT)
         if datetime.today()<=endD:
-            limit1.remove(str(author.id))
+            if str(author.id) in limit1:
+                limit1.remove(str(author.id))
         elif str(author.id) not in json_data1[0] and str(author.id) not in json_data1[1]:
             with open(filename1, mode='r') as fff:
                 json_data1 = json.load(fff)
@@ -451,7 +472,7 @@ async def on_message(message):
                 json_data[4][author.id]=None
                 json.dump(json_data,f,indent=2,ensure_ascii=False)
     results1 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', msg)
-    @client.event(on_message_edit)
+    @client.event
     async def on_message_edit(before,after):
         results000 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', after.content.lower())
         if len(results000)==0:
@@ -466,7 +487,7 @@ async def on_message(message):
                     if str(after.author.id) not in muted20:
                         await author.add_roles(role)
                         muted20.append(str(after.author.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -492,7 +513,7 @@ async def on_message(message):
                 if str(author.id) not in muted20:
                     await author.add_roles(role)
                     muted20.append(str(author.id))
-                    @client.event(on_member_join)
+                    @client.event
                     async def on_member_join(member):
                         if str(member.id) in muted20:
                             await author.add_roles(role)
@@ -599,8 +620,6 @@ async def перезапустить(ctx,noname2=None):
                 json.dump(json_data,f,indent=2,ensure_ascii=False)
         магазин1.clear()
         магазин2.clear()
-        ограничение.clear()
-        ограничение2.clear()
         await ctx.channel.send(f'🚩{author.name} перезапустил экономику! 🚩')
 @client.command()
 async def баланс(ctx,member:discord.Member):
@@ -635,24 +654,7 @@ async def дать(ctx,member:discord.Member,number=int()):
                 with open(filename, mode='w') as f:
                     json_data[0][member.id] = summary
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
-            emb = discord.Embed(title='**' + str(author.name) + ' отдал деньги ' + str(member.name) + '**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
-            await ctx.channel.send(embed=emb)
-        else:
-            with open(filename, mode='r') as ff:
-                json_data = json.load(ff)
-                with open(filename, mode='w') as f:
-                    json_data[0][member.id] = 1000000000000
-                    json.dump(json_data,f,indent=2,ensure_ascii=False)
-            emb = discord.Embed(title='**' + str(author.name) + ' отдал деньги ' + str(member.name) + '**', colour=discord.Color.dark_green(), description='1000000000000 HC coins - новый баланс данного человека')
-            emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-            emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
-            await ctx.channel.send(embed=emb)
-    else:
-        await ctx.channel.send('**❌ Вы не можете дать денег самому себе/человеку не создавшему баланс, либо баланс человека слишком велик, либо вы пытаетесь дать денег выше лимита, либо вы пытаетесь дать денег больше чем у тебя есть, либо вы пытаетесь дать отрицательное число денег')
+            emb = discord.Embed(title='**' + str(author.name) + ' отдал деньги ' + str(member.name) + '**', colour=discord.Color.dark_green(), description=str(summary) + ' HC coins - новый баланс данного человека!')
 @client.command()
 @commands.has_permissions(administrator=True)
 async def addmoney(ctx,member:discord.Member,number=int()):
@@ -727,16 +729,14 @@ async def казино(ctx,number=int()):
             await ctx.channel.send(str(author.mention) + '**🚩 Вы теряете свои средства!**')
     else:
         await ctx.channel.send('**❌ Вы не можете играть в казино со ставкой выше вашего баланса, либо у вас ставка выше чем половина максимального баланса, либо вы не завели баланс, либо вы пытаетесь поставить отрицательное число денег!**')
-ограничение=[]
-ограничение2=[]
 @client.command()
+@commands.cooldown(1,21600,type=BucketType.user)
 async def работать(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     with open(filename, mode='r') as ff:
         json_data = json.load(ff)
-    if str(author.id) in json_data[0] and str(author.id) not in ограничение:
-        ограничение.append(str(author.id))
+    if str(author.id) in json_data[0]:
         summary4 = json_data[0][str(author.id)]+random.randint(100,1000)
         if summary4<=1000000000000:
             with open(filename, mode='r') as ff:
@@ -744,7 +744,7 @@ async def работать(ctx):
                 with open(filename, mode='w') as f:
                     json_data[0][author.id] = summary4
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
-            emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека')
+            emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description=str(summary4) + ' HC coins - новый баланс данного человека!')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
             emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
@@ -755,23 +755,21 @@ async def работать(ctx):
                 with open(filename, mode='w') as f:
                     json_data[0][author.id] = 1000000000000
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
-            emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description='1000000000000 HC coins - новый баланс данного человека')
+            emb = discord.Embed(title='**'+str(author.name) + ' заработал(-a)**', colour=discord.Color.dark_green(), description='1000000000000 HC coins - новый баланс данного человека!')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+            emb.set_footer(text='HappyComunity©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
-        await asyncio.sleep(21600)
-        ограничение.remove(str(author.id))
     else:
         await ctx.channel.send(' **❌ Вы не можете работать не заведя баланс, либо вы уже написали данную команду! **')
 @client.command()
+@commands.cooldown(1,86400,type=BucketType.user)
 async def халява(ctx):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
     with open(filename, mode='r') as ff:
         json_data = json.load(ff)
-    if str(author.id) in json_data[0] and str(author.id) not in ограничение2:
-        ограничение2.append(str(author.id))
+    if str(author.id) in json_data[0]:
         summary5 = json_data[0][str(author.id)]+random.randint(1000,10000)
         if summary5<=1000000000000:
             with open(filename, mode='r') as ff:
@@ -779,10 +777,10 @@ async def халява(ctx):
                 with open(filename, mode='w') as f:
                     json_data[0][author.id] = summary5
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
-            emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека')
+            emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description=str(summary5) + ' HC coins - новый баланс данного человека!')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+            emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
         else:
             with open(filename, mode='r') as ff:
@@ -793,10 +791,8 @@ async def халява(ctx):
             emb = discord.Embed(title='**'+str(author.name)+' получил(-a) дневной бонус**', colour=discord.Color.dark_green(), description='1000000000000 HC coins - новый баланс данного человека')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
-            emb.set_footer(text='An Levi©', icon_url=emb.Empty)
+            emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
             await ctx.channel.send(embed=emb)
-        await asyncio.sleep(86400)
-        ограничение2.remove(str(author.id))
     else:
         await ctx.channel.send(' **❌ Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду! **')
 @client.command()
@@ -898,7 +894,7 @@ async def брак(ctx,member:discord.Member):
         json_data = json.load(ff)
     if str(author.id) in json_data[0] and str(member.id) in json_data[0] and member!=author:
         if json_data[0][str(author.id)]>=2000 and json_data[0][str(member.id)]>=2000 and json_data[1][str(author.id)]==None and json_data[1][str(member.id)]==None:
-            emb = discord.Embed(title='**'+str(author.name)+' женится**', colour=discord.Color.dark_green(), description= '**' + str(author.name) + ' предложил поженится <@' + str(member.name)+ '>\n' + 'У <@' + str(member.name)+ '> 30 секунд нажать на реакцию ниже!**')
+            emb = discord.Embed(title='**'+str(author.name)+' женится**', colour=discord.Color.dark_green(), description= '**' + str(author.name) + ' предложил поженится ' + str(member.name)+ '\n' + 'У ' + str(member.name)+ ' 30 секунд нажать на реакцию ниже!**')
             emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
             emb.set_thumbnail(url=ctx.guild.icon_url)
             emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
@@ -955,20 +951,20 @@ async def развод(ctx):
     else:
         await ctx.channel.send('**🚩 Вы не женаты 🚩**')
 магазин1={
-    '⏰Магистр':500000,
+    '⏰Магистр':300000,
     '🎶Меломан':35000,
     '🏮Premium pass [shop]':100000,
-    '🔔VIP [shop]':300000,
+    '🔔VIP [shop]':70000,
     '🤙Low':35000,
-    'DJ [shop]':300000
+    'DJ [shop]':150000
 }
 магазин2={
-    500000:'⏰Магистр',
+    300000:'⏰Магистр',
     35000:'🎶Меломан',
     100000:'🏮Premium pass [shop]',
-    300000:'🔔VIP [shop]',
+    70000:'🔔VIP [shop]',
     35000:'🤙Low',
-    300000:'DJ [shop]'
+    150000:'DJ [shop]'
 }
 @client.command()
 async def магазин(ctx):
@@ -993,7 +989,7 @@ async def купить(ctx,*,name1=None):
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 role=discord.utils.get(ctx.message.guild.roles,name=name1)
                 await author.add_roles(role)
-                await ctx.channel.send(f'**Вы успешно приобрели {name1} ✅**')
+                await ctx.channel.send(f'**Вы успешно приобрели {name1} !**')
             else:
                 await ctx.channel.send('**❌ У вас недостаточно средств для покупки роли под названием ' + str(name1) + '**!**' + '**')
         else:
@@ -1153,20 +1149,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -1204,20 +1192,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -1241,7 +1221,7 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                             emoji1 = '👌'
                             channel1 = discord.utils.get(client.get_all_channels(), id=chan_id)
                             if channel1 in ctx.guild.channels:
-                                emb = discord.Embed(title=f'**{name}**', colour=discord.Color.dark_purple(), description=f'''
+                                emb = discord.Embed(title=f'**{name}**', colour=discord.Color.blue(), description=f'''
                                 Нажмите реакцию {emoji1} ниже, чтобы участвовать
                                 Время до окончания - {int(i)} часов
                                 Составил - {author.mention}
@@ -1255,20 +1235,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -1306,20 +1278,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -1357,20 +1321,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -1408,20 +1364,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -1469,19 +1417,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1515,19 +1454,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1561,18 +1491,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1606,18 +1528,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1651,18 +1565,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1696,18 +1602,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1754,20 +1652,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1801,20 +1691,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1848,20 +1730,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1895,20 +1769,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1942,20 +1808,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -1989,20 +1847,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2046,18 +1896,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -2087,18 +1929,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -2128,18 +1962,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -2169,18 +1995,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -2210,18 +2028,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -2251,18 +2061,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -2310,20 +2112,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -2361,20 +2155,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -2412,20 +2198,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -2463,20 +2241,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -2515,20 +2285,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -2567,20 +2329,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                         endT = now+int(time1)
                                         endD = datetime.fromtimestamp(endT) 
                                         while datetime.today()<=endD:
-                                            @client.event
-                                            async def on_reaction_add(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    if user.bot==True:
-                                                        return
-                                                    elif role in user.roles:
+                                            for reaction in message3.reactions:
+                                                async for user in reaction.users():
+                                                    if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                         участники.append(user.mention)
                                                     else:
                                                         await message3.remove_reaction(emoji1, user)
-                                            @client.event
-                                            async def on_reaction_remove(reaction, user):
-                                                if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                    участники.remove(user.mention)
-                                                    await message3.remove_reaction(emoji1, user)
                                             await asyncio.sleep(1.0)
                                         emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                         f'''
@@ -2629,18 +2383,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2675,18 +2421,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2721,18 +2459,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2767,18 +2497,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2813,18 +2535,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2859,18 +2573,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT)
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                else:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2918,20 +2624,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -2966,20 +2664,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -3014,20 +2704,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -3062,20 +2744,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -3110,20 +2784,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -3158,20 +2824,12 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                     endT = now+int(time1)
                                     endD = datetime.fromtimestamp(endT) 
                                     while datetime.today()<=endD:
-                                        @client.event
-                                        async def on_reaction_add(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                if user.bot==True:
-                                                    return
-                                                elif role in user.roles:
+                                        for reaction in message3.reactions:
+                                            async for user in reaction.users():
+                                                if role in user.roles and reaction.emoji==emoji1 and not user.bot:
                                                     участники.append(user.mention)
                                                 else:
                                                     await message3.remove_reaction(emoji1, user)
-                                        @client.event
-                                        async def on_reaction_remove(reaction, user):
-                                            if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                                участники.remove(user.mention)
-                                                await message3.remove_reaction(emoji1, user)
                                         await asyncio.sleep(1.0)
                                     emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                     f'''
@@ -3217,18 +2875,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -3259,18 +2909,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -3301,18 +2943,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -3343,18 +2977,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -3385,18 +3011,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -3427,18 +3045,10 @@ async def рулетка(ctx, timename=None, winners=int(), name=None, chan_id=i
                                 endT = now+int(time1)
                                 endD = datetime.fromtimestamp(endT)
                                 while datetime.today()<=endD:
-                                    @client.event
-                                    async def on_reaction_add(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            if user.bot==True:
-                                                return
-                                            else:
+                                    for reaction in message3.reactions:
+                                        async for user in reaction.users():
+                                            if reaction.emoji==emoji1 and not user.bot:
                                                 участники.append(user.mention)
-                                    @client.event
-                                    async def on_reaction_remove(reaction, user):
-                                        if reaction.message.id == message3.id and reaction.emoji==emoji1:
-                                            участники.remove(user.mention)
-                                            await message3.remove_reaction(emoji1, user)
                                     await asyncio.sleep(1.0)
                                 emb2 = discord.Embed(title='**Победители**', colour=discord.Color.red(),description=
                                 f'''
@@ -3491,7 +3101,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3526,7 +3136,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3534,7 +3144,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
                     emb0.set_author(name=author.name,icon_url=author.avatar_url)
                     emb1 = discord.Embed(colour=discord.Color.red(),description=
-                    f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
+                    f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
                     await member.send(embed=emb1)
                     await ctx.channel.send(f'✅ {member.name} замутили на {int(time1)} минут')
                     await ctx.channel.send(embed=emb0)
@@ -3550,7 +3160,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await ctx.channel.send(embed=emb2)
                     await member.send(embed=emb3)
                 else:
-                    await ctx.send(f'{author.mention} вы не можете опять замутить уже замученного человека')
+                    await ctx.send(f'❌ {author.mention} **вы не можете опять замутить уже замученного человека!**')
             elif results01==['ч']:
                 time1=''
                 for i in results11:
@@ -3561,7 +3171,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3585,7 +3195,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await ctx.channel.send(embed=emb2)
                     await member.send(embed=emb3)
                 else:
-                    await ctx.send(f'{author.mention} вы не можете опять замутить уже замученного человека')
+                    await ctx.send(f'❌ {author.mention} **вы не можете опять замутить уже замученного человека!**')
             elif results01==['д']:
                 time1=''
                 for i in results11:
@@ -3596,7 +3206,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3620,7 +3230,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await ctx.channel.send(embed=emb2)
                     await member.send(embed=emb3)
                 else:
-                    await ctx.send(f'{author.mention} вы не можете опять замутить уже замученного человека')
+                    await ctx.send(f'❌ {author.mention} **вы не можете опять замутить уже замученного человека!**')
             elif results00==['нед']:
                 time1=''
                 for i in results11:
@@ -3631,7 +3241,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3655,7 +3265,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await ctx.channel.send(embed=emb2)
                     await member.send(embed=emb3)
                 else:
-                    await ctx.send(f'{author.mention} вы не можете опять замутить уже замученного человека')
+                    await ctx.send(f'❌ {author.mention} **вы не можете опять замутить уже замученного человека!**')
             elif results00==['мес']:
                 time1=''
                 for i in results11:
@@ -3666,7 +3276,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3690,7 +3300,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     await ctx.channel.send(embed=emb2)
                     await member.send(embed=emb3)
                 else:
-                    await ctx.send(f'{author.mention} вы не можете опять замутить уже замученного человека')
+                    await ctx.send(f'❌ {author.mention} **вы не можете опять замутить уже замученного человека!**')
             elif results00==['лет']:
                 time1=''
                 for i in results11:
@@ -3701,7 +3311,7 @@ async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
                     if str(member.id) not in muted20:
                         await member.add_roles(role)
                         muted20.append(str(member.id))
-                        @client.event(on_member_join)
+                        @client.event
                         async def on_member_join(member):
                             if str(member.id) in muted20:
                                 await author.add_roles(role)
@@ -3740,9 +3350,12 @@ async def анмут(ctx,member:discord.Member):
     role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
     if role in member.roles:
         await member.remove_roles(role)
+        muted20.remove(str(member.id))
         await member.send(f'**✅ {member.name} вас размутил(-а) {author.name}**')
         await ctx.channel.send(f'**✅ {author.name} вы размутили {member.name}**')
     else:
+        if str(member.id) in muted20:
+            muted20.remove(str(member.id))
         await ctx.channel.send(f'**❌ {author.name} у {member.name} нету роли Muted**')
 @client.command()
 @commands.has_role(655752102148177941)
@@ -3806,7 +3419,7 @@ async def анблок(ctx):
     await ctx.channel.send(embed=emb)
 @client.command()
 @commands.has_role(655752102148177941)
-async def очисть(ctx,mem_id=int(),number=5):
+async def очисть(ctx,number=5,mem_id=int()):
     await ctx.channel.purge(limit=1)
     if mem_id!=0:
         member = discord.utils.get(ctx.guild.members,id=mem_id)
@@ -3820,68 +3433,40 @@ async def очисть(ctx,mem_id=int(),number=5):
         await ctx.channel.purge(limit=number)
 @client.command()
 @commands.has_role(702847035153317918)
-async def массроль(ctx,what=None,rolee=int(),rolel=int()):
+async def массроль(ctx,what: 'лол',rolee: discord.Role,rolel: discord.Role):
     await ctx.channel.purge(limit=1)
-    if what.lower()=='добавь':
-        if rolee!=0:
-            role2=discord.utils.get(ctx.guild.roles,id=rolee)
-            if role2 in ctx.guild.roles:
-                role3=discord.utils.get(ctx.guild.roles,id=rolel)
-                if role3 in ctx.guild.roles:
-                    for member in ctx.guild.members:
-                        if role2 in member.roles:
-                            await member.add_roles(role3)
-                else:
-                    await ctx.send(f'**❌ {author.mention} мы не можем найти роль под указанным айди**')   
+    author=ctx.message.author
+    if what.lower()=='добавить':
+        if rolee in ctx.guild.roles:
+            if rolel in ctx.guild.roles:
+                for member in ctx.guild.members:
+                    if rolee in member.roles:
+                        await member.add_roles(rolel)
             else:
-                await ctx.send(f'**❌ {author.mention} мы не можем найти роль под указанным айди**')
+                await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
         else:
-            role1=discord.utils.get(ctx.guild.roles,id=655019462080069642)
-            if rolel!=0:
-                role3=discord.utils.get(ctx.guild.roles,id=rolel)
-                if role3 in ctx.guild.roles:
-                    for member in ctx.guild.members:
-                        if role1 in member.roles:
-                            await member.add_roles(role3)
-                else:
-                    await ctx.send(f'**❌ {author.mention} мы не можем найти роль под указанным айди**')
+            await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
+    elif what.lower()=='убрать':
+        if rolee in ctx.guild.roles:
+            if rolel in ctx.guild.roles:
+                for member in ctx.guild.members:
+                    if rolee in member.roles:
+                        await member.remove_roles(rolel)
             else:
-                await ctx.send(f'**❌ {author.mention} мы не можем выполнить действие без второй роли!**')
-    elif what.lower()=='убери':
-        if rolee!=0:
-            role2=discord.utils.get(ctx.guild.roles,id=rolee)
-            if role2 in ctx.guild.roles:
-                role3=discord.utils.get(ctx.guild.roles,id=rolel)
-                if role3 in ctx.guild.roles:
-                    for member in ctx.guild.members:
-                        if role2 in member.roles:
-                            await member.remove_roles(role3)
-                else:
-                    await ctx.send(f'**❌ {author.mention} мы не можем найти роль под указанным айди**')   
-            else:
-                await ctx.send(f'**❌ {author.mention} мы не можем найти роль под указанным айди**')
+                await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
         else:
-            role1=discord.utils.get(ctx.guild.roles,id=655019462080069642)
-            if rolel!=0:
-                role3=discord.utils.get(ctx.guild.roles,id=rolel)
-                if role3 in ctx.guild.roles:
-                    for member in ctx.guild.members:
-                        if role1 in member.roles:
-                            await member.remove_roles(role3)
-                else:
-                    await ctx.send(f'**❌ {author.mention} мы не можем найти роль под указанным айди**')
-            else:
-                await ctx.send(f'**❌ {author.mention} мы не можем выполнить действие без второй роли!**')
+            await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
     else:
-        await ctx.send(f'**❌ {author.mention} вы не ввели один из аргументов (добавь,убери).**')
+        await ctx.send(f'**❌ {author.mention} вы не ввели один из аргументов (добавить,убрать).**')
 @client.command()
 async def правила(ctx):
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
-    emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-    emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
-    emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
-    await ctx.send(embed=emb)
+    if ctx.guild.id==655019462080069642:
+        emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
+        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+        emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
+        emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
+        await ctx.send(embed=emb)
 @client.command()
 @commands.has_role(702847035153317918)
 async def новости(ctx, channelid=int(), *, new):
@@ -3891,49 +3476,51 @@ async def новости(ctx, channelid=int(), *, new):
     emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
     emb.set_thumbnail(url=ctx.guild.icon_url)
     emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
-    await channel1.send('@everyone')
+    await channel1.send('@News')
     await channel1.send(embed=emb)
 @client.command()
 @commands.has_role(702847035153317918)
 async def новправила(ctx):
     await ctx.channel.purge(limit=1)
-    channel1=discord.utils.get(client.get_all_channels(),id=655078219887804454)
-    emb0 = discord.Embed(title='**Приветствие**', colour=discord.Color.red(),description=f'Добро пожаловать в текстовый канал - {channel1.mention}')
-    emb0.set_image(url='https://media.discordapp.net/attachments/549130055037747212/660439467445714944/1234.png')
-    emb0.set_footer(text='Обращение к новеньким, читайте все правила, чтобы потом в лс модерации не писать: "Почему мне дали мут я же не нарушал!". За неадекватное поведение в лс и оскорбления,вас смело модератор может заблокировать в личных сообщениях!**')
-    await channel1.send(embed=emb0)
-    emb1 = discord.Embed(colour=discord.Color.red(),description='''
-```md
+    if ctx.guild.id==655019462080069642:
+        channel1=discord.utils.get(client.get_all_channels(),id=655078219887804454)
+        emb0 = discord.Embed(title='**Приветствие**', colour=discord.Color.red(),description=f'Добро пожаловать в текстовый канал - {channel1.mention}')
+        emb0.set_image(url='https://media.discordapp.net/attachments/549130055037747212/660439467445714944/1234.png')
+        emb0.set_footer(text='Обращение к новеньким, читайте все правила, чтобы потом в лс модерации не писать: "Почему мне дали мут я же не нарушал!". За неадекватное поведение в лс и оскорбления,вас смело модератор может заблокировать в личных сообщениях!**')
+        await channel1.send(embed=emb0)
+        emb1 = discord.Embed(colour=discord.Color.red(),description='''
+        ```md
 
-[1][Запрещен бред, чушь, капс, спам, флуд, накрутка лвл'а]
-[2][Запрещены оскорбления, мат и грубые выражения (на любом языке)]
-[3][Запрещено устраивать торговую площадку и т.п.]
-[4][Запрещена неадекватная Ава и Никнейм]
-[5][Запрещены подозрительные ссылки]
-[6][Запрещено скидывать изображения NSFW (18+, шок контент и т.п.)]
-[7][Запрещен обман участников сервера, в том числе и в лс]
-[8][Не злоупотреблять выделением текста]
-[9][Нельзя использовать сторонние шрифты, также запрещено использовать в нике иероглифы]
-[10][Запрещена национальная и рассовая ненависть, экстремизм и прочая дребедень в этом духе]
-[11][Запрещены угрозы/принижения/насмешки/унижение/подражание и провокация игроков/админов/модераторов]
-[12][Запрещено обсуждать действия Администратора/модератора]
-[-][За нарушения правил пользователь получает mute на определенное время или БАН на неопределенный срок]
-[-][Нельзя пиариться без согласия Хеппи карается снятием роли, мутом, в крайнем случае баном.]
+        [1][Запрещен бред, чушь, капс, спам, флуд, накрутка лвл'а]
+        [2][Запрещены оскорбления, мат и грубые выражения (на любом языке)]
+        [3][Запрещено устраивать торговую площадку и т.п.]
+        [4][Запрещена неадекватная Ава и Никнейм]
+        [5][Запрещены подозрительные ссылки]
+        [6][Запрещено скидывать изображения NSFW (18+, шок контент и т.п.)]
+        [7][Запрещен обман участников сервера, в том числе и в лс]
+        [8][Не злоупотреблять выделением текста]
+        [9][Нельзя использовать сторонние шрифты, также запрещено использовать в нике иероглифы]
+        [10][Запрещена национальная и рассовая ненависть, экстремизм и прочая дребедень в этом духе]
+        [11][Запрещены угрозы/принижения/насмешки/унижение/подражание и провокация игроков/админов/модераторов]
+        [12][Запрещено обсуждать действия Администратора/модератора]
+        [-][За нарушения правил пользователь получает mute на определенное время или БАН на неопределенный срок]
+        [-][Нельзя пиариться без согласия Хеппи карается снятием роли, мутом, в крайнем случае баном.]
 
-[-][Ссылки только по разрешению ,ссылки на игры можно.]
-[13][Запрещено выдавать себя за представителя администрации,если таковым Вы им не являетесь.]
-[14][Запрещено попрошайничать.]
-[15][Запрещено заказывать музыку в чате для общения]
-[16][СПОНСОРАМ запрещено удалять сообщения без причины!]
-[17][Запрещено устраивать различные бунты в голосовых каналах]
-[18][Запрещено оскорблять,унижать в голосовых каналах]
+        [-][Ссылки только по разрешению ,ссылки на игры можно.]
+        [13][Запрещено выдавать себя за представителя администрации,если таковым Вы им не являетесь.]
+        [14][Запрещено попрошайничать.]
+        [15][Запрещено заказывать музыку в чате для общения]
+        [16][СПОНСОРАМ запрещено удалять сообщения без причины!]
+        [17][Запрещено устраивать различные бунты в голосовых каналах]
+        [18][Запрещено оскорблять,унижать в голосовых каналах]
 
 
-[-]Администрация сервера оставляет последнее слово за собой
-```
-''')
-    await channel1.send('__**Правила -HappyCommunity-**__')
-    await channel1.send(embed=emb1)
+        [-]Администрация сервера оставляет последнее слово за собой
+        [-]Также необходимо соблюдать Правила Использования Discord'a.
+        ```
+        ''')
+        await channel1.send('__**Правила -HappyCommunity-**__')
+        await channel1.send(embed=emb1)
 ROLES={
     '🐍':661254521393250363,
     '🤔':670337311602638914,
@@ -3949,159 +3536,235 @@ ROLES3={
 @commands.has_role(702847035153317918)
 async def reaction_checker(ctx):
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='', colour=discord.Color.purple(), description='🐍 - Лесная возня\n\n🤔 - Угадай-ка\n\n🤠 - Крестики-нолики')
-    channel222=discord.utils.get(ctx.guild.channels,id=661255191051501568)
-    message1 = await channel222.send(embed=emb)
-    emoji1 = '🐍'
-    emoji2 = '🤔'
-    emoji3 = '🤠'
-    emoji4 = '👍'
-    emoji5 = '📰'
-    await message1.add_reaction(emoji1)
-    await message1.add_reaction(emoji2)
-    await message1.add_reaction(emoji3)
-    role00 = discord.utils.get(ctx.guild.roles,id=692671316532265030)
-    emb2 = discord.Embed(title='📰**Для ивентов!**', colour=discord.Color.purple(), description=
-    f'''
-    **Чтобы не отвлекать людей, которые не хотят участвовать в ивентах. Мы 
-    сделали вот такую штучку. Нажмите на реакцию и вы будете получать пинг 
-    на ивент, а если не хотите, тогда не нажимайте. В ивентах различные призы.
-    Также и рулетки.**
+    if ctx.guild.id==655019462080069642:
+        emoji1 = '🐍'
+        emoji2 = '🤔'
+        emoji3 = '🤠'
+        emoji4 = '👍'
+        emoji5 = '📰'
+        role00 = discord.utils.get(ctx.guild.roles,id=692671316532265030)
+        emb = discord.Embed(title='', colour=discord.Color.purple(), description='🐍 - Лесная возня\n\n🤔 - Угадай-ка\n\n🤠 - Крестики-нолики')
+        emb2 = discord.Embed(title='📰**Для ивентов!**', colour=discord.Color.red(), description=
+        f'''
+        **Чтобы не отвлекать людей, которые не хотят участвовать в ивентах. Мы 
+        сделали вот такую штучку. Нажмите на реакцию и вы будете получать пинг 
+        на ивент, а если не хотите, тогда не нажимайте. В ивентах различные призы.
+        Также и рулетки.**
 
 
-    **Нажмите, чтобы получить роль -** {role00.mention}
-    ''')
-    emb2.set_footer(text='Администрация ХК',icon_url=ctx.guild.icon_url)
-    channel111=discord.utils.get(ctx.guild.channels,id=655085980201648168)
-    message2 = await channel111.send(embed=emb2)
-    await message2.add_reaction(emoji4)
-    emb3 = discord.Embed(title='**Новости**',colour=discord.Color.dark_blue(),description='**Для того, чтобы получить эту роль, нажмите на реакцию, тем самым вы будете получать оповещания о наборах и о самом главном в новостях!**')
-    emb3.set_footer(text='Администрация ХК',icon_url=ctx.guild.icon_url)
-    channel333=discord.utils.get(ctx.guild.channels,id=655085980201648168)
-    message3 = await channel333.send(embed=emb3)
-    await message3.add_reaction(emoji5)
-    @client.event
-    async def on_raw_reaction_add(payload):
-        if payload.message_id == message1.id:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            emoji=str(payload.emoji)
-            role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
-            if payload.user_id == 682484467272908809:
-                return
-            else:
-                await member.add_roles(role)
-        if payload.message_id == message2.id:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            emoji=str(payload.emoji)
-            role = discord.utils.get(message.guild.roles, id=ROLES2[emoji])
-            if payload.user_id == 682484467272908809:
-                return
-            else:
-                await member.add_roles(role)
-        if payload.message_id == message3.id:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            emoji=str(payload.emoji)
-            role = discord.utils.get(message.guild.roles, id=ROLES3[emoji])
-            if payload.user_id == 682484467272908809:
-                return
-            else:
-                await member.add_roles(role)
-    @client.event
-    async def on_raw_reaction_remove(payload):
-        if payload.message_id == message1.id:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            emoji=str(payload.emoji)
-            role = discord.utils.get(message.guild.roles, id=ROLES[emoji])
-            await member.remove_roles(role)        
-        if payload.message_id == message2.id:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            emoji=str(payload.emoji)
-            role = discord.utils.get(message.guild.roles, id=ROLES2[emoji])
-            if payload.user_id == 682484467272908809:
-                return
-            else:
-                await member.remove_roles(role)
-        if payload.message_id == message3.id:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            emoji=str(payload.emoji)
-            role = discord.utils.get(message.guild.roles, id=ROLES3[emoji])
-            if payload.user_id == 682484467272908809:
-                return
-            else:
-                await member.remove_roles(role)
+        **Нажмите, чтобы получить роль -** {role00.mention}
+        ''')
+        emb2.set_footer(text='Администрация ХК',icon_url=ctx.guild.icon_url)
+        emb3 = discord.Embed(title='**📑 Для Новостей**',colour=discord.Color.blue(),description='**Для того, чтобы получить эту роль, нажмите на реакцию, тем самым вы будете получать оповещания о наборах и о самом главном в новостях!**')
+        emb3.set_footer(text='Администрация ХК',icon_url=ctx.guild.icon_url)
+        channel222=discord.utils.get(ctx.guild.channels,id=661255191051501568)
+        message1 = await channel222.send(embed=emb)
+        channel111=discord.utils.get(ctx.guild.channels,id=655085980201648168)
+        message2 = await channel111.send(embed=emb2)
+        channel333=discord.utils.get(ctx.guild.channels,id=655085980201648168)
+        message3 = await channel333.send(embed=emb3)
+        await message1.add_reaction(emoji1)
+        await message1.add_reaction(emoji2)
+        await message1.add_reaction(emoji3)
+        await message2.add_reaction(emoji4)
+        await message3.add_reaction(emoji5)
+@client.command()
+@commands.has_permissions(administrator=True)
+async def лс(ctx,member: discord.Member):
+    await ctx.channel.purge(limit=1)
+    try:
+        messages = await member.dm_channel.history().flatten()
+        if len(messages)!=0:
+            async for message in member.dm_channel.history():
+                if not message.author.bot:
+                    await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+    except AttributeError:
+        await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
+        await member.create_dm()
 @client.command()
 async def ковид(ctx, country):
     await ctx.channel.purge(limit=1)
     for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
-        if item['country'] == country: 
-            colour = discord.Color.orange()
-            embed = discord.Embed(title=f'Короновирус в {country}')
+        if item['country'] == country:
+            embed = discord.Embed(title=f'COVID-19 в {country}',colour = discord.Color.orange())
             embed.add_field(name='Выздоровело:',          value=f'{item["recovered"]} человек')
             embed.add_field(name='Заболело:',          value=f'{item["cases"]} человек')
-            embed.add_field(name='Погибло:',              value=f'{item["deaths"]} человек')
-            embed.add_field(name='Проведено тестов:',     value=f'{item["tests"]} человек')
+            embed.add_field(name='Летальных исходов:',              value=f'{item["deaths"]} человек')
+            embed.add_field(name='Проведено тестов:',     value=f'{item["tests"]} на человек')
             embed.set_thumbnail(url=item["countryInfo"]['flag'])
             await ctx.send(embed=embed)
-@client.command(pass_context = True)
+
+#--------------------------------DJ(обрезанный)--------------------------------
+
+@client.command()
 @commands.has_role(655078028975669248)
-async def стоп(ctx):
+async def пауза(ctx):
     await ctx.channel.purge(limit=1)
-    for x in client.voice_clients:
-        if(x.guild == ctx.message.guild):
-            await x.disconnect()
-    await ctx.channel.send("**❗ Прослушивание музыки завершенно!**")
-@client.command(pass_context = True)
+    ctx.guild.voice_client.pause()
+    emb = discord.Embed(title="🔇 **Бот поставил музыку на паузу!**",colour= discord.Color.red()) 
+    await ctx.channel.send(embed=emb)
+@client.command()
+@commands.has_role(655078028975669248)
+async def продолжить(ctx):
+    await ctx.channel.purge(limit=1)
+    ctx.guild.voice_client.resume()
+    emb = discord.Embed(title="✅ **Бот возобновил музыку!**",colour=discord.Color.green()) 
+    await ctx.channel.send(embed=emb)
+@client.command()
+@commands.has_role(655078028975669248)
+async def подсоединить(ctx):
+    await ctx.channel.purge(limit=1)
+    channel = ctx.message.author.voice.channel
+    emb0 = discord.Embed(title= "❌ **Ошибка подключения бота!**",colour=discord.Color.red())
+    emb1 = discord.Embed(title= "✅ **Бот подключён!**",colour=discord.Color.green())
+    if ctx.guild.voice_client!=None:
+        try:
+            await ctx.guild.voice_client.move_to(channel)
+        except:
+            await ctx.send(embed=emb0)
+    else:
+        await channel.connect(timeout=120.0)
+        await ctx.send(embed=emb1)
+@client.command()
+@commands.has_role(655078028975669248)
+async def отключить(ctx):
+    await ctx.channel.purge(limit=1)
+    emb = discord.Embed(title= "🔕 **Бот отключен!**",colour=discord.Color.red())
+    if ctx.guild.voice_client!=None:
+            await ctx.guild.voice_client.disconnect()
+            await ctx.send(embed=emb)
+@client.command()
 @commands.has_role(655078028975669248)
 async def плей(ctx, url: str):
     await ctx.channel.purge(limit=1)
-    channel = ctx.message.author.voice.channel
-    global voice
-    voice = discord.utils.get(client.voice_clients)
-    if voice and voice.is_connected():
-        await voice.move_to(channel)
-    else:
-        voice = await channel.connect()
-        await ctx.channel.send("**✅ Бот успешно подключился к каналу!**")
-    song_there = os.path.isfile('song.mp3')
     try:
-        if song_there:
-            os.remove('song.mp3')
-            print("[LOGDJ]: Старый файл музыки удалён!")
+        for file in os.listdir('./'):
+            if file.endswith('.mp3'):
+                if os.path.isfile(f'song.mp3'):
+                    os.remove(f'song.mp3')
     except PermissionError:
-        print("[LOG-DJ]: Не удалось удалить файл!")
-    await ctx.channel.send("**🌐Пожалуйста ожидайте!**")
-    voice = discord.utils.get(client.voice_clients, guild = ctx.guild)
+        pass
     ydl_opts = {
-        'format' : 'bestausio/best',
+        'format' : 'bestaudio/best',
         'postprocessors' : [{
             'key' : 'FFmpegExtractAudio',
             'preferredcodec' : 'mp3',
             'preferredquality' : '192'
         }],
+        'max_filesize' : 72351744
     }
     with youtube_dl.YoutubeDL(ydl_opts) as ydl:
-        print('[LOG]: Загружаю музыку')
+        emb= discord.Embed(title="👀 **Бот ищет это видео!**")
+        await ctx.send(embed=emb)
         ydl.download([url])
     for file in os.listdir('./'):
         if file.endswith('.mp3'):
             name = file
-            print(f'[LOGDJ]: Переименовываю файл: {file}')
-            os.rename(file, 'song.mp3')
-    voice.play(discord.FFmpegPCMAudio('song.mp3'), after = lambda e: print(f'[LOGDJ]: {name}, музыка закончила своё проигрывание'))
-    voice.source = discord.PCMVolumeTransformer(voice.source)
-    voice.source.volume = 0.07
+            os.rename(file,'song.mp3')
+    try:
+        ctx.guild.voice_client.play(discord.FFmpegPCMAudio('song.mp3'), after = lambda e: print('[LOGDJ]Музыка закончила проигрывание'))
+        ctx.guild.voice_client.source=discord.PCMVolumeTransformer(ctx.guild.voice_client.source,volume=0.5)
+    except discord.ClientException:
+        pass
+    except StopIteration:
+        pass
     song_name = name.rsplit('-', 2)
-    await ctx.send(f'**Сейчас проигрывает {song_name[0]}!**')
+    emb0 = discord.Embed(title=f"📣 **Бот проигрывает {song_name[0]}!**")
+    await ctx.send(embed=emb0)
+
+#--------------------------------РОЛИ ПО РЕАКЦИИ(обрезанные)--------------------------------
+
+@client.event
+async def on_reaction_add(reaction,user):
+    if reaction.message.id == 711633157874516068 and not user.bot and reaction.emoji in ['🐍','🤔','🤠']:
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES[emoji])
+        await user.add_roles(role)
+    if reaction.message.id == 711633163889410201 and not user.bot and reaction.emoji=='👍':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES2[emoji])
+        await user.add_roles(role)
+    if reaction.message.id == 711633166519238767 and not user.bot and reaction.emoji=='📰':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES3[emoji])
+        await user.add_roles(role)
+@client.event
+async def on_reaction_remove(reaction,user):
+    if reaction.message.id == 711633157874516068 and not user.bot and reaction.emoji in ['🐍','🤔','🤠']:
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES[emoji])
+        await user.remove_roles(role)        
+    if reaction.message.id == 711633163889410201 and not user.bot and reaction.emoji=='👍':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES2[emoji])
+        await user.remove_roles(role)
+    if reaction.message.id == 711633166519238767 and not user.bot and reaction.emoji=='📰':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES3[emoji])
+        await user.remove_roles(role)
+
+#----------------------------------------------------------------ЛОГИ----------------------------------------------------------------
+
+@client.event
+async def on_message_edit(before, after):
+    channel = discord.utils.get(before.guild.channels,id=655071977815408640)
+    if before.author.bot==True:
+        return
+    if before.content is None:
+        return
+    elif after.content is None:
+        return
+    embemb = discord.Embed(colour=discord.Color.blue(),description=
+    f"**{before.author.name} изменил своё сообщение в {before.channel.name}**")
+    embemb.add_field(name="**Канал:**",value=f"{before.channel.mention}")
+    embemb.add_field(name="**До:**",value=f"```{before.content}```")
+    embemb.add_field(name="**После:**",value=f"```{after.content}```")
+    embemb.add_field(name="**Айди:**",value=f"```Юзер: {after.author.id}\nСообщение: {after.id}```")
+    embemb.set_author(name=f"{before.author.name}({before.author.id})",icon_url=before.author.avatar_url)
+    embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+    await channel.send(embed=embemb)
+@client.event
+async def on_message_delete(message):
+    channel = discord.utils.get(message.guild.channels,id=655071977815408640)
+    if message.content is None:
+        return
+    embemb = discord.Embed(colour=discord.Color.red(), description=
+    f"**Удалил сообщение в:** {message.channel.mention}")
+    embemb.add_field(name="**Содержание:**",value=f"```{message.content}```")
+    embemb.add_field(name="**Айди:**",value=f"```**Юзер**: {message.author.id}\nСообщение: {message.id}```")
+    embemb.set_author(name=f"{message.author.name}({message.author.id})", icon_url=message.author.avatar_url)
+    embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+    await channel.send(embed=embemb)
+@client.event
+async def on_member_join(member):
+    channel = discord.utils.get(member.guild.channels,id=655071977815408640)
+    embemb = discord.Embed(colour=discord.Color.green(), description=
+    f"**{member.mention} вошёл:")
+    embemb.add_field(name="**Имя:**\n",value=f"{member.mention}```({member.id})```")
+    embemb.add_field(name="**Дата захода:**\n",value=f"```{member.joined_at}```")
+    embemb.add_field(name="**Возраст аккаунта:**",value=f"```{(datetime.today()-member.created_at)}```")
+    embemb.add_field(name="**Кол-во людей:**",value=f"{len(member.guild.members)}")
+    embemb.add_field(name="**Айди:**",value=f"```Юзер: {member.id}\n Сервер: {member.guild.id}```")
+    embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
+    embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+    channel2 = discord.utils.get(member.guild.channels,id=655077252853399592)
+    await channel.send(embed=embemb)
+    await channel2.send(f"Привет, {member.mention}, добро пожаловать на {member.guild.name}!")
+@client.event
+async def on_member_remove(member):
+    channel = discord.utils.get(member.guild.channels,id=655071977815408640)
+    embemb = discord.Embed(colour=discord.Color.red(), description=
+    f"**{member.name} вышел:")
+    embemb.add_field(name="**Имя:\n**",value=f"**{member.name}({member.id}){member.mention}**")
+    listofroles=[]
+    for role in member.roles:
+        listofroles.append(str(role.name))
+    embemb.add_field(name="**Роли:\n**",value=f"**{listofroles}**")
+    listofroles.clear()
+    embemb.add_field(name="**Айди:**",value=f"```Юзер: {member.id}```")
+    embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
+    embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+    channel2 = discord.utils.get(member.guild.channels,id=655077252853399592)
+    await channel.send(embed=embemb)
+    await channel2.send(f"**{member.name} покинул нас!**")
 client.run('NjgyNDg0NDY3MjcyOTA4ODA5.Xqkuqw.Ave_PhAsUq9OmOniDKen99B1JPo')
