@@ -1,532 +1,782 @@
 import discord
-import random
-import time
-import typing
 import os
-import json
 import re
+import json
+import time
+import random
+import typing
 import asyncio
-import youtube_dl
+import inspect
 import requests
+import youtube_dl
+from threading import Timer
 from datetime import datetime
 from collections import Counter
-from threading import Timer
+import urllib.parse, urllib.request
 from discord.ext import commands,tasks
 from discord.ext.commands import BucketType
-PREFIX = '='
+filename='all_data.json'
+if os.path.exists(r'/root/botcool/all_data.json')==False:
+    with open(filename, mode='w') as f:
+        mydata=[{}]
+        json.dump(mydata,f,indent=2,ensure_ascii=False)
+guess = {}
+TheBoard = {}
+player1 = {}
+player2 = {}
+promo = {}
+def something0():
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        for guild in client.guilds:
+            if guild.id not in json_data[0]:
+                with open(filename, mode='w') as f:
+                    json_data[0][guild.id]=[{
+                        'prefix':'!',
+                        'lvl':'off',
+                        'economy':'off',
+                        'mod-automod':'off',
+                        'giveaway':'off',
+                        'DJ':'off',
+                        'logs':'off',
+                        'games':'off'},
+                        {}]
+                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+            if guild.id not in guess and json_data[0][guild.id]['games']=='on':
+                guess[guild.id]=[]
+            if guild.id not in player1 and json_data[0][guild.id]['games']=='on':
+                player1[guild.id]=''
+            if guild.id not in player2 and json_data[0][guild.id]['games']=='on':
+                player2[guild.id]=''
+            if guild.id not in TheBoard and json_data[0][guild.id]['games']=='on':
+                TheBoard[guild.id]={
+                    'topL':' ', 'topM':' ', 'topR':' ',
+                    'midL':' ', 'midM':' ', 'midR':' ',
+                    'lowL':' ', 'lowM':' ', 'lowR':' '
+                }
+def get_prefix(client, message):
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        return json_data[0][message.guild.id][0]['prefix']
+PREFIX=get_prefix
 client = commands.Bot(command_prefix=PREFIX)
 client.remove_command('help')
 @client.event
 async def on_ready():
+    something0()
     print('BOT launched')
-    async def change_status():
-        while True:
-            await client.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {len(client.users)} людей"))
-            await asyncio.sleep(300.0)
-    await change_status()
+    await client.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {len(client.users)} людей"))
+    await start1()
+@client.command(aliases=['настройки','set','настрой'])
+@commands.has_permissions(administrator=True)
+async def settings(ctx,element=str,*,elements):
+    await ctx.channel.purge(limit=1)
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if element=='prefix' or element=='префикс' or element=='преф' or element=='pref':
+            with open(filename, mode='w') as f:
+                json_data[0][ctx.guild.id][0]['prefix']=elements
+            await ctx.send(f'{ctx.author.mention} вы успешно изменили префик на {elements}')
+        if elements=='on' or elements=='он' or elements=='вкл':
+            if element=='lvl':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['lvl']='on'
+                    json_data[0][ctx.guild.id][1]['exp']={}
+                    json_data[0][ctx.guild.id][1]['lvl']={}
+                    for user in ctx.guild.users:
+                        json_data[0][ctx.guild.id][1]['exp'][user.id]=0
+                        json_data[0][ctx.guild.id][1]['lvl'][user.id]=0
+                await ctx.send(f'{ctx.author.mention} вы успешно включили левел в {ctx.guild.name}')
+            elif element=='economy':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['economy']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили экономику в {ctx.guild.name}')
+            elif element=='mod-automod':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['mod-automod']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили авто-мод в {ctx.guild.name}')
+            elif element=='giveaway':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['giveaway']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили розыгрыши в {ctx.guild.name}')
+            elif element=='DJ':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['DJ']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили диджея в {ctx.guild.name}')
+            elif element=='logs':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['logs']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили логи в {ctx.guild.name}')
+            elif element=='games':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['games']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили игры в {ctx.guild.name}')
+            elif element=='custom_roles':
+                with open(filename, mode='w') as f:
+                    json_data[0][ctx.guild.id][0]['custom_roles']='on'
+                await ctx.send(f'{ctx.author.mention} вы успешно включили кастомные роли в {ctx.guild.name}')
+@client.event
+async def on_guild_join(guild):
+    await client.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {len(client.users)} людей"))
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if guild.id not in json_data[0]:
+            with open(filename, mode='w') as f:
+                json_data[0][guild.id]=[{
+                    'prefix':'!',
+                    'lvl':'off',
+                    'economy':'off',
+                    'mod-automod':'off',
+                    'giveaway':'off',
+                    'DJ':'off',
+                    'logs':'off',
+                    'games':'off',
+                    'custom_roles':'off'},
+                    {}]
+                json.dump(json_data,f,indent=2,ensure_ascii=False)
+@client.event
+async def on_guild_remove(guild):
+    await client.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {len(client.users)} людей"))
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if guild.id in json_data[0]:
+            with open(filename, mode='w') as f:
+                json_data[0].pop(guild.id)
 @client.command()
 async def помощь(ctx):
     await ctx.channel.purge(limit=1)
+    message0 = await ctx.send('Подождите...')
+    await message0.add_reaction('💲')
+    await message0.add_reaction('📝')
+    await message0.add_reaction('🤐')
+    await message0.add_reaction('🎵')
+    await message0.add_reaction('🔍')
     emb = discord.Embed(title='**Помощь по разделам**',colour=discord.Color.red(),description=
-    f'''
+    '''**
     Узнать подробнее об экономике:
-    ➥ {PREFIX}экономика
+    ➥ 💲 экономика
     
     Узнать подробнее об лвлах:
-    ➥ {PREFIX}лвлы
+    ➥ 📝 лвлы
 
     Узнать подробнее об модераторских командах:
-    ➥ {PREFIX}мод
+    ➥ 🤐 мод
 
     Узнать подробнее об диджейских командах:
-    ➥ {PREFIX}DJ
+    ➥ 🎵 DJ
 
     Узнать подробнее о других командах:
-    ➥ {PREFIX}команды
-    ''')
-    await ctx.send(embed=emb)
-@client.command()
-async def команды(ctx):
-    #Помощь
-    await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='**Помощь по основным командам**',colour=discord.Color.green())
-    emb.add_field(name='{}команды'.format(PREFIX), value='Помощь по командам')
-    emb.add_field(name='{}мод'.format(PREFIX), value='Помощь по модераторским командам(Доступно модераторскому составу)')
-    emb.add_field(name='{}лвлы'.format(PREFIX), value='Помощь по лвлам')
-    emb.add_field(name='{}правила'.format(PREFIX), value='Правила игры крестики-нолики')
-    emb.add_field(name='{}одиночнаяфраза(text)'.format(PREFIX), value='Поставить фразу как загадку(Доступно ведущему)')
-    emb.add_field(name='{}многослов(text)'.format(PREFIX), value='Поставить слова как загадки(Доступно ведущему)')
-    emb.add_field(name='{}очиститьзагадки'.format(PREFIX), value='Очистить список полностью(Доступно ведущему)')
-    emb.add_field(name='{}очиститьмногослов(text)'.format(PREFIX), value='Удалить одно слово из списка(Доступно ведущему)')
-    emb.add_field(name='{}очиститьфразу(text)'.format(PREFIX), value='Удалить фразу из списка(Доступно ведущему)')
-    emb.add_field(name='{}начать'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно ведущему)')
-    emb.add_field(name='{}завершить'.format(PREFIX), value='Очистить игру, только при полном кол-ве участников и только после победы одного(Доступно ведущему)')
-    emb.add_field(name='{}ходкрестик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за крестик)')
-    emb.add_field(name='{}ходнолик + location'.format(PREFIX), value='Запустить набор в игру крестики-нолики(Доступно играющему за нолик)')
-    emb.add_field(name='{}reactionchecker'.format(PREFIX), value='Запустить проверку на реакцию(Доступно администрации)')
-    emb.add_field(name='{}багрепорт(text)'.format(PREFIX), value='Отправить репорт о баге бота')
-    emb.add_field(name='{}репорт(text)'.format(PREFIX), value='Отправить репорт о человеке')
-    emb.add_field(name='{}новости(channel_id),(text)'.format(PREFIX), value='Написать новость(Доступно администрации)')
-    emb.add_field(name='{}рулетка(time[сек,мин,ч,д,нед,мес]),(winners_count),[name],[channel_id],[role_id]'.format(PREFIX), value='Сделать рулетку,(Доступно администрации)')
-    emb.add_field(name='{}рерол(winners_count)'.format(PREFIX),value='Сделать реролл (Доступно администрации)')
-    emb.add_field(name='{}экстрзав(winners_count)'.format(PREFIX), value='Экстренно завершить рулетку(Доступно администратору)')
-    emb.add_field(name='{}стоп'.format(PREFIX),value='Остановить музыку.')
-    emb.add_field(name='{}плей(youtube_link)'.format(PREFIX),value='Проиграть музыку.')
-    emb.add_field(name='{}ковид(страна_на_английском)'.format(PREFIX),value='Статистика по SARS-COVID-19')
-    await ctx.send(embed=emb)
-@client.command()
-async def экономика(ctx):
-    await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по экономике',colour=discord.Color.dark_orange())
-    emb.add_field(name='{}экономика'.format(PREFIX), value='Помощь по экономике')
-    emb.add_field(name='{}баланс'.format(PREFIX), value='Посмотреть баланс человека(В том числе себя)')
-    emb.add_field(name='{}дать'.format(PREFIX), value='Дать денег человеку')
-    emb.add_field(name='{}addmoney'.format(PREFIX), value='Дать денег из пустоты(Доступно администрации)')
-    emb.add_field(name='{}казино'.format(PREFIX), value='Поставить деньги на казино(удвоить деньги - шанс - 12,5%)')
-    emb.add_field(name='{}брак'.format(PREFIX), value='Предложить поженится человеку')
-    emb.add_field(name='{}работать'.format(PREFIX), value='Получить прибыль(Ждать 6 часов)')
-    emb.add_field(name='{}халява'.format(PREFIX), value='Получить дневной бонус(Ждать 24 часа)')
-    emb.add_field(name='{}лидеры(баланс)'.format(PREFIX), value='Посмотреть лидеров по лвлу')
-    emb.add_field(name='{}магазин'.format(PREFIX), value='Список ролей магазина')
-    emb.add_field(name='{}купить'.format(PREFIX), value='Приобрести роль')
-    emb.add_field(name='{}продать_роль'.format(PREFIX), value='Продать роль')
-    emb.add_field(name='{}профиль'.format(PREFIX), value='Получить сведенья о своем профиле')
-    emb.add_field(name='{}развод'.format(PREFIX), value='Развестись')
-    emb.add_field(name='{}бизнесadd'.format(PREFIX), value='Добавить бизнес(Доступно администрации)')
-    emb.add_field(name='{}бизнесы'.format(PREFIX), value='Посмотреть список бизнесов')
-    emb.add_field(name='{}приобрести'.format(PREFIX), value='Купить бизнес')
-    emb.add_field(name='{}продать'.format(PREFIX), value='Продать бизнес')
-    emb.add_field(name='{}открыть_кейс'.format(PREFIX), value='Открыть кейс на роль(Стоит 15к)')
-    emb.add_field(name='{}перезапустить(экономику)'.format(PREFIX), value='Перезапустить экономику/обнулить(Доступно администрации)')
-    await ctx.send(embed=emb)
-@client.command()
-@commands.has_role(655752102148177941)
-async def мод(ctx):
-    await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по модераторским командам',colour=discord.Color.blue())
-    emb.add_field(name='{}мут(@member),(time[сек,мин,ч,д,нед,мес,лет]),[reason]'.format(PREFIX), value='Замутить человека')
-    emb.add_field(name='{}анмут(@member)'.format(PREFIX), value='Размутить человека.')
-    emb.add_field(name='{}варн(@member),[reason]'.format(PREFIX), value='Предупредить человека.')
-    emb.add_field(name='{}подозрение(@member),[reason]'.format(PREFIX), value='Добавить в подозреваемые человека.')
-    emb.add_field(name='{}очисть[number](member_id)'.format(PREFIX), value='Очистить чат.')
-    emb.add_field(name='{}бан(@member)(reason)'.format(PREFIX), value='Забанить человека.')
-    emb.add_field(name='{}новправила'.format(PREFIX), value='Новые правила(Доступно администратору).')
-    emb.add_field(name='{}блок'.format(PREFIX), value='Заблокировать текущий канал.')
-    emb.add_field(name='{}анблок'.format(PREFIX), value='Разблокировать текущий канал.')
-    emb.add_field(name='{}лс(member)'.format(PREFIX), value='Просмотреть лс бота и человека')
-    emb.add_field(name='{}массроль (добавить,убрать)(role)(role)'.format(PREFIX), value='Массово добавить или удалить роль')
-    await ctx.send(embed=emb)
-@client.command()
-async def лвлы(ctx):
-    await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по лвл',colour=discord.Color.purple())
-    emb.add_field(name='{}лвлы'.format(PREFIX), value='Помощь по лвлам')
-    emb.add_field(name='{}ранг(@member)'.format(PREFIX), value='Посмотреть лвл человека(В том числе и себя)')
-    emb.add_field(name='{}лидеры(лвл)'.format(PREFIX), value='Посмотреть лидеров по лвлу')
-    emb.add_field(name='{}перезапустить(лвлы)'.format(PREFIX), value='Перезапуск системы лвлов(Доступно администрации)')
-    await ctx.send(embed=emb)
-@client.command()
-@commands.has_role(655078028975669248)
-async def DJ(ctx):
-    await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Помощь по DJ',colour=discord.Color.gold())
-    emb.add_field(name='{}пауза'.format(PREFIX), value='Приостановить музыку')
-    emb.add_field(name='{}продолжить'.format(PREFIX), value='Возобновить проигрывание музыки')
-    emb.add_field(name='{}подсоединить'.format(PREFIX), value='Подключить бота к каналу в котором сидишь')
-    emb.add_field(name='{}отключить'.format(PREFIX), value='Отключить бота от сессии на сервере')
-    emb.add_field(name='{}плей(youtube_url)'.format(PREFIX), value='Проиграть музыку из ютуба(Лимит - 30 минут)')
-    await ctx.send(embed=emb)
-#Угадайка
-guess = []
+    ➥ 🔍 команды
+    **''')
+    await message0.edit(content=None,embed=emb)
+    @client.event
+    async def on_reaction_add(reaction,user):
+        if reaction.message.id==message0.id and reaction.emoji=='💲' and user==ctx.author and not user.bot:
+            emb = discord.Embed(title='Помощь по экономике',colour=discord.Color.dark_orange(),
+            description=f'''**
+            {PREFIX}баланс (member) - Посмотреть баланс человека
+            {PREFIX}дать (member) (count) - Дать денег человеку из своего баланса
+            {PREFIX}addmoney (member) (count) - Дать денег из пустоты(Доступно администрации)
+            {PREFIX}казино (count) - Поставить деньги на казино
+            {PREFIX}брак (member) - Предложить поженится человеку
+            {PREFIX}работать - Получить прибыль(Ждать 6 часов)
+            {PREFIX}халява - Получить дневной бонус(Ждать 24 часа)
+            {PREFIX}лидеры (баланс) - Посмотреть лидеров по лвлу
+            {PREFIX}магазин - Список ролей магазина
+            {PREFIX}купить (role) - Приобрести роль
+            {PREFIX}продать_роль - Продать роль
+            {PREFIX}профиль - Получить сведенья о своем профиле
+            {PREFIX}развод - Развестись
+            {PREFIX}бизнесadd (cтоимость) (прибыль) (название) - Добавить бизнес(Доступно администрации)
+            {PREFIX}бизнесы - Посмотреть список бизнесов
+            {PREFIX}приобрести - Купить бизнес
+            {PREFIX}продать - Продать бизнес
+            {PREFIX}открыть_кейс - Открыть кейс на роль(Стоит 15к)
+            {PREFIX}перезапустить(экономику) - Перезапустить экономику/обнулить(Доступно администрации)
+            **''')
+            await message0.edit(content=None,embed=emb)
+        if reaction.message.id==message0.id and reaction.emoji=='📝' and user==ctx.author and not user.bot:
+            emb = discord.Embed(title='Помощь по лвл',colour=discord.Color.purple(),
+            description=f'''**
+            {PREFIX}лвлы - Помощь по лвлам
+            {PREFIX}ранг (member) - Посмотреть лвл человека
+            {PREFIX}лидеры (лвл) - Посмотреть лидеров по лвлу
+            {PREFIX}перезапустить (лвлы) - Перезапуск системы лвлов(Доступно администрации)
+            **''')
+            await message0.edit(content=None,embed=emb)
+        if reaction.message.id==message0.id and reaction.emoji=='🤐' and user==ctx.author and not user.bot:
+            emb = discord.Embed(title='Помощь по модераторским командам',colour=discord.Color.blue(),
+            description=f'''**
+            {PREFIX}мут (@member) (time[сек,мин,ч,д,нед,мес,лет]) [reason] - Замутить человека
+            {PREFIX}анмут(@member) - Размутить человека
+            {PREFIX}варн (@member) [reason] - Предупредить человека
+            {PREFIX}подозрение (@member) [reason] - Добавить в подозреваемые человека
+            {PREFIX}очисть [number] (member_id) - Очистить чат
+            {PREFIX}бан (@member) (reason) - Забанить человека
+            {PREFIX}новправила - Новые правила(Доступно администратору)
+            {PREFIX}блок - Заблокировать текущий канал
+            {PREFIX}анблок - Разблокировать текущий канал
+            {PREFIX}лс (member) - Просмотреть лс бота и человека
+            {PREFIX}массроль (добавить,убрать) (role) (role) - Массово добавить или удалить роль
+            **''')
+            await message0.edit(content=None,embed=emb)
+        if reaction.message.id==message0.id and reaction.emoji=='🎵' and user==ctx.author and not user.bot:
+            emb = discord.Embed(title='Помощь по DJ',colour=discord.Color.gold(),
+            description=f'''**
+            {PREFIX}стоп - Остановить музыку
+            {PREFIX}пауза - Приостановить музыку
+            {PREFIX}продолжить - Возобновить проигрывание музыки
+            {PREFIX}скип - Скипнуть текущую музыку
+            {PREFIX}join - Подключить бота к каналу в котором сидишь
+            {PREFIX}disconnect - Отключить бота от сессии на сервере
+            {PREFIX}плей (youtube_url or search) - Проиграть музыку из ютуба(Лимит - 30 минут)
+            {PREFIX}очередь - Просмотреть очередь
+            {PREFIX}удалить (number) - Удалить какой-либо объект из очереди
+            {PREFIX}очистить - Очистить весь список
+            **''')
+            await message0.edit(content=None,embed=emb)
+        if reaction.message.id==message0.id and reaction.emoji=='🔍' and user==ctx.author and not user.bot:
+            emb = discord.Embed(title='**Помощь по основным командам**',colour=discord.Color.green(),
+            description=f'''**
+            {PREFIX}правила - Правила игры крестики-нолики\n
+            {PREFIX}одиночная_фраза (text) - Поставить фразу как загадку(Доступно ведущему)
+            {PREFIX}много_слов (text) - Поставить слова как загадки(Доступно ведущему)
+            {PREFIX}очистить_загадки - Очистить список полностью(Доступно ведущему)
+            {PREFIX}очистить_много_слов (text) - Удалить одно слово из списка(Доступно ведущему)
+            {PREFIX}очистить_фразу (text) - Удалить фразу из списка(Доступно ведущему)
+            {PREFIX}начать - Запустить набор в игру крестики-нолики(Доступно ведущему)
+            {PREFIX}завершить - Очистить игру(Доступно ведущему)
+            {PREFIX}ходкрестик (location) - Сделать ход(Доступно играющему за крестик)
+            {PREFIX}ходнолик (location) - Сделать ход(Доступно играющему за нолик)
+            {PREFIX}reactionchecker - Запустить проверку на реакцию(Доступно администрации)
+            {PREFIX}багрепорт (text) - Отправить репорт о баге бота
+            {PREFIX}репорт (text) - Отправить репорт о человеке
+            {PREFIX}новости (channel_id) (text) - Написать новость(Доступно администрации)
+            {PREFIX}рулетка(time[сек,мин,ч,д,нед,мес]) (winners_count) [name] [channel_id] [role_id] - Сделать рулетку(Доступно администрации)
+            {PREFIX}рерол (winners_count) - Сделать реролл(Доступно администрации)
+            {PREFIX}экстрзав (winners_count) - Экстренно завершить рулетку(Доступно администратору)
+            {PREFIX}ковид (страна_на_английском) - Статистика по COVID-19
+            {PREFIX}промо (role) (coins) (usage) (promo) - Добавить промокод(Доступно администратору)
+            **'''
+            )
+            await message0.edit(content=None,embed=emb)
 @client.command()
 @commands.has_role(670337141745778688)
-async def одиночнаяфраза(ctx, *, arg):
+async def одиночная_фраза(ctx, *, arg):
     await ctx.channel.purge(limit=1)
-    if len(guess)<15:
-        guess.append(arg.lower())
-        await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        await ctx.channel.send('Слишком много загадок!')
-@client.command()
-@commands.has_role(670337141745778688)
-async def многослов(ctx, *args):
-    for arg in args:
-        if len(guess)<15:
-            guess.append(arg.lower())
-            await ctx.channel.send(str(list(guess)) + ' - ваши текущие загадки')
+        if json_data[0][ctx.guild.id][0]['games']=='on': 
+            if ctx.guild.id in guess:
+                if len(guess[ctx.guild.id])<15:
+                    guess[ctx.guild.id].append(arg.lower())
+                    await ctx.channel.send(str(list(guess[ctx.guild.id])) + ' - ваши текущие загадки')
+                else:
+                    await ctx.channel.send('Слишком много загадок!')
         else:
-            await ctx.channel.send('Слишком много загадок!')
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
 @commands.has_role(670337141745778688)
-async def очиститьзагадки(ctx):
+async def много_слов(ctx, *args):
     await ctx.channel.purge(limit=1)
-    for i in guess:
-        guess.remove(i)
-    await ctx.channel.send('Список успешно стёрт')
-@client.command()
-@commands.has_role(670337141745778688)
-async def очиститьмногослов(ctx, *args):
-    await ctx.channel.purge(limit=1)
-    for arg in args:
-        if arg.lower() in guess:
-            guess.remove(arg.lower())
-            await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
-        else:
-            await ctx.channel.send('Данная загадка вне списка')
-@client.command()
-@commands.has_role(670337141745778688)
-async def очиститьфразу(ctx, *, arg):
-    await ctx.channel.purge(limit=1)
-    if arg.lower() in guess:
-        guess.remove(arg.lower())
-        await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        await ctx.channel.send('Данная загадка вне списка')
-#Крестики-нолики
-TheBoard = {
-'topL':' ', 'topM':' ', 'topR':' ',
-'midL':' ', 'midM':' ', 'midR':' ',
-'lowL':' ', 'lowM':' ', 'lowR':' '
-}
-player1=[]
-player2=[]
-NUM=(1,2)
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            if ctx.guild.id in guess:
+                for arg in args:
+                    if len(guess[ctx.guild.id])<15:
+                        guess[ctx.guild.id].append(arg.lower())
+                        await ctx.channel.send(str(list(guess[ctx.guild.id])) + ' - ваши текущие загадки')
+                    else:
+                        await ctx.channel.send('Слишком много загадок!')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
+@client.command()
+@commands.has_role(670337141745778688)
+async def очистить_загадки(ctx):
+    await ctx.channel.purge(limit=1)
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            if ctx.guild.id in guess:
+                for i in guess[ctx.guild.id]:
+                    guess[ctx.guild.id].remove(i)
+                await ctx.channel.send('Список успешно стёрт')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
+@client.command()
+@commands.has_role(670337141745778688)
+async def очистить_много_слов(ctx, *args):
+    await ctx.channel.purge(limit=1)
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if json_data[0][message.guild.id][0]['games']=='on':
+            if ctx.guild.id in guess:
+                for arg in args:
+                    if arg.lower() in guess[ctx.guild.id]:
+                        guess[ctx.guild.id].remove(arg.lower())
+                        await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
+                    else:
+                        await ctx.channel.send('Данная загадка вне списка')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
+@client.command()
+@commands.has_role(670337141745778688)
+async def очистить_фразу(ctx, *, arg):
+    await ctx.channel.purge(limit=1)
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            if ctx.guild.id in guess:
+                if arg.lower() in guess[ctx.guild.id]:
+                    guess[ctx.guild.id].remove(arg.lower())
+                    await ctx.channel.send('Вы успешно удалили {}'.format(arg.lower()))
+                else:
+                    await ctx.channel.send('Данная загадка вне списка')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
 @commands.has_role(686912849041424385)
 async def начать(ctx):
     await ctx.channel.purge(limit=1)
-    emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
-    emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
-    emoji = '✅'
-    message12 = await ctx.channel.send(embed = emb)
-    id12 = message12.id
-    await message12.add_reaction(emoji)
-    @client.event
-    async def on_raw_reaction_add(payload):
-        if payload.message_id == id12:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            if payload.user_id == 682484467272908809:
-                return
-            else:
-                if random.choice(NUM)==1 and len(player1)<1:
-                    player1.append(member)
-                    await channel.send(str(member.name) + '** - играющий за крестик!**')
-                elif random.choice(NUM)==2 and len(player2)<1:
-                    player2.append(member)
-                    await channel.send(str(member.name) + '** - играющий за нолик!**')
-    @client.event
-    async def on_raw_reaction_remove(payload):
-        if payload.message_id == id12:
-            channel = client.get_channel(payload.channel_id)
-            message = await channel.fetch_message(payload.message_id)
-            member = discord.utils.get(message.guild.members, id=payload.user_id)
-            if member in player1:
-                await channel.send(str(member.name) + '** - играющий за крестик удалён!**')
-                player1.remove(member)
-            elif member in player2:
-                await channel.send(str(member.name) + '** - играющий за нолик удалён!**')
-                player2.remove(member)   
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
+    else:
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
+            emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
+            message0 = await ctx.channel.send(embed = emb)
+            await message0.add_reaction('✅')
+            @client.event
+            async def on_reaction_add(reaction,user):
+                if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot:
+                    if random.randint(1,2)==1 and player1[ctx.guild.id]=='':
+                        player1[ctx.guild.id]=str(user.name)
+                        await reaction.message.channel.send(f'**{user.name} - играющий за крестик!**')
+                    elif random.randint(1,2)==2 and player2[ctx.guild.id]=='':
+                        player2[ctx.guild.id]=str(user.name)
+                        await reaction.message.channel.send(f'**{user.name} - играющий за нолик!**')
+            @client.event
+            async def on_reaction_remove(reaction,user):
+                if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot: 
+                    if str(user.name)==player1[ctx.guild.id]:
+                        await reaction.message.channel.send(f'**{user.name} - играющий за крестик удалён!**')
+                        player1[ctx.guild.id]=''
+                    if str(user.name)==player2[ctx.guild.id]:
+                        await reaction.message.channel.send(f'**{user.name} - играющий за нолик удалён!**')
+                        player2[ctx.guild.id]=''   
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
 async def ходкрестик(ctx,move=None):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in player1:
-        turn = 'X'
-        game = True
-        while game:
-            if move == '':
-                break
-            if TheBoard[move] != ' ':
-                await ctx.channel.send('**❌ Ошибка  **' + TheBoard[move] + ' **- здесь!**')
-                await ctx.channel.send(' **📍 Поменяйте ваш ход! **')
-                break
-            TheBoard[move] = turn
-            emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
-            '|' + TheBoard['topL'] + '|' + TheBoard['topM'] + '|' + TheBoard['topR']+ '|\n' +
-            '|' + TheBoard['midL'] + '|' + TheBoard['midM'] + '|' + TheBoard['midR']+ '|\n' +
-            '|' + TheBoard['lowL'] + '|' + TheBoard['lowM'] + '|' + TheBoard['lowR']+ '|')
-            await ctx.channel.send(embed=emb)
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        await ctx.channel.send(' **❌ Вы не первый игрок!**')
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            if author.name == player1[ctx.guild.id] and ctx.guild.id in TheBoard:
+                turn = 'X'
+                game = True
+                while game:
+                    if move == '':
+                        break
+                    elif TheBoard[ctx.guild.id][move] != ' ':
+                        await ctx.channel.send('**❌ Ошибка  **' + TheBoard[ctx.guild.id][move] + ' **- здесь!**')
+                        await ctx.channel.send(' **📍 Поменяйте ваш ход! **')
+                        break
+                    TheBoard[ctx.guild.id][move] = turn
+                    emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
+                    f'''
+                    |{TheBoard[ctx.guild.id]['topL']}|{TheBoard[ctx.guild.id]['topM']}|{TheBoard[ctx.guild.id]['topR']}|\n
+                    |{TheBoard[ctx.guild.id]['midL']}|{TheBoard[ctx.guild.id]['midM']}|{TheBoard[ctx.guild.id]['midM']}|\n
+                    |{TheBoard[ctx.guild.id]['lowL']}|{TheBoard[ctx.guild.id]['lowM']}|{TheBoard[ctx.guild.id]['lowR']}|
+                    ''')
+                    await ctx.channel.send(embed=emb)
+                    if 'X'==TheBoard[ctx.guild.id]['topL'] and 'X'==TheBoard[ctx.guild.id]['topM'] and 'X'==TheBoard[ctx.guild.id]['topR'] or 'X'==TheBoard[ctx.guild.id]['midL'] and 'X'==TheBoard[ctx.guild.id]['midM'] and 'X'==TheBoard[ctx.guild.id]['midR'] or 'X'==TheBoard[ctx.guild.id]['lowR'] and 'X'==TheBoard[ctx.guild.id]['lowM'] and 'X'==TheBoard[ctx.guild.id]['lowM']:
+                        await ctx.send(f'{player1[ctx.guild.id]} выйграл')
+                    if 'X'==TheBoard[ctx.guild.id]['topL'] and 'X'==TheBoard[ctx.guild.id]['midL'] and 'X'==TheBoard[ctx.guild.id]['lowL'] or 'X'==TheBoard[ctx.guild.id]['topM'] and 'X'==TheBoard[ctx.guild.id]['midM'] and 'X'==TheBoard[ctx.guild.id]['lowM'] or 'X'==TheBoard[ctx.guild.id]['topR'] and 'X'==TheBoard[ctx.guild.id]['midR'] and 'X'==TheBoard[ctx.guild.id]['lowR']:
+                        await ctx.send(f'{player1[ctx.guild.id]} выйграл')
+                    if 'X'==TheBoard[ctx.guild.id]['topL'] and 'X'==TheBoard[ctx.guild.id]['midM'] and 'X'==TheBoard[ctx.guild.id]['lowR'] or 'X'==TheBoard[ctx.guild.id]['topR'] and 'X'==TheBoard[ctx.guild.id]['midM'] and 'X'==TheBoard[ctx.guild.id]['lowL']:
+                        await ctx.send(f'{player1[ctx.guild.id]} выйграл')
+            else:
+                await ctx.channel.send(' **❌ Вы не первый игрок!**')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
 async def ходнолик(ctx,move=None):
     await ctx.channel.purge(limit=1)
     author = ctx.message.author
-    if author in player2:
-        turn = 'O'
-        game = True
-        while game:
-            if move == '':
-                break
-            if TheBoard[move] != ' ':
-                await ctx.channel.send('**❌ Ошибка ** ' + TheBoard[move] + '** - здесь!**')
-                await ctx.channel.send(' **📍 Поменяйте ваш ход!**')
-                break
-            TheBoard[move] = turn
-            emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
-            '|' + TheBoard['topL'] + '|' + TheBoard['topM'] + '|' + TheBoard['topR']+ '|\n' +
-            '|' + TheBoard['midL'] + '|' + TheBoard['midM'] + '|' + TheBoard['midR']+ '|\n' +
-            '|' + TheBoard['lowL'] + '|' + TheBoard['lowM'] + '|' + TheBoard['lowR']+ '|')
-            await ctx.channel.send(embed=emb)
-            if turn == 'O':
-                turn = 'X'
-            else:
-                turn = 'O'
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        await ctx.channel.send(' **❌ Вы не второй игрок!**')
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            if author.name == player2[ctx.guild.id] and ctx.guild.id in TheBoard:
+                turn = 'O'
+                game = True
+                while game:
+                    if move == '':
+                        break
+                    elif TheBoard[ctx.guild.id][move] != ' ':
+                        await ctx.channel.send('**❌ Ошибка ** ' + TheBoard[ctx.guild.id][move] + '** - здесь!**')
+                        await ctx.channel.send(' **📍 Поменяйте ваш ход!**')
+                        break
+                    TheBoard[ctx.guild.id][move] = turn
+                    emb = discord.Embed(title='**Крестики-нолики**', colour=discord.Color.dark_blue(),description=
+                    f'''
+                    |{TheBoard[ctx.guild.id]['topL']}|{TheBoard[ctx.guild.id]['topM']}|{TheBoard[ctx.guild.id]['topR']}|\n
+                    |{TheBoard[ctx.guild.id]['midL']}|{TheBoard[ctx.guild.id]['midM']}|{TheBoard[ctx.guild.id]['midM']}|\n
+                    |{TheBoard[ctx.guild.id]['lowL']}|{TheBoard[ctx.guild.id]['lowM']}|{TheBoard[ctx.guild.id]['lowR']}|
+                    ''')
+                    await ctx.channel.send(embed=emb)
+                    if 'O'==TheBoard['topL'] and 'O'==TheBoard['topM'] and 'O'==TheBoard['topR'] or 'O'==TheBoard['midL'] and 'O'==TheBoard['midM'] and 'O'==TheBoard['midR'] or 'O'==TheBoard['lowR'] and 'O'==TheBoard['lowM'] and 'O'==TheBoard['lowM']:
+                        await ctx.send(f'{player2[ctx.guild.id]} выйграл')
+                    if 'O'==TheBoard['topL'] and 'O'==TheBoard['midL'] and 'O'==TheBoard['lowL'] or 'O'==TheBoard['topM'] and 'O'==TheBoard['midM'] and 'O'==TheBoard['lowM'] or 'O'==TheBoard['topR'] and 'O'==TheBoard['midR'] and 'O'==TheBoard['lowR']:
+                        await ctx.send(f'{player2[ctx.guild.id]} выйграл')
+                    if 'O'==TheBoard['topL'] and 'O'==TheBoard['midM'] and 'O'==TheBoard['lowR'] or 'O'==TheBoard['topR'] and 'O'==TheBoard['midM'] and 'O'==TheBoard['lowL']:
+                        await ctx.send(f'{player2[ctx.guild.id]} выйграл')
+            else:
+                await ctx.channel.send(' **❌ Вы не второй игрок!**')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
 @commands.has_role(686912849041424385)
 async def завершить(ctx):
     await ctx.channel.purge(limit=1)
-    if len(player1)==1 and len(player2)==1:
-        for i in player1:
-            player1.remove(i)
-        for i2 in player2:
-            player2.remove(i2)
-        await ctx.channel.send(' **✅ Играющие удалены!**')
-        TheBoard['topL'] = ' '
-        TheBoard['topM'] = ' '
-        TheBoard['topR'] = ' '
-        TheBoard['midL'] = ' '
-        TheBoard['midM'] = ' '
-        TheBoard['midR'] = ' '
-        TheBoard['lowL'] = ' '
-        TheBoard['lowM'] = ' '
-        TheBoard['lowR'] = ' '
-        await ctx.channel.send(' **✅ Ячейки очищены!**')
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        await ctx.channel.send('**❌ Слишком мало игроков для стирания списка!**')
-filename = 'economy_data.json'
-filename1 = 'lvl_data.json'
-filename2='limit_data.json'
-limit=[]#ограничение
-limit1=[]#ограничение
-warnings=[]#предупреждения
-warnings2=[]#предупреждения №2
-muted20=[]#список замьюченных
-economy={}#состояние
-marry1={}#на ком женат
-бизнесы1={}#цена
-прибыль1={}#прибыль
-авторы1={}#чем владеет
-leveling1={} #экспи
-leveling2={} #лвлы
-if os.path.exists(r'/root/botcool/lvl_data.json')==False:
-    with open(filename1, mode='w') as f1:
-        mydata1=[{},{}]
-        json.dump(mydata1,f1,indent=2,ensure_ascii=False)
-if os.path.exists(r'/root/botcool/economy_data.json')==False:
-    with open(filename, mode='w') as f:
-        mydata=[{},{},{},{},{}]
-        json.dump(mydata,f,indent=2,ensure_ascii=False)
+        if json_data[0][ctx.guild.id][0]['games']=='on':
+            if player1[ctx.guild.id]!='' and player2[ctx.guild.id]!='':
+                player1[ctx.guild.id]=''
+                player2[ctx.guild.id]=''
+                await ctx.channel.send(' **✅ Играюшие очищены!**')
+                TheBoard[ctx.guild.id]['topL'] = ' '
+                TheBoard[ctx.guild.id]['topM'] = ' '
+                TheBoard[ctx.guild.id]['topR'] = ' '
+                TheBoard[ctx.guild.id]['midL'] = ' '
+                TheBoard[ctx.guild.id]['midM'] = ' '
+                TheBoard[ctx.guild.id]['midR'] = ' '
+                TheBoard[ctx.guild.id]['lowL'] = ' '
+                TheBoard[ctx.guild.id]['lowM'] = ' '
+                TheBoard[ctx.guild.id]['lowR'] = ' '
+                await ctx.channel.send(' **✅ Ячейки очищены!**')
+            else:
+                await ctx.channel.send('**❌ Слишком мало игроков для стирания списка!**')
+        else:
+            await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.event
 async def on_message(message):
     await client.process_commands(message)
     author=message.author
     msg = message.content.lower()
-    if msg in guess and message.channel.id == 670335107617390678:
-        guess.remove(msg)
-        emb = discord.Embed(title = '✨**Победитель!**✨',description = f"{author}, Угадал слово.",colour = discord.Colour.green())
-        emb.set_footer(text="Данное слово удаленно из списка.")
-        await message.channel.send(embed=emb)
-    if message.channel.id == 692459364149100645 and author.name not in limit1:
-        with open(filename1, mode='r') as fff:
-            json_data1 = json.load(fff)
-        if str(author.id) in json_data1[0] and str(author.id) in json_data1[1] and json_data1[1][str(author.id)]!=100 and str(author.id) not in limit1 and not author.bot:
-            limit1.append(str(author.id))
-            result = json_data1[0][str(author.id)]+random.randint(15,25)
-            exp0 = 5*json_data1[1][str(author.id)]**2+50*json_data1[1][str(author.id)]+100
-            exp1 = 5*(json_data1[1][str(author.id)]-1)**2+50*(json_data1[1][str(author.id)]-1)+100
-            if result>=exp0 and json_data1[1][str(author.id)]-1==-1:
-                with open(filename1, mode='r') as fff:
-                    json_data1 = json.load(fff)
-                    with open(filename1, mode='w') as f1:
-                        json_data1[1][str(author.id)]+=1
-                        json.dump(json_data1,f1,indent=2,ensure_ascii=False)
-                with open(filename1,mode='r') as f0:
-                    json_data1 = json.load(f0)
-                emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {json_data1[1][str(author.id)]} лвл**')
-                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-                emb.set_thumbnail(url=message.guild.icon_url)
-                emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
-                await author.send(embed=emb)
-                with open(filename1,mode='r') as f0:
-                    json_data1 = json.load(f0)
-                if json_data1[1][str(author.id)]==1:
-                    role = discord.utils.get(message.guild.roles,id=673215840174211081)
-                    await author.add_roles(role)
-                elif json_data1[1][str(author.id)]==5:
-                    role1 = discord.utils.get(message.guild.roles,id=673215840174211081)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=655071265048231938)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==10:
-                    role2 = discord.utils.get(message.guild.roles,id=655071258563837993)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==15:
-                    role1 = discord.utils.get(message.guild.roles,id=655071258563837993)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=655071258236551171)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==20:
-                    role1 = discord.utils.get(message.guild.roles,id=655071258236551171)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=655071254516072488)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==30:
-                    role1 = discord.utils.get(message.guild.roles,id=655071254516072488)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=673217046129147925)
-                    await author.add_roles(role2)
-            elif result>=exp0+exp1 and json_data1[1][str(author.id)]-1>=0:
-                with open(filename1, mode='r') as fff:
-                    json_data1 = json.load(fff)
-                    with open(filename1, mode='w') as f1:
-                        json_data1[1][str(author.id)]+=1
-                        json.dump(json_data1,f1,indent=2,ensure_ascii=False)
-                with open(filename1,mode='r') as f0:
-                    json_data1 = json.load(f0)
-                emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {json_data1[1][str(author.id)]} лвл**')
-                emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-                emb.set_thumbnail(url=message.guild.icon_url)
-                emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
-                await author.send(embed=emb)
-                with open(filename1,mode='r') as f0:
-                    json_data1 = json.load(f0)
-                if json_data1[1][str(author.id)]==1:
-                    role = discord.utils.get(message.guild.roles,id=673215840174211081)
-                    await author.add_roles(role)
-                elif json_data1[1][str(author.id)]==5:
-                    role1 = discord.utils.get(message.guild.roles,id=673215840174211081)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=655071265048231938)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==10:
-                    role2 = discord.utils.get(message.guild.roles,id=655071258563837993)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==15:
-                    role1 = discord.utils.get(message.guild.roles,id=655071258563837993)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=655071258236551171)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==20:
-                    role1 = discord.utils.get(message.guild.roles,id=655071258236551171)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=655071254516072488)
-                    await author.add_roles(role2)
-                elif json_data1[1][str(author.id)]==30:
-                    role1 = discord.utils.get(message.guild.roles,id=655071254516072488)
-                    await author.remove_roles(role1)
-                    role2 = discord.utils.get(message.guild.roles,id=673217046129147925)
-                    await author.add_roles(role2)
-            with open(filename1, mode='r') as fff:
-                json_data1 = json.load(fff)
-                with open(filename1, mode='w') as f1:
-                    json_data1[0][author.id]=result
-                    json.dump(json_data1,f1,indent=2,ensure_ascii=False)
-            await asyncio.sleep(150)
-            if str(author.id) in limit1:
-                limit1.remove(str(author.id))
-        now = time.time()
-        endT = now+150
-        endD = datetime.fromtimestamp(endT)
-        if datetime.today()<=endD:
-            if str(author.id) in limit1:
-                limit1.remove(str(author.id))
-        elif str(author.id) not in json_data1[0] and str(author.id) not in json_data1[1]:
-            with open(filename1, mode='r') as fff:
-                json_data1 = json.load(fff)
-                with open(filename1, mode='w') as f1:
-                    json_data1[0][author.id]=random.randint(15,25)
-                    json_data1[1][author.id]=0
-                    json.dump(json_data1,f1,indent=2,ensure_ascii=False)
-    with open(filename, mode='r') as ff:
-        json_data = json.load(ff)
-    if str(author.id) in json_data[0] and message.channel.id == 692459364149100645 and str(author.id) not in limit and not author.bot:
-        summa = json_data[0][str(author.id)]+random.randint(15,25)
-        limit.append(str(author.id))
-        if summa<=1000000000000:
-            with open(filename, mode='r') as ff:
-                json_data = json.load(ff)
-                with open(filename, mode='w') as f:
-                    json_data[0][author.id]=summa
-                    json.dump(json_data,f,indent=2,ensure_ascii=False)
-            await asyncio.sleep(60)
-            limit.remove(str(author.id))
-        else:
-            with open(filename, mode='r') as ff:
-                json_data = json.load(ff)
-                with open(filename, mode='w') as f:
-                    json_data[0][author.id]=1000000000000
-                    json.dump(json_data,f,indent=2,ensure_ascii=False)
-            await asyncio.sleep(60)
-            limit.remove(str(author.id))
-    elif str(author.id) not in json_data[0] and message.channel.id == 692459364149100645 and str(author.id) not in json_data[4] and str(author.id) not in json_data[1]:
-        with open(filename, mode='r') as ff:
-            json_data = json.load(ff)
-            with open(filename, mode='w') as f:
-                json_data[0][author.id]=random.randint(15,25)
-                json_data[1][author.id]=None
-                json_data[4][author.id]=None
-                json.dump(json_data,f,indent=2,ensure_ascii=False)
-    results1 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', msg)
-    @client.event
-    async def on_message_edit(before,after):
-        results000 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', after.content.lower())
-        if len(results000)==0:
-            return
-        else:
-            if len(results000)>0:
-                await message.channel.purge(limit=1)
-                await message.channel.send(f'**🚩 {author.mention} запрещено использовать приглашения на другой сервер!**')
-                warnings2.append(str(author.id))
-                if warnings2.count(str(author.id))==2:
-                    role = discord.utils.get(message.guild.roles,id=655356144965124096)
-                    if str(after.author.id) not in muted20:
-                        await author.add_roles(role)
-                        muted20.append(str(after.author.id))
-                        @client.event
-                        async def on_member_join(member):
-                            if str(member.id) in muted20:
-                                await author.add_roles(role)
-                    await author.send(f'**🚩{author.mention} вас замутили на 1 час!**')
-                    if str(after.author.id) in muted20:
-                        await asyncio.sleep(3600)
-                        await author.remove_roles(role)
-                        muted20.remove(str(after.author.id))
-                    for i in warnings2:
-                        if i==str(author.id):
-                            warnings2.remove(i)
-                else:
-                    return
-    if len(results1)==0:
-        return
+    try:
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+    except json.JSONDecodeError:
+        print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        if len(results1)>0:
-            await message.channel.purge(limit=1)
-            await message.channel.send(f'**🚩 {author.mention} запрещено использовать приглашения на другой сервер!**')
-            warnings.append(str(author.id))
-            if warnings.count(str(author.id))==2:
-                role = discord.utils.get(message.guild.roles,id=655356144965124096)
-                if str(author.id) not in muted20:
-                    await author.add_roles(role)
-                    muted20.append(str(author.id))
-                    @client.event
-                    async def on_member_join(member):
-                        if str(member.id) in muted20:
+        if message.guild.id in json_data[0]:
+            if msg in guess[message.guild.id] and message.channel.id == 670335107617390678 and json_data[0][message.guild.id][0]['games']=='on':
+                guess[message.guild.id].remove(msg)
+                emb = discord.Embed(title = '✨**Победитель!**✨',description = f"{author}, Угадал слово.",colour = discord.Colour.green())
+                emb.set_footer(text="Данное слово удаленно из списка.")
+                await message.channel.send(embed=emb)
+            if message.channel.id == 692459364149100645 and json_data[0][message.guild.id][0]['lvl']=='on':
+                if str(author.id) in json_data1[0] and str(author.id) in json_data1[1] and json_data1[1][str(author.id)]!=100 and str(author.id) not in limit1 and not author.bot:
+                    limit1.append(str(author.id))
+                    result = json_data1[0][str(author.id)]+random.randint(15,25)
+                    exp0 = 5*json_data1[1][str(author.id)]**2+50*json_data1[1][str(author.id)]+100
+                    exp1 = 5*(json_data1[1][str(author.id)]-1)**2+50*(json_data1[1][str(author.id)]-1)+100
+                    if result>=exp0 and json_data1[1][str(author.id)]-1==-1:
+                        with open(filename1, mode='r') as fff:
+                            json_data1 = json.load(fff)
+                            with open(filename1, mode='w') as f1:
+                                json_data1[1][str(author.id)]+=1
+                                json.dump(json_data1,f1,indent=2,ensure_ascii=False)
+                        with open(filename1,mode='r') as f0:
+                            json_data1 = json.load(f0)
+                        emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {json_data1[1][str(author.id)]} лвл**')
+                        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                        emb.set_thumbnail(url=message.guild.icon_url)
+                        emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
+                        await author.send(embed=emb)
+                        with open(filename1,mode='r') as f0:
+                            json_data1 = json.load(f0)
+                        if json_data1[1][str(author.id)]==1:
+                            role = discord.utils.get(message.guild.roles,id=673215840174211081)
                             await author.add_roles(role)
-                await author.send(f'**🚩{author.mention} вас замутили на 1 час!**')
-                if str(author.id) in muted20:
-                    await asyncio.sleep(3600)
-                    await author.remove_roles(role)
-                    muted20.remove(str(author.id))
-                for i in warnings:
-                    if i==str(author.id):
-                        warnings.remove(i)
-            else:
+                        elif json_data1[1][str(author.id)]==5:
+                            role1 = discord.utils.get(message.guild.roles,id=673215840174211081)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=655071265048231938)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==10:
+                            role2 = discord.utils.get(message.guild.roles,id=655071258563837993)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==15:
+                            role1 = discord.utils.get(message.guild.roles,id=655071258563837993)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=655071258236551171)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==20:
+                            role1 = discord.utils.get(message.guild.roles,id=655071258236551171)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=655071254516072488)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==30:
+                            role1 = discord.utils.get(message.guild.roles,id=655071254516072488)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=673217046129147925)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==40:
+                            role1 = discord.utils.get(message.guild.roles,id=673217046129147925)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=716842364068560947)
+                            await author.add_roles(role2)
+                    elif result>=exp0+exp1 and json_data1[1][str(author.id)]-1>=0:
+                        with open(filename1, mode='r') as fff:
+                            json_data1 = json.load(fff)
+                            with open(filename1, mode='w') as f1:
+                                json_data1[1][str(author.id)]+=1
+                                json.dump(json_data1,f1,indent=2,ensure_ascii=False)
+                        with open(filename1,mode='r') as f0:
+                            json_data1 = json.load(f0)
+                        emb = discord.Embed(title='**Поздравляю**', colour=discord.Color.dark_green(), description=f'**Поздравляю, __{author.name}__, ты смог достичь {json_data1[1][str(author.id)]} лвл**')
+                        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+                        emb.set_thumbnail(url=message.guild.icon_url)
+                        emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
+                        await author.send(embed=emb)
+                        with open(filename1,mode='r') as f0:
+                            json_data1 = json.load(f0)
+                        if json_data1[1][str(author.id)]==1:
+                            role = discord.utils.get(message.guild.roles,id=673215840174211081)
+                            await author.add_roles(role)
+                        elif json_data1[1][str(author.id)]==5:
+                            role1 = discord.utils.get(message.guild.roles,id=673215840174211081)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=655071265048231938)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==10:
+                            role2 = discord.utils.get(message.guild.roles,id=655071258563837993)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==15:
+                            role1 = discord.utils.get(message.guild.roles,id=655071258563837993)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=655071258236551171)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==20:
+                            role1 = discord.utils.get(message.guild.roles,id=655071258236551171)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=655071254516072488)
+                            await author.add_roles(role2)
+                        elif json_data1[1][str(author.id)]==30:
+                            role1 = discord.utils.get(message.guild.roles,id=655071254516072488)
+                            await author.remove_roles(role1)
+                            role2 = discord.utils.get(message.guild.roles,id=673217046129147925)
+                            await author.add_roles(role2)
+                    with open(filename1, mode='r') as fff:
+                        json_data1 = json.load(fff)
+                        with open(filename1, mode='w') as f1:
+                            json_data1[0][author.id]=result
+                            json.dump(json_data1,f1,indent=2,ensure_ascii=False)
+                    await asyncio.sleep(150)
+                    if str(author.id) in limit1:
+                        limit1.remove(str(author.id))
+                now = time.time()
+                endT = now+150
+                endD = datetime.fromtimestamp(endT)
+                if datetime.today()<=endD:
+                    if str(author.id) in limit1:
+                        limit1.remove(str(author.id))
+                elif str(author.id) not in json_data1[0] and str(author.id) not in json_data1[1]:
+                    with open(filename1, mode='r') as fff:
+                        json_data1 = json.load(fff)
+                        with open(filename1, mode='w') as f1:
+                            json_data1[0][author.id]=random.randint(15,25)
+                            json_data1[1][author.id]=0
+                            json.dump(json_data1,f1,indent=2,ensure_ascii=False)
+            usage_count=[]
+            if message.channel.id==716343585611448321 and len(list(promo.keys()))>0 and json_data[0][message.guild.id][0]['economy']=='on':
+                if message.content in promo:
+                    if usage_count.count(message.content)<promo[message.content][2]:
+                        usage_count.append(message.content)
+                        if random.randint(1,3)==1:
+                            role = discord.utils.get(message.guild.roles,id=promo[message.content][0])
+                            await message.author.add_roles(role)
+                            await message.channel.send(f'{message.author.mention} посредствам ввода промокода вы получиили роль {role.name}')
+                        elif random.randint(1,3)==3:
+                            with open(filename, mode='r') as ff:
+                                json_data = json.load(ff)
+                            summa = json_data[1]['economy'][author.id]+promo[message.content][1]
+                            if summa<=1000000000000:
+                                with open(filename, mode='w') as f:
+                                    json_data[1]['economy'][author.id]=summa
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+                                await message.channel.send(f'{message.author.mention} посредствам ввода промокода вы получиили {promo[message.content][1]} HC coins')
+                    else:
+                        promo.pop(message.content)
+            with open(filename, mode='r') as ff:
+                json_data = json.load(ff)
+            if str(author.id) in json_data[0] and message.channel.id == 692459364149100645 and str(author.id) not in limit and not author.bot and json_data[0][message.guild.id][0]['economy']=='on':
+                summa = json_data[0][str(author.id)]+random.randint(15,25)
+                limit.append(str(author.id))
+                if summa<=1000000000000:
+                    with open(filename, mode='r') as ff:
+                        json_data = json.load(ff)
+                        with open(filename, mode='w') as f:
+                            json_data[0][author.id]=summa
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await asyncio.sleep(60)
+                    limit.remove(str(author.id))
+                else:
+                    with open(filename, mode='r') as ff:
+                        json_data = json.load(ff)
+                        with open(filename, mode='w') as f:
+                            json_data[0][author.id]=1000000000000
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await asyncio.sleep(60)
+                    limit.remove(str(author.id))
+            if str(author.id) not in json_data[0] and message.channel.id == 692459364149100645 and str(author.id) not in json_data[4] and str(author.id) not in json_data[1]:
+                with open(filename, mode='r') as ff:
+                    json_data = json.load(ff)
+                    with open(filename, mode='w') as f:
+                        json_data[0][author.id]=random.randint(15,25)
+                        json_data[1][author.id]=None
+                        json_data[4][author.id]=None
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+            results1 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', msg)
+            @client.event
+            async def on_message_edit(before,after):
+                results000 = re.findall(r'discord\.gg\/[a-zA-z0-9]+', after.content.lower())
+                if len(results000)==0:
+                    return
+                else:
+                    if len(results000)>0:
+                        await message.channel.purge(limit=1)
+                        await message.channel.send(f'**🚩 {author.mention} запрещено использовать приглашения на другой сервер!**')
+                        warnings2.append(str(author.id))
+                        if warnings2.count(str(author.id))==2:
+                            role = discord.utils.get(message.guild.roles,id=655356144965124096)
+                            if str(after.author.id) not in muted20:
+                                await author.add_roles(role)
+                                muted20.append(str(after.author.id))
+                                @client.event
+                                async def on_member_join(member):
+                                    if str(member.id) in muted20:
+                                        await author.add_roles(role)
+                            await author.send(f'**🚩{author.mention} вас замутили на 1 час!**')
+                            if str(after.author.id) in muted20:
+                                await asyncio.sleep(3600)
+                                await author.remove_roles(role)
+                                muted20.remove(str(after.author.id))
+                            for i in warnings2:
+                                if i==str(author.id):
+                                    warnings2.remove(i)
+                        else:
+                            return
+            if len(results1)==0:
                 return
+            else:
+                if len(results1)>0:
+                    await message.channel.purge(limit=1)
+                    await message.channel.send(f'**🚩 {author.mention} запрещено использовать приглашения на другой сервер!**')
+                    warnings.append(str(author.id))
+                    if warnings.count(str(author.id))==2:
+                        role = discord.utils.get(message.guild.roles,id=655356144965124096)
+                        if str(author.id) not in muted20:
+                            await author.add_roles(role)
+                            muted20.append(str(author.id))
+                            @client.event
+                            async def on_member_join(member):
+                                if str(member.id) in muted20:
+                                    await author.add_roles(role)
+                        await author.send(f'**🚩{author.mention} вас замутили на 1 час!**')
+                        if str(author.id) in muted20:
+                            await asyncio.sleep(3600)
+                            await author.remove_roles(role)
+                            muted20.remove(str(author.id))
+                        for i in warnings:
+                            if i==str(author.id):
+                                warnings.remove(i)
+                    else:
+                        return
+@client.command
+@commands.has_role(702847035153317918)
+async def промо(ctx,role=discord.Role,coins_count=int(),usage_count=int(),promo0=str()):
+    await ctx.channel.purge(limit=1)
+    if promo0 not in promo and promo0!=None:
+        if usage_count>0:
+            if coins_count>0:
+                if role!=None and role in ctx.guild.roles:
+                    promo[promo0]=[]
+                    promo[promo0].insert(0,role.id)
+                    promo[promo0].insert(1,coins_count)
+                    promo[promo0].insert(2,usage_count)
+                    await ctx.send(f'{ctx.author.mention} вы успешно добавили {promo} в базу данных промокодов!')
+                else:
+                    await ctx.send(f'{ctx.author.mention} укажите роль, которая есть на сервере')
+            else:
+                await ctx.send(f'{ctx.author.mention} укажите число больше нуля')
+        else:
+            await ctx.send(f'{ctx.author.mention} укажите число больше нуля')
+    else:
+        await ctx.send(f'{ctx.author.mention} невозможно добавить {promo}, так как он уже есть в списке')
+
+#--------------------------------LVL SYSTEM COMMANDS--------------------------------
+ 
 @client.command()
 async def ранг(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
@@ -594,33 +844,9 @@ async def лидеры(ctx,noname=None):
         emb.set_thumbnail(url=ctx.guild.icon_url)
         emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
         await ctx.channel.send(embed=emb)
-@client.command()
-@commands.has_role(702847035153317918)
-async def перезапустить(ctx,noname2=None):
-    await ctx.channel.purge(limit=1)
-    author=ctx.message.author
-    if noname2=='лвлы':
-        with open(filename1, mode='r') as fff:
-            json_data1 = json.load(fff)
-            with open(filename1, mode='w') as f1:
-                json_data1[0].clear()
-                json_data1[1].clear()
-                json.dump(json_data1,f1,indent=2,ensure_ascii=False)
-        limit.clear()
-        await ctx.channel.send(f'🚩{author.name} перезапустил лвлы! 🚩')
-    elif noname2=='экономику':
-        with open(filename, mode='r') as ff:
-            json_data = json.load(ff)
-            with open(filename, mode='w') as f:
-                json_data[0].clear()
-                json_data[1].clear()
-                json_data[2].clear()
-                json_data[3].clear()
-                json_data[4].clear()
-                json.dump(json_data,f,indent=2,ensure_ascii=False)
-        магазин1.clear()
-        магазин2.clear()
-        await ctx.channel.send(f'🚩{author.name} перезапустил экономику! 🚩')
+
+#--------------------------------ECONOMY COMMANDS--------------------------------
+
 @client.command()
 async def баланс(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1)
@@ -700,7 +926,7 @@ async def казино(ctx,number=int()):
             with open(filename, mode='w') as f:
                 json_data[0][author.id] = summary1
                 json.dump(json_data,f,indent=2,ensure_ascii=False)
-        if random.randint(1,8) == 4:
+        if random.randint(0,1) == 1:
             twice=number*2
             summary2 = json_data[0][str(author.id)]+twice
             if summary2<=1000000000000:
@@ -795,6 +1021,12 @@ async def халява(ctx):
             await ctx.channel.send(embed=emb)
     else:
         await ctx.channel.send(' **❌ Вы не можете получить дневной бонус не заведя баланс, либо вы уже написали данную команду! **')
+@client.event
+async def on_command_error(ctx,error):
+    if isinstance(error, discord.ext.commands.CommandOnCooldown):
+        await ctx.send(f'{ctx.author.mention} ошибка, попробуйте позже, на команду установлен лимит')
+    if isinstance(error, discord.ext.commands.MissingRequiredArgument):
+        await ctx.send(f'{ctx.author.mention} вы пропустили аргумент')
 @client.command()
 @commands.has_permissions(administrator=True)
 async def бизнесadd(ctx,price=int(),income=int(),*,name=None):
@@ -831,25 +1063,23 @@ async def приобрести(ctx,*,name=None):
                     json_data[4][author.id]=name
                     сумма=json_data[0][str(author.id)]-json_data[3][name]
                     json_data[0][author.id]=сумма
-            @tasks.loop(hours=24.0)
             async def start1():
-                with open(filename, mode='r') as ff:
-                    json_data = json.load(ff)
-                if str(author.id) in json_data[4]:
-                    сумма2=json_data[0][str(author.id)]+random.randint(1,json_data[2][name])
-                    if сумма2<=1000000000000:
-                        with open(filename, mode='r') as ff:
-                            json_data = json.load(ff)
+                while True:
+                    with open(filename, mode='r') as ff:
+                        json_data = json.load(ff)
+                    if author.id in json_data[4]:
+                        сумма2=json_data[0][str(author.id)]+random.randint(1,json_data[2][name])
+                        if сумма2<=1000000000000:
                             with open(filename, mode='w') as f:
                                 json_data[0][author.id]=сумма2
                                 json.dump(json_data,f,indent=2,ensure_ascii=False)
-                    else:
-                        with open(filename, mode='r') as ff:
-                            json_data = json.load(ff)
+                            await asyncio.sleep(86400)
+                        else:
                             with open(filename, mode='w') as f:
                                 json_data[0][author.id]=1000000000000
                                 json.dump(json_data,f,indent=2,ensure_ascii=False)
-            
+                            await asyncio.sleep(86400)
+                    await asyncio.sleep(86400)
         else:
             await ctx.channel.send('**❌ Вы не завели баланс, либо у вас недостаточно средств, либо у вас уже есть бизнес!**')
     else:
@@ -1072,6 +1302,36 @@ async def профиль(ctx):
     emb.set_thumbnail(url=ctx.guild.icon_url)
     emb.set_footer(text='HappyCommunity©', icon_url=emb.Empty)
     await ctx.channel.send(embed=emb)
+
+#--------------------------------USEFUL COMMANDS--------------------------------
+
+@client.command()
+@commands.has_role(702847035153317918)
+async def перезапустить(ctx,noname2=None):
+    await ctx.channel.purge(limit=1)
+    author=ctx.message.author
+    if noname2=='лвлы':
+        with open(filename1, mode='r') as fff:
+            json_data1 = json.load(fff)
+            with open(filename1, mode='w') as f1:
+                json_data1[0].clear()
+                json_data1[1].clear()
+                json.dump(json_data1,f1,indent=2,ensure_ascii=False)
+        limit.clear()
+        await ctx.channel.send(f'🚩{author.name} перезапустил лвлы! 🚩')
+    elif noname2=='экономику':
+        with open(filename, mode='r') as ff:
+            json_data = json.load(ff)
+            with open(filename, mode='w') as f:
+                json_data[0].clear()
+                json_data[1].clear()
+                json_data[2].clear()
+                json_data[3].clear()
+                json_data[4].clear()
+                json.dump(json_data,f,indent=2,ensure_ascii=False)
+        магазин1.clear()
+        магазин2.clear()
+        await ctx.channel.send(f'🚩{author.name} перезапустил экономику! 🚩')
 without_mean=('привет','как дела','что делать','бот не работает')
 @client.command()
 async def багрепорт(ctx,*,arg=None):
@@ -1108,6 +1368,21 @@ async def репорт(ctx,*,arg):
                 return
     else:
         await ctx.channel.send(f'❌' + {author.mention} - '**не пытайтесь отправить бессмысленный репорт!**')
+@client.command()
+async def ковид(ctx, country):
+    await ctx.channel.purge(limit=1)
+    for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
+        if item['country'] == country:
+            embed = discord.Embed(title=f'COVID-19 в {country}',colour = discord.Color.orange())
+            embed.add_field(name='Выздоровело:',          value=f'{item["recovered"]} человек')
+            embed.add_field(name='Заболело:',          value=f'{item["cases"]} человек')
+            embed.add_field(name='Летальных исходов:',              value=f'{item["deaths"]} человек')
+            embed.add_field(name='Проведено тестов:',     value=f'{item["tests"]} на человек')
+            embed.set_thumbnail(url=item["countryInfo"]['flag'])
+            await ctx.send(embed=embed)
+
+#--------------------------------GIVEAWAY COMMANDS--------------------------------
+
 участники = []
 @client.group()
 @commands.has_role(702847035153317918)
@@ -3082,6 +3357,9 @@ async def рерол(ctx,winners_count=int()):
             role =discord.utils.get(message.guild.roles,id=702847035153317918)
             if role in author.roles:
                 участники.clear()
+
+#--------------------------------MOD COMMANDS--------------------------------
+
 @client.command(aliases=['м'])
 @commands.has_role(655752102148177941)
 async def мут(ctx,mem_id=int(),timename=None,*,reason=None):
@@ -3433,7 +3711,7 @@ async def очисть(ctx,number=5,mem_id=int()):
         await ctx.channel.purge(limit=number)
 @client.command()
 @commands.has_role(702847035153317918)
-async def массроль(ctx,what: 'лол',rolee: discord.Role,rolel: discord.Role):
+async def массроль(ctx,what: None,rolee: discord.Role,rolel: discord.Role):
     await ctx.channel.purge(limit=1)
     author=ctx.message.author
     if what.lower()=='добавить':
@@ -3458,15 +3736,9 @@ async def массроль(ctx,what: 'лол',rolee: discord.Role,rolel: discord
             await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
     else:
         await ctx.send(f'**❌ {author.mention} вы не ввели один из аргументов (добавить,убрать).**')
-@client.command()
-async def правила(ctx):
-    await ctx.channel.purge(limit=1)
-    if ctx.guild.id==655019462080069642:
-        emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
-        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
-        emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
-        emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
-        await ctx.send(embed=emb)
+
+#--------------------------------ADMIN COMMANDS--------------------------------
+
 @client.command()
 @commands.has_role(702847035153317918)
 async def новости(ctx, channelid=int(), *, new):
@@ -3478,6 +3750,32 @@ async def новости(ctx, channelid=int(), *, new):
     emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
     await channel1.send('@News')
     await channel1.send(embed=emb)
+@client.command()
+@commands.has_permissions(administrator=True)
+async def лс(ctx,member: discord.Member):
+    await ctx.channel.purge(limit=1)
+    try:
+        messages = await member.dm_channel.history().flatten()
+        if len(messages)!=0:
+            async for message in member.dm_channel.history():
+                if not message.author.bot:
+                    await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+        await ctx.send(f'{member.name} ваше лс пустое')
+    except AttributeError:
+        await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
+        await member.create_dm()
+
+#--------------------------------PRIVATE COMMANDS--------------------------------
+
+@client.command()
+async def правила(ctx):
+    await ctx.channel.purge(limit=1)
+    if ctx.guild.id==655019462080069642:
+        emb = discord.Embed(title='**Правила крестики-нолики**', colour=discord.Color.red(), description='Игра на 2 игрока, один играет за крестик, другой за нолик, \nпобеду можно засчитать только при вертикальном , горизонтальном или диагональном пересечении 3 одинаковых единиц')
+        emb.set_author(name=client.user.name, icon_url=client.user.avatar_url)
+        emb.set_image(url='https://i.absurdopedia.net/thumb/c/ca/XO3.png/300px-XO3.png')
+        emb.set_thumbnail(url='https://2.bp.blogspot.com/-EdTXGeagmLU/VK8XQP_TspI/AAAAAAAAB9o/lqnJLY7PlCQ/s1600/%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%BA-%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA.jpg')
+        await ctx.send(embed=emb)
 @client.command()
 @commands.has_role(702847035153317918)
 async def новправила(ctx):
@@ -3558,44 +3856,58 @@ async def reaction_checker(ctx):
         emb3 = discord.Embed(title='**📑 Для Новостей**',colour=discord.Color.blue(),description='**Для того, чтобы получить эту роль, нажмите на реакцию, тем самым вы будете получать оповещания о наборах и о самом главном в новостях!**')
         emb3.set_footer(text='Администрация ХК',icon_url=ctx.guild.icon_url)
         channel222=discord.utils.get(ctx.guild.channels,id=661255191051501568)
+        global message1
         message1 = await channel222.send(embed=emb)
         channel111=discord.utils.get(ctx.guild.channels,id=655085980201648168)
+        global message2
         message2 = await channel111.send(embed=emb2)
         channel333=discord.utils.get(ctx.guild.channels,id=655085980201648168)
+        global message3
         message3 = await channel333.send(embed=emb3)
         await message1.add_reaction(emoji1)
         await message1.add_reaction(emoji2)
         await message1.add_reaction(emoji3)
         await message2.add_reaction(emoji4)
         await message3.add_reaction(emoji5)
-@client.command()
-@commands.has_permissions(administrator=True)
-async def лс(ctx,member: discord.Member):
-    await ctx.channel.purge(limit=1)
-    try:
-        messages = await member.dm_channel.history().flatten()
-        if len(messages)!=0:
-            async for message in member.dm_channel.history():
-                if not message.author.bot:
-                    await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
-    except AttributeError:
-        await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
-        await member.create_dm()
-@client.command()
-async def ковид(ctx, country):
-    await ctx.channel.purge(limit=1)
-    for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
-        if item['country'] == country:
-            embed = discord.Embed(title=f'COVID-19 в {country}',colour = discord.Color.orange())
-            embed.add_field(name='Выздоровело:',          value=f'{item["recovered"]} человек')
-            embed.add_field(name='Заболело:',          value=f'{item["cases"]} человек')
-            embed.add_field(name='Летальных исходов:',              value=f'{item["deaths"]} человек')
-            embed.add_field(name='Проведено тестов:',     value=f'{item["tests"]} на человек')
-            embed.set_thumbnail(url=item["countryInfo"]['flag'])
-            await ctx.send(embed=embed)
+@client.event
+async def on_reaction_add(reaction,user):
+    if reaction.message.id == message1.id and not user.bot and reaction.emoji in ['🐍','🤔','🤠']:
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES[emoji])
+        await user.add_roles(role)
+    if reaction.message.id == message2.id and not user.bot and reaction.emoji=='👍':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES2[emoji])
+        await user.add_roles(role)
+    if reaction.message.id == message3.id and not user.bot and reaction.emoji=='📰':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES3[emoji])
+        await user.add_roles(role)
+@client.event
+async def on_reaction_remove(reaction,user):
+    if reaction.message.id == message1.id and not user.bot and reaction.emoji in ['🐍','🤔','🤠']:
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES[emoji])
+        await user.remove_roles(role)        
+    if reaction.message.id == message2.id and not user.bot and reaction.emoji=='👍':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES2[emoji])
+        await user.remove_roles(role)
+    if reaction.message.id == message3.id and not user.bot and reaction.emoji=='📰':
+        emoji = str(reaction.emoji)
+        role = discord.utils.get(reaction.message.guild.roles, id=ROLES3[emoji])
+        await user.remove_roles(role)
 
 #--------------------------------DJ(обрезанный)--------------------------------
 
+musics={}
+@client.command()
+@commands.has_role(655078028975669248)
+async def стоп(ctx):
+    await ctx.channel.purge(limit=1)
+    ctx.guild.voice_client.stop()
+    emb = discord.Embed(title="🔇 **Бот остановил музыку!**",colour= discord.Color.red()) 
+    await ctx.channel.send(embed=emb)
 @client.command()
 @commands.has_role(655078028975669248)
 async def пауза(ctx):
@@ -3612,126 +3924,187 @@ async def продолжить(ctx):
     await ctx.channel.send(embed=emb)
 @client.command()
 @commands.has_role(655078028975669248)
-async def подсоединить(ctx):
+async def скип(ctx):
     await ctx.channel.purge(limit=1)
-    channel = ctx.message.author.voice.channel
-    emb0 = discord.Embed(title= "❌ **Ошибка подключения бота!**",colour=discord.Color.red())
-    emb1 = discord.Embed(title= "✅ **Бот подключён!**",colour=discord.Color.green())
-    if ctx.guild.voice_client!=None:
-        try:
-            await ctx.guild.voice_client.move_to(channel)
-        except:
-            await ctx.send(embed=emb0)
+    emb = discord.Embed(title= f"✅ **Скипаю**",colour=discord.Color.green())
+    if len(musics[ctx.guild.id])>1:
+        ctx.guild.voice_client.stop()
+        if os.path.isfile(str(musics[ctx.guild.id][0])):
+            if ctx.guild.id in list(musics.keys()):
+                os.remove(str(musics[ctx.guild.id][0]))
+                musics[ctx.guild.id].pop(0)
+                await ctx.send(embed=emb)
+                ctx.guild.voice_client.play(discord.FFmpegPCMAudio(str(musics[ctx.guild.id][0])), after = lambda e: cleaner(ctx))
+                ctx.guild.voice_client.source=discord.PCMVolumeTransformer(ctx.guild.voice_client.source,volume=0.5)
     else:
-        await channel.connect(timeout=120.0)
-        await ctx.send(embed=emb1)
+        ctx.guild.voice_client.stop()
+        os.remove(str(musics[ctx.guild.id][0]))
+        musics[ctx.guild.id].pop(0)
+        await ctx.send(embed=emb)
 @client.command()
 @commands.has_role(655078028975669248)
-async def отключить(ctx):
+async def disconnect(ctx):
     await ctx.channel.purge(limit=1)
     emb = discord.Embed(title= "🔕 **Бот отключен!**",colour=discord.Color.red())
     if ctx.guild.voice_client!=None:
             await ctx.guild.voice_client.disconnect()
             await ctx.send(embed=emb)
+            if ctx.guild.id in list(musics.keys()):
+                musics[ctx.guild.id]=[]
 @client.command()
 @commands.has_role(655078028975669248)
-async def плей(ctx, url: str):
+async def join(ctx):
     await ctx.channel.purge(limit=1)
-    try:
-        for file in os.listdir('./'):
-            if file.endswith('.mp3'):
-                if os.path.isfile(f'song.mp3'):
-                    os.remove(f'song.mp3')
-    except PermissionError:
-        pass
-    ydl_opts = {
-        'format' : 'bestaudio/best',
-        'postprocessors' : [{
-            'key' : 'FFmpegExtractAudio',
-            'preferredcodec' : 'mp3',
-            'preferredquality' : '192'
-        }],
-        'max_filesize' : 72351744
-    }
-    with youtube_dl.YoutubeDL(ydl_opts) as ydl:
-        emb= discord.Embed(title="👀 **Бот ищет это видео!**")
-        await ctx.send(embed=emb)
-        ydl.download([url])
+    channel = ctx.message.author.voice.channel
+    emb0 = discord.Embed(title= "❌ **Ошибка подключения бота!**",colour=discord.Color.red())
+    emb1 = discord.Embed(title= f"✅ **Бот подключён к {ctx.message.author.voice.channel}!**",colour=discord.Color.green())
+    emb2 = discord.Embed(title= f"✅ **Бот перемещён в {ctx.message.author.voice.channel}!**",colour=discord.Color.green())
+    if ctx.guild.voice_client!=None:
+        try:
+            await ctx.guild.voice_client.move_to(channel)
+            await ctx.send(embed=emb2)
+        except:
+            await ctx.send(embed=emb0)
+    else:
+        await channel.connect(timeout=120.0)
+        await ctx.send(embed=emb1)
+def cleaner(ctx):
+    if ctx.guild.voice_client.is_playing()==False:
+        if os.path.isfile(str(musics[ctx.guild.id][0])):
+            if ctx.guild.id in list(musics.keys()):
+                os.remove(str(musics[ctx.guild.id][0]))
+                musics[ctx.guild.id].pop(0)
+                if len(musics[ctx.guild.id])>0:
+                    ctx.guild.voice_client.play(discord.FFmpegPCMAudio(str(musics[ctx.guild.id][0])), after = lambda e: cleaner(ctx))
+                    ctx.guild.voice_client.source=discord.PCMVolumeTransformer(ctx.guild.voice_client.source,volume=0.5)
+async def adder(ctx):
     for file in os.listdir('./'):
         if file.endswith('.mp3'):
             name = file
-            os.rename(file,'song.mp3')
-    try:
-        ctx.guild.voice_client.play(discord.FFmpegPCMAudio('song.mp3'), after = lambda e: print('[LOGDJ]Музыка закончила проигрывание'))
-        ctx.guild.voice_client.source=discord.PCMVolumeTransformer(ctx.guild.voice_client.source,volume=0.5)
-    except discord.ClientException:
-        pass
-    except StopIteration:
-        pass
-    song_name = name.rsplit('-', 2)
-    emb0 = discord.Embed(title=f"📣 **Бот проигрывает {song_name[0]}!**")
+            if ctx.guild.id in list(musics.keys()):
+                if name not in musics[ctx.guild.id]:
+                    musics[ctx.guild.id].append(name)
+                    emb= discord.Embed(title=f":cd: **Бот добавил в очередь {name}!**")
+                    await ctx.send(embed=emb)
+            else:
+                musics[ctx.guild.id] = []
+                if name not in musics[ctx.guild.id]:
+                    musics[ctx.guild.id].append(name)
+                    emb= discord.Embed(title=f":cd: **Бот добавил в очередь {name}!**")
+                    await ctx.send(embed=emb)
+@client.command()
+@commands.has_role(655078028975669248)
+async def плей(ctx, *, search: str):
+    await ctx.channel.purge(limit=1)
+    results228 = re.findall('http://www.youtube.com/watch?v=',search)
+    if len(results228)>0:
+        ydl_opts = {
+            'format' : 'bestaudio/best',
+            'noplaylist' : 'True',
+            'postprocessors' : [{
+                'key' : 'FFmpegExtractAudio',
+                'preferredcodec' : 'mp3',
+                'preferredquality' : '192'
+            }],
+            'max_filesize' : 72351744
+        }
+        with youtube_dl.YoutubeDL(ydl_opts) as ydl:
+            emb= discord.Embed(title="👀 **Бот ищет это видео!**")
+            await ctx.send(embed=emb)
+            ydl.download([search])
+        await adder(ctx)
+        try:
+            if len(musics[ctx.guild.id])>0:
+                ctx.guild.voice_client.play(discord.FFmpegPCMAudio(str(musics[ctx.guild.id][0])), after = lambda e: cleaner(ctx))
+                ctx.guild.voice_client.source=discord.PCMVolumeTransformer(ctx.guild.voice_client.source,volume=0.5)
+        except discord.ClientException:
+            await adder(ctx)
+    else:
+        query_string = urllib.parse.urlencode({
+        'search_query': search
+        })
+        htm_contetnt = urllib.request.urlopen(
+            'http://www.youtube.com/results?' + query_string
+        )
+        search_results = re.findall(f'href="\/watch\?v=(.{11})', htm_contetnt.read().decode())
+        srtf = 'http://www.youtube.com/watch?v=' + search_results[0]
+        ydl_opts = {
+            'format' : 'bestaudio/best',
+            'noplaylist' : 'True',
+            'postprocessors' : [{
+                'key' : 'FFmpegExtractAudio',
+                'preferredcodec' : 'mp3',
+                'preferredquality' : '192'
+            }],
+            'max_filesize' : 72351744
+        }
+        with youtube_dl.YoutubeDL(ydl_opts) as ydl:
+            emb= discord.Embed(title="👀 **Бот ищет это видео!**")
+            await ctx.send(embed=emb)
+            ydl.download([srtf])
+        await adder(ctx)
+        try:
+            if len(musics[ctx.guild.id])>0:
+                ctx.guild.voice_client.play(discord.FFmpegPCMAudio(str(musics[ctx.guild.id][0])), after = lambda e: cleaner(ctx))
+                ctx.guild.voice_client.source=discord.PCMVolumeTransformer(ctx.guild.voice_client.source,volume=0.5)
+        except discord.ClientException:
+            await adder(ctx)
+@client.command()
+@commands.has_role(655078028975669248)
+async def очередь(ctx):
+    await ctx.channel.purge(limit=1)
+    emb = discord.Embed(title= f'**Очередь**',colour=discord.Color.purple(),description=f'{musics[ctx.guild.id]} - ваша текущая очередь')
+    await ctx.send(embed=emb)
+@client.command()
+@commands.has_role(655078028975669248)
+async def удалить(ctx,number=1):
+    await ctx.channel.purge(limit=1)
+    emb0 = discord.Embed(title= f"❌ **{ctx.author.name} невозможно удалить играющую музыку!**",colour=discord.Color.red())
+    emb1 = discord.Embed(title= f"✅ **{ctx.author.name} вы очистили список от 1 элемента!**",colour=discord.Color.green())
+    if number==0 and ctx.guild.voice_client.is_playing()==True:
+        await ctx.send(embed=emb0)
+    else:
+        os.remove(str(musics[ctx.guild.id][number]))
+        musics[ctx.guild.id].pop(number)
+        await ctx.send(embed=emb1)
+@client.command()
+@commands.has_role(655078028975669248)
+async def очистить(ctx):
+    await ctx.channel.purge(limit=1)
+    emb0 = discord.Embed(title= f"❌ **{ctx.author.name} невозможно удалить список, пока играет музыка!**",colour=discord.Color.red())
+    emb1 = discord.Embed(title= f"✅ **{ctx.author.name} вы очистили список от всех элементов!**",colour=discord.Color.green())
+    if ctx.guild.voice_client.is_playing()==False:
+        if ctx.guild.id in list(musics.keys()):
+            musics[ctx.guild.id].clear()
+        for file in os.listdir('./'):
+            if file.endswith('.mp3'):
+                os.remove(str(file))    
+        await ctx.send(embed=emb1)
     await ctx.send(embed=emb0)
-
-#--------------------------------РОЛИ ПО РЕАКЦИИ(обрезанные)--------------------------------
-
-@client.event
-async def on_reaction_add(reaction,user):
-    if reaction.message.id == 711633157874516068 and not user.bot and reaction.emoji in ['🐍','🤔','🤠']:
-        emoji = str(reaction.emoji)
-        role = discord.utils.get(reaction.message.guild.roles, id=ROLES[emoji])
-        await user.add_roles(role)
-    if reaction.message.id == 711633163889410201 and not user.bot and reaction.emoji=='👍':
-        emoji = str(reaction.emoji)
-        role = discord.utils.get(reaction.message.guild.roles, id=ROLES2[emoji])
-        await user.add_roles(role)
-    if reaction.message.id == 711633166519238767 and not user.bot and reaction.emoji=='📰':
-        emoji = str(reaction.emoji)
-        role = discord.utils.get(reaction.message.guild.roles, id=ROLES3[emoji])
-        await user.add_roles(role)
-@client.event
-async def on_reaction_remove(reaction,user):
-    if reaction.message.id == 711633157874516068 and not user.bot and reaction.emoji in ['🐍','🤔','🤠']:
-        emoji = str(reaction.emoji)
-        role = discord.utils.get(reaction.message.guild.roles, id=ROLES[emoji])
-        await user.remove_roles(role)        
-    if reaction.message.id == 711633163889410201 and not user.bot and reaction.emoji=='👍':
-        emoji = str(reaction.emoji)
-        role = discord.utils.get(reaction.message.guild.roles, id=ROLES2[emoji])
-        await user.remove_roles(role)
-    if reaction.message.id == 711633166519238767 and not user.bot and reaction.emoji=='📰':
-        emoji = str(reaction.emoji)
-        role = discord.utils.get(reaction.message.guild.roles, id=ROLES3[emoji])
-        await user.remove_roles(role)
 
 #----------------------------------------------------------------ЛОГИ----------------------------------------------------------------
 
 @client.event
 async def on_message_edit(before, after):
-    channel = discord.utils.get(before.guild.channels,id=655071977815408640)
-    if before.author.bot==True:
+    channel = client.get_channel(655071977815408640)
+    if before.author.bot:
         return
-    if before.content is None:
+    if before.content==None:
         return
-    elif after.content is None:
+    elif after.content==None:
         return
     embemb = discord.Embed(colour=discord.Color.blue(),description=
-    f"**{before.author.name} изменил своё сообщение в {before.channel.name}**")
-    embemb.add_field(name="**Канал:**",value=f"{before.channel.mention}")
-    embemb.add_field(name="**До:**",value=f"```{before.content}```")
-    embemb.add_field(name="**После:**",value=f"```{after.content}```")
-    embemb.add_field(name="**Айди:**",value=f"```Юзер: {after.author.id}\nСообщение: {after.id}```")
+    f"**{before.author.name} изменил своё сообщение в {before.channel.name}**\n**Канал:** {before.channel.mention}\n**До:** ```{before.content}```\n**После:** ```{after.content}```\n**Айди:**\n ```Юзер: {after.author.id}\nСообщение: {after.id}```")
     embemb.set_author(name=f"{before.author.name}({before.author.id})",icon_url=before.author.avatar_url)
     embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
     await channel.send(embed=embemb)
 @client.event
 async def on_message_delete(message):
-    channel = discord.utils.get(message.guild.channels,id=655071977815408640)
-    if message.content is None:
+    channel = client.get_channel(655071977815408640)
+    if message.content == None:
         return
     embemb = discord.Embed(colour=discord.Color.red(), description=
-    f"**Удалил сообщение в:** {message.channel.mention}")
-    embemb.add_field(name="**Содержание:**",value=f"```{message.content}```")
-    embemb.add_field(name="**Айди:**",value=f"```**Юзер**: {message.author.id}\nСообщение: {message.id}```")
+    f"**Удалил сообщение в:** {message.channel.mention}\n**Содержание:** ```{message.content}```\n**Айди:**\n```Юзер: {message.author.id}\nСообщение: {message.id}```")
     embemb.set_author(name=f"{message.author.name}({message.author.id})", icon_url=message.author.avatar_url)
     embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
     await channel.send(embed=embemb)
@@ -3739,12 +4112,7 @@ async def on_message_delete(message):
 async def on_member_join(member):
     channel = discord.utils.get(member.guild.channels,id=655071977815408640)
     embemb = discord.Embed(colour=discord.Color.green(), description=
-    f"**{member.mention} вошёл:")
-    embemb.add_field(name="**Имя:**\n",value=f"{member.mention}```({member.id})```")
-    embemb.add_field(name="**Дата захода:**\n",value=f"```{member.joined_at}```")
-    embemb.add_field(name="**Возраст аккаунта:**",value=f"```{(datetime.today()-member.created_at)}```")
-    embemb.add_field(name="**Кол-во людей:**",value=f"{len(member.guild.members)}")
-    embemb.add_field(name="**Айди:**",value=f"```Юзер: {member.id}\n Сервер: {member.guild.id}```")
+    f"**{member.mention} вошёл:**\n**Имя:** {member.mention}```({member.id})```\n**Дата захода:** ```{member.joined_at}```\n**Возраст аккаунта:** ```{(datetime.today()-member.created_at)}```\n**Кол-во людей:** {len(member.guild.members)}\n**Айди:** ```Юзер: {member.id}\n Сервер: {member.guild.id}```")
     embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
     embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
     channel2 = discord.utils.get(member.guild.channels,id=655077252853399592)
@@ -3753,18 +4121,33 @@ async def on_member_join(member):
 @client.event
 async def on_member_remove(member):
     channel = discord.utils.get(member.guild.channels,id=655071977815408640)
-    embemb = discord.Embed(colour=discord.Color.red(), description=
-    f"**{member.name} вышел:")
-    embemb.add_field(name="**Имя:\n**",value=f"**{member.name}({member.id}){member.mention}**")
     listofroles=[]
     for role in member.roles:
         listofroles.append(str(role.name))
-    embemb.add_field(name="**Роли:\n**",value=f"**{listofroles}**")
+    embemb = discord.Embed(colour=discord.Color.red(), description=
+    f"**{member.name} вышел:**\n**Имя:** **{member.name}({member.id}){member.mention}**\n**Роли:** {listofroles}\n**Айди:** ```Юзер: {member.id}```")
     listofroles.clear()
-    embemb.add_field(name="**Айди:**",value=f"```Юзер: {member.id}```")
     embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
     embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
     channel2 = discord.utils.get(member.guild.channels,id=655077252853399592)
     await channel.send(embed=embemb)
     await channel2.send(f"**{member.name} покинул нас!**")
+@client.event
+async def on_member_update(before,after):
+    channel = discord.utils.get(before.guild.channels,id=655071977815408640)
+    beforeroles=[]
+    afterroles=[]
+    for i in before.roles:
+        beforeroles.append(i.name)
+    for i in after.roles:
+        afterroles.append(i.name)
+    if beforeroles!=afterroles:
+        embemb = discord.Embed(colour=discord.Color.red(), description=f'**У {before.name} обновились роли**\n**До:** {beforeroles}\n**После:** {afterroles}')
+        beforeroles.clear()
+        afterroles.clear()
+        embemb.set_author(name=f"{before.name}", icon_url=before.avatar_url)
+        embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+        await channel.send(embed=embemb)
+    beforeroles.clear()
+    afterroles.clear()
 client.run('NjgyNDg0NDY3MjcyOTA4ODA5.Xqkuqw.Ave_PhAsUq9OmOniDKen99B1JPo')
