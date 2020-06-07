@@ -27,7 +27,7 @@ player2 = {}
 promo = {}
 usage_count = []
 def is_me(m):
-    return m.author == client.user
+    return m.author == discord.ext.commands.Context.author
 def something0():
     try:
         with open(filename, mode='r') as f:
@@ -202,6 +202,8 @@ async def settings(ctx,element=str,*,elements=None):
                     json_data[0][ctx.guild.id][0]['custom_roles']='on'
                     json_data[0][ctx.guild.id][1]['Administration']=[]
                     json_data[0][ctx.guild.id][1]['Moderation']=[]
+                    json_data[0][ctx.guild.id][1]['Head-Mod']=[]
+                    json_data[0][ctx.guild.id][1]['DJ']=[]
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
                 await ctx.send(f'{ctx.author.mention} вы успешно включили кастомные роли в {ctx.guild.name}')
                 await ctx.send(f'{ctx.author.mention} а теперь укажите роль и её категорию прописав команду снова')
@@ -269,15 +271,25 @@ async def settings(ctx,element=str,*,elements=None):
         if elements.lower() in ['administration','admin','администрация','админ'] and json_data[0][ctx.guild.id][0]['custom_roles']=='on':
             if element==discord.Role:
                 with open(filename,mode='w') as f:
-                    json_data[0][ctx.guild.id][1]['Administration']=element
+                    json_data[0][ctx.guild.id][1]['Administration'].append(element)
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
         if elements.lower() in ['moderation','moderator','модерация','модер','модератор'] and json_data[0][ctx.guild.id][0]['custom_roles']=='on':
             if element==discord.Role:
                 with open(filename,mode='w') as f:
-                    json_data[0][ctx.guild.id][1]['Moderation']=element
+                    json_data[0][ctx.guild.id][1]['Moderation'].append(element)
+                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+        if elements.lower() in ['dj','диджей','дж'] and json_data[0][ctx.guild.id][0]['custom_roles']=='on':
+            if element==discord.Role:
+                with open(filename,mode='w') as f:
+                    json_data[0][ctx.guild.id][1]['DJ'].append(element)
+                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+        if elements.lower() in ['head-mod','гл.модер','главный модератор','head moderator'] and json_data[0][ctx.guild.id][0]['custom_roles']=='on':
+            if element==discord.Role:
+                with open(filename,mode='w') as f:
+                    json_data[0][ctx.guild.id][1]['Head-Mod'].append(element)
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
         else:
-            await ctx.send(f'{ctx.author.mention} на данный момент доступны ["Moderation","Administration","Off","On"] доп.опции, и ["Value","Prefix","LVL","Economy","Mod-Automod","Giveaway","DJ","Logs","Custom_roles"] основные опции')
+            await ctx.send(f'{ctx.author.mention} на данный момент доступны ["Moderation","Administration","Head-Mod","DJ","Off","On"] доп.опции, и ["Value","Prefix","LVL","Economy","Mod-Automod","Giveaway","DJ","Logs","Custom_roles"] основные опции')
 @client.event
 async def on_guild_join(guild):
     await client.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=f"{len(client.guilds)} серверов | {len(client.users)} людей"))
@@ -449,20 +461,25 @@ async def одиночная_фраза(ctx, *, arg):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 670337141745778688 in ctx.author.roles:
-                if len(guess[ctx.guild.id])<15:
-                    guess[ctx.guild.id].append(arg.lower())
-                    await ctx.send(str(list(guess[ctx.guild.id])) + ' - ваши текущие загадки')
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=670337141745778688)
+                if role in ctx.author.roles:
+                    if len(guess[ctx.guild.id])<15:
+                        guess[ctx.guild.id].append(arg.lower())
+                        await ctx.send(str(list(guess[ctx.guild.id])) + ' - ваши текущие загадки')
+                    else:
+                        await ctx.send('Слишком много загадок!')
                 else:
-                    await ctx.send('Слишком много загадок!')
-            elif '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
-                if len(guess[ctx.guild.id])<15:
-                    guess[ctx.guild.id].append(arg.lower())
-                    await ctx.send(str(list(guess[ctx.guild.id])) + ' - ваши текущие загадки')
-                else:
-                    await ctx.send('Слишком много загадок!')
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
+                if '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
+                    if len(guess[ctx.guild.id])<15:
+                        guess[ctx.guild.id].append(arg.lower())
+                        await ctx.send(str(list(guess[ctx.guild.id])) + ' - ваши текущие загадки')
+                    else:
+                        await ctx.send('Слишком много загадок!')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
@@ -475,22 +492,27 @@ async def много_слов(ctx, *args):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 670337141745778688 in ctx.author.roles:
-                if len(guess[ctx.guild.id])<15 and len(args)+len(guess[ctx.guild.id])<15:
-                    for arg in args:
-                        guess[ctx.guild.id].append(arg.lower())
-                    await ctx.send(str(guess[ctx.guild.id]) + ' - ваши текущие загадки')
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=670337141745778688)
+                if role in ctx.author.roles:
+                    if len(guess[ctx.guild.id])<15 and len(args)+len(guess[ctx.guild.id])<15:
+                        for arg in args:
+                            guess[ctx.guild.id].append(arg.lower())
+                        await ctx.send(str(guess[ctx.guild.id]) + ' - ваши текущие загадки')
+                    else:
+                        await ctx.send('Слишком много загадок!')
                 else:
-                    await ctx.send('Слишком много загадок!')
-            elif '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
-                if len(guess[ctx.guild.id])<15 and len(args)+len(guess[ctx.guild.id])<15:
-                    for arg in args:
-                        guess[ctx.guild.id].append(arg.lower())
-                    await ctx.send(str(guess[ctx.guild.id]) + ' - ваши текущие загадки')
-                else:
-                    await ctx.send('Слишком много загадок!')
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
+                if '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
+                    if len(guess[ctx.guild.id])<15 and len(args)+len(guess[ctx.guild.id])<15:
+                        for arg in args:
+                            guess[ctx.guild.id].append(arg.lower())
+                        await ctx.send(str(guess[ctx.guild.id]) + ' - ваши текущие загадки')
+                    else:
+                        await ctx.send('Слишком много загадок!')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
@@ -503,16 +525,21 @@ async def очистить_загадки(ctx):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 670337141745778688 in ctx.author.roles:
-                for i in guess[ctx.guild.id]:
-                   guess[ctx.guild.id].remove(i)
-                await ctx.send('Список успешно стёрт')
-            elif '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
-                for i in guess[ctx.guild.id]:
-                    guess[ctx.guild.id].remove(i)
-                await ctx.send('Список успешно стёрт')
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=670337141745778688)
+                if role in ctx.author.roles:
+                    for i in guess[ctx.guild.id]:
+                        guess[ctx.guild.id].remove(i)
+                    await ctx.send('Список успешно стёрт')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
+                if '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
+                    for i in guess[ctx.guild.id]:
+                        guess[ctx.guild.id].remove(i)
+                    await ctx.send('Список успешно стёрт')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
@@ -525,22 +552,27 @@ async def очистить_много_слов(ctx, *args):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 670337141745778688 in ctx.author.roles:
-                for arg in args:
-                    if arg.lower() in guess[ctx.guild.id]:
-                        guess[ctx.guild.id].remove(arg.lower())
-                        await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
-                    else:
-                        await ctx.send('Данная загадка вне списка')
-            elif '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
-                for arg in args:
-                    if arg.lower() in guess[ctx.guild.id]:
-                        guess[ctx.guild.id].remove(arg.lower())
-                        await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
-                    else:
-                        await ctx.send('Данная загадка вне списка')
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=670337141745778688)
+                if role in ctx.author.roles:
+                    for arg in args:
+                        if arg.lower() in guess[ctx.guild.id]:
+                            guess[ctx.guild.id].remove(arg.lower())
+                            await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
+                        else:
+                            await ctx.send('Данная загадка вне списка')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
+                if '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
+                    for arg in args:
+                        if arg.lower() in guess[ctx.guild.id]:
+                            guess[ctx.guild.id].remove(arg.lower())
+                            await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
+                        else:
+                            await ctx.send('Данная загадка вне списка')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
@@ -553,20 +585,25 @@ async def очистить_фразу(ctx, *, arg):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 670337141745778688 in ctx.author.roles:
-                if arg.lower() in guess[ctx.guild.id]:
-                    guess[ctx.guild.id].remove(arg.lower())
-                    await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=670337141745778688)
+                if role in ctx.author.roles:
+                    if arg.lower() in guess[ctx.guild.id]:
+                        guess[ctx.guild.id].remove(arg.lower())
+                        await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
+                    else:
+                        await ctx.send('Данная загадка вне списка')
                 else:
-                    await ctx.send('Данная загадка вне списка')
-            elif '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
-                if arg.lower() in guess[ctx.guild.id]:
-                    guess[ctx.guild.id].remove(arg.lower())
-                    await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
-                else:
-                    await ctx.send('Данная загадка вне списка')
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
+                if '🤔Ведущий "Угадай-ка"' in ctx.author.roles:
+                    if arg.lower() in guess[ctx.guild.id]:
+                        guess[ctx.guild.id].remove(arg.lower())
+                        await ctx.send('Вы успешно удалили {}'.format(arg.lower()))
+                    else:
+                        await ctx.send('Данная загадка вне списка')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 🤔Ведущий "Угадай-ка"')
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
@@ -579,54 +616,59 @@ async def начать(ctx):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 686912849041424385 in ctx.author.roles:
-                emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
-                emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
-                message0 = await ctx.send(embed = emb)
-                await message0.add_reaction('✅')
-                @client.event
-                async def on_reaction_add(reaction,user):
-                    if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot:
-                        if random.randint(1,2)==1 and player1[ctx.guild.id]=='':
-                            player1[ctx.guild.id]=str(user.name)
-                            await reaction.message.channel.send(f'**{user.name} - играющий за крестик!**')
-                        elif random.randint(1,2)==2 and player2[ctx.guild.id]=='':
-                            player2[ctx.guild.id]=str(user.name)
-                            await reaction.message.channel.send(f'**{user.name} - играющий за нолик!**')
-                @client.event
-                async def on_reaction_remove(reaction,user):
-                    if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot: 
-                        if str(user.name)==player1[ctx.guild.id]:
-                            await reaction.message.channel.send(f'**{user.name} - играющий за крестик удалён!**')
-                            player1[ctx.guild.id]=''
-                        if str(user.name)==player2[ctx.guild.id]:
-                            await reaction.message.channel.send(f'**{user.name} - играющий за нолик удалён!**')
-                            player2[ctx.guild.id]=''
-            elif '👱🏿Ведущий "Крестики-нолики"' in ctx.author.roles:
-                emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
-                emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
-                message0 = await ctx.send(embed = emb)
-                await message0.add_reaction('✅')
-                @client.event
-                async def on_reaction_add(reaction,user):
-                    if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot:
-                        if random.randint(1,2)==1 and player1[ctx.guild.id]=='':
-                            player1[ctx.guild.id]=str(user.name)
-                            await reaction.message.channel.send(f'**{user.name} - играющий за крестик!**')
-                        elif random.randint(1,2)==2 and player2[ctx.guild.id]=='':
-                            player2[ctx.guild.id]=str(user.name)
-                            await reaction.message.channel.send(f'**{user.name} - играющий за нолик!**')
-                @client.event
-                async def on_reaction_remove(reaction,user):
-                    if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot: 
-                        if str(user.name)==player1[ctx.guild.id]:
-                            await reaction.message.channel.send(f'**{user.name} - играющий за крестик удалён!**')
-                            player1[ctx.guild.id]=''
-                        if str(user.name)==player2[ctx.guild.id]:
-                            await reaction.message.channel.send(f'**{user.name} - играющий за нолик удалён!**')
-                            player2[ctx.guild.id]=''
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=686912849041424385)
+                if role in ctx.author.roles:
+                    emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
+                    emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
+                    message0 = await ctx.send(embed = emb)
+                    await message0.add_reaction('✅')
+                    @client.event
+                    async def on_reaction_add(reaction,user):
+                        if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot:
+                            if random.randint(1,2)==1 and player1[ctx.guild.id]=='':
+                                player1[ctx.guild.id]=str(user.name)
+                                await reaction.message.channel.send(f'**{user.name} - играющий за крестик!**')
+                            elif random.randint(1,2)==2 and player2[ctx.guild.id]=='':
+                                player2[ctx.guild.id]=str(user.name)
+                                await reaction.message.channel.send(f'**{user.name} - играющий за нолик!**')
+                    @client.event
+                    async def on_reaction_remove(reaction,user):
+                        if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot: 
+                            if str(user.name)==player1[ctx.guild.id]:
+                                await reaction.message.channel.send(f'**{user.name} - играющий за крестик удалён!**')
+                                player1[ctx.guild.id]=''
+                            if str(user.name)==player2[ctx.guild.id]:
+                                await reaction.message.channel.send(f'**{user.name} - играющий за нолик удалён!**')
+                                player2[ctx.guild.id]=''
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 👱🏿Ведущий "Крестики-нолики"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 👱🏿Ведущий "Крестики-нолики"')  
+                if '👱🏿Ведущий "Крестики-нолики"' in ctx.author.roles:
+                    emb = discord.Embed(title='Крестики-нолики', colour=discord.Color.blue())
+                    emb.add_field(name='Набор игроков (до 2)', value='Сыграем? Кликните эмоцию ниже, чтобы вступить в игру. ✅')
+                    message0 = await ctx.send(embed = emb)
+                    await message0.add_reaction('✅')
+                    @client.event
+                    async def on_reaction_add(reaction,user):
+                        if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot:
+                            if random.randint(1,2)==1 and player1[ctx.guild.id]=='':
+                                player1[ctx.guild.id]=str(user.name)
+                                await reaction.message.channel.send(f'**{user.name} - играющий за крестик!**')
+                            elif random.randint(1,2)==2 and player2[ctx.guild.id]=='':
+                                player2[ctx.guild.id]=str(user.name)
+                                await reaction.message.channel.send(f'**{user.name} - играющий за нолик!**')
+                    @client.event
+                    async def on_reaction_remove(reaction,user):
+                        if reaction.message.id==message0.id and reaction.emoji=='✅' and not user.bot: 
+                            if str(user.name)==player1[ctx.guild.id]:
+                                await reaction.message.channel.send(f'**{user.name} - играющий за крестик удалён!**')
+                                player1[ctx.guild.id]=''
+                            if str(user.name)==player2[ctx.guild.id]:
+                                await reaction.message.channel.send(f'**{user.name} - играющий за нолик удалён!**')
+                                player2[ctx.guild.id]=''
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 👱🏿Ведущий "Крестики-нолики"')  
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.command()
@@ -718,42 +760,47 @@ async def завершить(ctx):
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
         if json_data[0][ctx.guild.id][0]['games']=='on':
-            if ctx.guild.id==655019462080069642 and 686912849041424385 in ctx.author.roles:
-                if player1[ctx.guild.id]!='' and player2[ctx.guild.id]!='':
-                    player1[ctx.guild.id]=''
-                    player2[ctx.guild.id]=''
-                    await ctx.send(' **✅ Играюшие очищены!**')
-                    TheBoard[ctx.guild.id]['topL'] = ' '
-                    TheBoard[ctx.guild.id]['topM'] = ' '
-                    TheBoard[ctx.guild.id]['topR'] = ' '
-                    TheBoard[ctx.guild.id]['midL'] = ' '
-                    TheBoard[ctx.guild.id]['midM'] = ' '
-                    TheBoard[ctx.guild.id]['midR'] = ' '
-                    TheBoard[ctx.guild.id]['lowL'] = ' '
-                    TheBoard[ctx.guild.id]['lowM'] = ' '
-                    TheBoard[ctx.guild.id]['lowR'] = ' '
-                    await ctx.send(' **✅ Ячейки очищены!**')
+            if ctx.guild.id==655019462080069642:
+                role=discord.utils.get(ctx.guild.roles,id=686912849041424385)
+                if role in ctx.author.roles:
+                    if player1[ctx.guild.id]!='' and player2[ctx.guild.id]!='':
+                        player1[ctx.guild.id]=''
+                        player2[ctx.guild.id]=''
+                        await ctx.send(' **✅ Играюшие очищены!**')
+                        TheBoard[ctx.guild.id]['topL'] = ' '
+                        TheBoard[ctx.guild.id]['topM'] = ' '
+                        TheBoard[ctx.guild.id]['topR'] = ' '
+                        TheBoard[ctx.guild.id]['midL'] = ' '
+                        TheBoard[ctx.guild.id]['midM'] = ' '
+                        TheBoard[ctx.guild.id]['midR'] = ' '
+                        TheBoard[ctx.guild.id]['lowL'] = ' '
+                        TheBoard[ctx.guild.id]['lowM'] = ' '
+                        TheBoard[ctx.guild.id]['lowR'] = ' '
+                        await ctx.send(' **✅ Ячейки очищены!**')
+                    else:
+                        await ctx.send('**❌ Слишком мало игроков для стирания списка!**')
                 else:
-                    await ctx.send('**❌ Слишком мало игроков для стирания списка!**')
-            elif '👱🏿Ведущий "Крестики-нолики"' in ctx.author.roles:
-                if player1[ctx.guild.id]!='' and player2[ctx.guild.id]!='':
-                    player1[ctx.guild.id]=''
-                    player2[ctx.guild.id]=''
-                    await ctx.send(' **✅ Играюшие очищены!**')
-                    TheBoard[ctx.guild.id]['topL'] = ' '
-                    TheBoard[ctx.guild.id]['topM'] = ' '
-                    TheBoard[ctx.guild.id]['topR'] = ' '
-                    TheBoard[ctx.guild.id]['midL'] = ' '
-                    TheBoard[ctx.guild.id]['midM'] = ' '
-                    TheBoard[ctx.guild.id]['midR'] = ' '
-                    TheBoard[ctx.guild.id]['lowL'] = ' '
-                    TheBoard[ctx.guild.id]['lowM'] = ' '
-                    TheBoard[ctx.guild.id]['lowR'] = ' '
-                    await ctx.send(' **✅ Ячейки очищены!**')
-                else:
-                    await ctx.send('**❌ Слишком мало игроков для стирания списка!**')
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 👱🏿Ведущий "Крестики-нолики"')
             else:
-                await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 👱🏿Ведущий "Крестики-нолики"')  
+                if '👱🏿Ведущий "Крестики-нолики"' in ctx.author.roles:
+                    if player1[ctx.guild.id]!='' and player2[ctx.guild.id]!='':
+                        player1[ctx.guild.id]=''
+                        player2[ctx.guild.id]=''
+                        await ctx.send(' **✅ Играюшие очищены!**')
+                        TheBoard[ctx.guild.id]['topL'] = ' '
+                        TheBoard[ctx.guild.id]['topM'] = ' '
+                        TheBoard[ctx.guild.id]['topR'] = ' '
+                        TheBoard[ctx.guild.id]['midL'] = ' '
+                        TheBoard[ctx.guild.id]['midM'] = ' '
+                        TheBoard[ctx.guild.id]['midR'] = ' '
+                        TheBoard[ctx.guild.id]['lowL'] = ' '
+                        TheBoard[ctx.guild.id]['lowM'] = ' '
+                        TheBoard[ctx.guild.id]['lowR'] = ' '
+                        await ctx.send(' **✅ Ячейки очищены!**')
+                    else:
+                        await ctx.send('**❌ Слишком мало игроков для стирания списка!**')
+                else:
+                    await ctx.send(f'{ctx.author.mention} недостаточно прав, вам необходимо иметь роль 👱🏿Ведущий "Крестики-нолики"')  
         else:
             await ctx.send(f'{ctx.author.mention} {ctx.guild.name} не включил игры в настройке!')
 @client.event
@@ -3880,16 +3927,16 @@ async def рерол(ctx,winners_count=int()):
     @client.event
     async def on_message(message):
         await client.process_commands(message)
-        author=message.author
+        author2=message.author
         msg = message.content.lower()
-        if msg=='да' or msg=='yes':
+        if msg in ['да','yes'] and author2==ctx.author:
             role =discord.utils.get(message.guild.roles,id=702847035153317918)
             if role in author.roles:
                 участники.clear()
 """
 #--------------------------------MOD COMMANDS--------------------------------
 
-@client.command(aliases=['м'])
+@client.command(aliases=['м','mute','m'])
 async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
     author = ctx.author
     with open(filename,mode='r') as f:
@@ -4159,7 +4206,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                 elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
                     if discord.Permissions(manage_roles=True) in ctx.author.guild_permissions:
                         if timename in ['inf','навсегда','беск']:
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4181,7 +4228,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4214,7 +4261,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4247,7 +4294,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4280,7 +4327,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4314,7 +4361,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4348,7 +4395,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4380,7 +4427,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                             time1=''
                             for i in results11:
                                 time1+=i
-                            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                            role = discord.utils.get(ctx.guild.roles, name='Muted')
                             if role not in member.roles:
                                 if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                     await member.add_roles(role)
@@ -4418,7 +4465,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                     for role in json_data[0][ctx.guild.id][1]['Moderation']:
                         if role in ctx.author.roles:
                             if timename in ['inf','навсегда','беск']:
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4440,7 +4487,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4473,7 +4520,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4506,7 +4553,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4539,7 +4586,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4573,7 +4620,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4607,7 +4654,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4639,7 +4686,7 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
                                 time1=''
                                 for i in results11:
                                     time1+=i
-                                role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+                                role = discord.utils.get(ctx.guild.roles, name='Muted')
                                 if role not in member.roles:
                                     if member.id not in json_data[0][ctx.guild.id][1]['muted']:
                                         await member.add_roles(role)
@@ -4677,154 +4724,466 @@ async def мут(ctx,member: discord.Member,timename=None,*,reason=None):
               await ctx.send(f'**❌ {author.mention} вы не можете замутить не указав времени.**')        
     else:
         await ctx.send(f'**❌ {author.mention} вы не можете замутить без причины.**')              
-@client.command()
-@commands.has_role(655752102148177941)
+@client.command(aliases=['unmute'])
 async def анмут(ctx,member:discord.Member):
     await ctx.channel.purge(limit=1,check=is_me)
     author = ctx.author
     with open(filename,mode='w') as f:
         json_data = json.load(f)
-    role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
     if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
-        if role in member.roles:
-            await member.remove_roles(role)
-            json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
-            await member.send(f'**✅ {member.name} вас размутил(-а) {author.name}**')
-            await ctx.send(f'**✅ {author.name} вы размутили {member.name}**')
-        else:
-            if member.id in json_data[0][ctx.guild.id][1]['muted']:
-                json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
-            await ctx.send(f'**❌ {author.name} у {member.name} нету роли Muted**')
+        if ctx.guild.id==655019462080069642:
+            role = discord.utils.get(ctx.guild.roles, id=655356144965124096)
+            role2 = discord.utils.get(ctx.guild.roles,id=655752102148177941)
+            if role2 in author.roles:
+                if role in member.roles:
+                    await member.remove_roles(role)
+                    with open(filename,mode='w') as f:
+                        if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                            json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await member.send(f'**✅ {member.name} вас размутил(-а) {author.name}**')
+                    await ctx.send(f'**✅ {author.name} вы размутили {member.name}**')
+                else:
+                    if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                        with open(filename,mode='w') as f:
+                            if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                                json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await ctx.send(f'**❌ {author.name} у {member.name} нету роли Muted**')
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(manage_roles=True) in ctx.author.guild_permissions:
+                role = discord.utils.get(ctx.guild.roles, name='Muted')
+                if role in member.roles:
+                    await member.remove_roles(role)
+                    with open(filename,mode='w') as f:
+                        if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                            json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await member.send(f'**✅ {member.name} вас размутил(-а) {author.name}**')
+                    await ctx.send(f'**✅ {author.name} вы размутили {member.name}**')
+                else:
+                    if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                        with open(filename,mode='w') as f:
+                            if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                                json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await ctx.send(f'**❌ {author.name} у {member.name} нету роли Muted**')
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Moderation'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Moderation']:
+                if role in ctx.author.roles:
+                    role = discord.utils.get(ctx.guild.roles, name='Muted')
+                    if role in member.roles:
+                        await member.remove_roles(role)
+                        with open(filename,mode='w') as f:
+                            if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                                json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        await member.send(f'**✅ {member.name} вас размутил(-а) {author.name}**')
+                        await ctx.send(f'**✅ {author.name} вы размутили {member.name}**')
+                    else:
+                        if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                            with open(filename,mode='w') as f:
+                                if member.id in json_data[0][ctx.guild.id][1]['muted']:
+                                    json_data[0][ctx.guild.id][1]['muted'].remove(member.id)
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        await ctx.send(f'**❌ {author.name} у {member.name} нету роли Muted**')
     else:
         await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')    
-@client.command()
-@commands.has_role(655752102148177941)
+@client.command(aliases=['под'])
 async def подозрение(ctx,member:discord.Member,*,reason=None):
     await ctx.channel.purge(limit=1,check=is_me)
     author = ctx.author
-    role = discord.utils.get(ctx.guild.roles, id=689169082100220046)
-    if role not in member.roles:
-        if reason!=None:
-            await member.add_roles(role)
-            await member.send(f'**🚩 {member.name} вас добавил(-а) в подозреваемые {author.name} по причине {reason}!**')
-            await ctx.send(f'**✅ {author.name} вы добавил(-а) в подозреваемые {member.name} по причине {reason}!**')
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if ctx.guild.id==655019462080069642:
+        if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+            role = discord.utils.get(ctx.guild.roles, id=689169082100220046)
+            role2 = discord.utils.get(ctx.guild.roles, id=655752102148177941)
+            if role2 in ctx.author.roles:
+                if role not in member.roles:
+                    if reason!=None:
+                        await member.add_roles(role)
+                        await member.send(f'**🚩 {member.name} вас добавил(-а) в подозреваемые {author.name} по причине {reason}!**')
+                        await ctx.send(f'**✅ {author.name} вы добавил(-а) в подозреваемые {member.name} по причине {reason}!**')
+                    else:
+                        await member.add_roles(role)
+                        await member.send(f'**🚩 {member.name} вас добавил в подозреваемые {author.name} без причины!**')
+                        await ctx.send(f'✅ {author.name} вы добавили в подозреваемые {member.name} без причины!**')
+                else:
+                    await ctx.send(f'**❌ {author.name}, {member.name} уже есть в подозреваемых!')
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
         else:
-            await member.add_roles(role)
-            await member.send(f'**🚩 {member.name} вас добавил в подозреваемые {author.name} без причины!**')
-            await ctx.send(f'✅ {author.name} вы добавили в подозреваемые {member.name} без причины!**')
-    else:
-        await ctx.send(f'**❌ {author.name}, {member.name} уже есть в подозреваемых!')
-@client.command(aliases=['в'])
-@commands.has_role(655752102148177941)
+            await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
+@client.command(aliases=['в','warn','w'])
 async def варн(ctx,member:discord.Member,*,reason=None):
     await ctx.channel.purge(limit=1,check=is_me)
     author = ctx.author
-    if reason!=None:
-        emb0 = discord.Embed(colour=discord.Color.red(),description=
-        f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Предупреждение\n**Причина:** {reason}')
-    emb0.set_author(name=author.name,icon_url=author.avatar_url)
-    await member.send(embed=emb0)
-    await ctx.send(embed=emb0)
-@client.command()
-@commands.has_role(703974710832267284)
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role=discord.utils.get(ctx.guild.roles,id=655752102148177941)
+            if role in ctx.author.roles:
+                if reason!=None:
+                    emb0 = discord.Embed(colour=discord.Color.red(),description=
+                    f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Предупреждение\n**Причина:** {reason}')
+                    emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                    await member.send(embed=emb0)
+                    await ctx.send(embed=emb0)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(manage_roles=True) in ctx.author.guild_permissions:
+                if role in ctx.author.roles:
+                    if reason!=None:
+                        emb0 = discord.Embed(colour=discord.Color.red(),description=
+                        f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Предупреждение\n**Причина:** {reason}')
+                        emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                        await member.send(embed=emb0)
+                        await ctx.send(embed=emb0)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')   
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Moderation'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Moderation']:
+                if role in ctx.author.roles:
+                    if reason!=None:
+                        emb0 = discord.Embed(colour=discord.Color.red(),description=
+                        f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Предупреждение\n**Причина:** {reason}')
+                        emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                        await member.send(embed=emb0)
+                        await ctx.send(embed=emb0)
+    else:
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
+@client.command(aliases=['ban'])
 async def бан(ctx,member: discord.Member,*,reason='без причины'):
     author = ctx.author
-    emb0 = discord.Embed(colour=discord.Color.red(),description=
-    f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
-    emb0.set_author(name=author.name,icon_url=author.avatar_url)
-    emb1 = discord.Embed(colour=discord.Color.red(),description=
-    f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
-    emb1.set_author(name=author.name,icon_url=author.avatar_url)
-    await ctx.channel.purge(limit=1,check=is_me)
-    await member.send(embed=emb0)
-    await member.ban(reason=reason,delete_message_days=0)
-    await ctx.send(embed=emb1)
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role = discord.utils.get(ctx.guild.roles,id=703974710832267284)
+            if role in ctx.author.roles:
+                emb0 = discord.Embed(colour=discord.Color.red(),description=
+                f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
+                emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                emb1 = discord.Embed(colour=discord.Color.red(),description=
+                f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
+                emb1.set_author(name=author.name,icon_url=author.avatar_url)
+                await ctx.channel.purge(limit=1,check=is_me)
+                await member.send(embed=emb0)
+                await member.ban(reason=reason,delete_message_days=0)
+                await ctx.send(embed=emb1)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(ban_members=True) in ctx.author.guild_permissions:
+                emb0 = discord.Embed(colour=discord.Color.red(),description=
+                f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
+                emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                emb1 = discord.Embed(colour=discord.Color.red(),description=
+                f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
+                emb1.set_author(name=author.name,icon_url=author.avatar_url)
+                await ctx.channel.purge(limit=1,check=is_me)
+                await member.send(embed=emb0)
+                await member.ban(reason=reason,delete_message_days=0)
+                await ctx.send(embed=emb1)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Head-Mod'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Head-Mod']:
+                if role in ctx.author.roles:
+                    emb0 = discord.Embed(colour=discord.Color.red(),description=
+                    f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
+                    emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                    emb1 = discord.Embed(colour=discord.Color.red(),description=
+                    f'**Сервер:** H✨ppyCommunity\n**Юзер:** {member.name} \n**Действие:** Бан\n**Причина:** {reason}')
+                    emb1.set_author(name=author.name,icon_url=author.avatar_url)
+                    await ctx.channel.purge(limit=1,check=is_me)
+                    await member.send(embed=emb0)
+                    await member.ban(reason=reason,delete_message_days=0)
+                    await ctx.send(embed=emb1)
+    else:
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 @client.command()
-@commands.has_role(703974710832267284)
 async def блок(ctx):
     await ctx.channel.purge(limit=1,check=is_me)
-    role = discord.utils.get(ctx.guild.roles,id=655019462080069642)
-    await ctx.channel.set_permissions(role,send_messages=False,read_messages=False)
-    emb = discord.Embed(title = '🚨**БЛОКИРОВКА**🚨',description =f"Чат закрыт, используйте {PREFIX}анблок, чтобы его открыть.",colour = discord.Colour.red())
-    emb.set_footer(text="Администрация ХК")
-    await ctx.send(embed=emb)
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role2=discord.utils.get(ctx.guild.roles,id=703974710832267284)
+            if role2 in ctx.author.roles:
+                role = discord.utils.get(ctx.guild.roles,name='@everyone')
+                await ctx.channel.set_permissions(role,send_messages=False,read_messages=False)
+                emb = discord.Embed(title = '🚨**БЛОКИРОВКА**🚨',description =f"Чат закрыт, используйте {PREFIX}анблок, чтобы его открыть.",colour = discord.Colour.red())
+                emb.set_footer(text="Администрация ХК")
+                await ctx.send(embed=emb)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(ban_members=True) in ctx.author.guild_permissions:
+                role = discord.utils.get(ctx.guild.roles,name='@everyone')
+                await ctx.channel.set_permissions(role,send_messages=False,read_messages=False)
+                emb = discord.Embed(title = '🚨**БЛОКИРОВКА**🚨',description =f"Чат закрыт, используйте {PREFIX}анблок, чтобы его открыть.",colour = discord.Colour.red())
+                emb.set_footer(text="Администрация ХК")
+                await ctx.send(embed=emb)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Head-Mod'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Head-Mod']:
+                if role in ctx.author.roles:
+                    role = discord.utils.get(ctx.guild.roles,name='@everyone')
+                    await ctx.channel.set_permissions(role,send_messages=False,read_messages=False)
+                    emb = discord.Embed(title = '🚨**БЛОКИРОВКА**🚨',description =f"Чат закрыт, используйте {PREFIX}анблок, чтобы его открыть.",colour = discord.Colour.red())
+                    emb.set_footer(text="Администрация ХК")
+                    await ctx.send(embed=emb)
+    else:
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 @client.command()
-@commands.has_role(703974710832267284)
 async def анблок(ctx):
     await ctx.channel.purge(limit=1,check=is_me)
-    role = discord.utils.get(ctx.guild.roles,id=655019462080069642)
-    await ctx.channel.set_permissions(role,send_messages=None,read_messages=False)
-    emb = discord.Embed(title = '✅**Чат Разблокирован**✅',description = "Чат открыт.",colour = discord.Colour.green())
-    emb.set_footer(text="Администрация ХК")
-    await ctx.send(embed=emb)
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role2=discord.utils.get(ctx.guild.roles,id=703974710832267284)
+            if role2 in ctx.author.roles:
+                role = discord.utils.get(ctx.guild.roles,name='@everyone')
+                await ctx.channel.set_permissions(role,send_messages=None,read_messages=False)
+                emb = discord.Embed(title = '✅**Чат Разблокирован**✅',description = "Чат открыт.",colour = discord.Colour.green())
+                emb.set_footer(text="Администрация ХК")
+                await ctx.send(embed=emb)
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(ban_members=True) in ctx.author.guild_permissions:
+                role = discord.utils.get(ctx.guild.roles,name='@everyone')
+                await ctx.channel.set_permissions(role,send_messages=None,read_messages=False)
+                emb = discord.Embed(title = '✅**Чат Разблокирован**✅',description = "Чат открыт.",colour = discord.Colour.green())
+                emb.set_footer(text="Администрация ХК")
+                await ctx.send(embed=emb)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Head-Mod'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Head-Mod']:
+                if role in ctx.author.roles:
+                    role = discord.utils.get(ctx.guild.roles,name='@everyone')
+                    await ctx.channel.set_permissions(role,send_messages=None,read_messages=False)
+                    emb = discord.Embed(title = '✅**Чат Разблокирован**✅',description = "Чат открыт.",colour = discord.Colour.green())
+                    emb.set_footer(text="Администрация ХК")
+                    await ctx.send(embed=emb)
+    else:
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 @client.command()
-@commands.has_role(655752102148177941)
 async def очисть(ctx,number=5,member: discord.Member=None):
     await ctx.channel.purge(limit=1,check=is_me)
-    if member!=None:
-        if member in ctx.guild.members:
-            def is_him(m):
-                return m.author.id==member.id
-            await ctx.channel.purge(limit=number,check=is_him)
-        else:
-            await ctx.send('**❌ Такого человека нет!**')
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role2=discord.utils.get(ctx.guild.roles,id=655752102148177941)
+            if role2 in ctx.author.roles:
+                if member!=None:
+                    def is_him(m):
+                        return m.author.id==member.id
+                    await ctx.channel.purge(limit=number,check=is_him)
+                else:
+                    await ctx.channel.purge(limit=number)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(manage_roles=True) in ctx.author.guild_permissions:
+                if member!=None:
+                    def is_him(m):
+                        return m.author.id==member.id
+                    await ctx.channel.purge(limit=number,check=is_him)
+                else:
+                    await ctx.channel.purge(limit=number)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Moderation'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Moderation']:
+                if role in ctx.author.roles:
+                    if member!=None:
+                        def is_him(m):
+                            return m.author.id==member.id
+                        await ctx.channel.purge(limit=number,check=is_him)
+                    else:
+                        await ctx.channel.purge(limit=number)
     else:
-        await ctx.channel.purge(limit=number)
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 @client.command()
-@commands.has_role(702847035153317918)
 async def массроль(ctx,what: None,rolee: discord.Role,rolel: discord.Role):
     await ctx.channel.purge(limit=1,check=is_me)
     author = ctx.author
-    if what.lower()=='добавить':
-        if rolee in ctx.guild.roles:
-            if rolel in ctx.guild.roles:
-                for member in ctx.guild.members:
-                    if rolee in member.roles:
-                        await member.add_roles(rolel)
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role2=discord.utils.get(ctx.guild.roles,id=702847035153317918)
+            if role2 in ctx.author.roles:
+                if what.lower() in ['добавить','add']:
+                    for member in ctx.guild.members:
+                        if rolee in member.roles:
+                            await member.add_roles(rolel)
+                    await ctx.send(f'{ctx.author.name} я завершил добавление ролей')
+                elif what.lower() in ['убрать','rm','remove']:
+                    for member in ctx.guild.members:
+                        if rolee in member.roles:
+                            await member.remove_roles(rolel)
+                    await ctx.send(f'{ctx.author.name} я завершил очистку ролей')
+                else:
+                    await ctx.send(f'**❌ {author.mention} вы не ввели один из аргументов (добавить,убрать).**')
             else:
-                await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
-        else:
-            await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
-    elif what.lower()=='убрать':
-        if rolee in ctx.guild.roles:
-            if rolel in ctx.guild.roles:
-                for member in ctx.guild.members:
-                    if rolee in member.roles:
-                        await member.remove_roles(rolel)
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(administrator=True) in ctx.author.guild_permissions:
+                if what.lower() in ['добавить','add']:
+                    for member in ctx.guild.members:
+                        if rolee in member.roles:
+                            await member.add_roles(rolel)
+                    await ctx.send(f'{ctx.author.name} я завершил добавление ролей')
+                elif what.lower() in ['убрать','rm','remove']:
+                    for member in ctx.guild.members:
+                        if rolee in member.roles:
+                            await member.remove_roles(rolel)
+                    await ctx.send(f'{ctx.author.name} я завершил очистку ролей')
             else:
-                await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
-        else:
-            await ctx.send(f'**❌ {author.mention} такой роли на вашем сервере не существует**')
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Administration'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Administration']:
+                if role in ctx.author.roles:
+                    if what.lower() in ['добавить','add']:
+                        for member in ctx.guild.members:
+                            if rolee in member.roles:
+                                await member.add_roles(rolel)
+                        await ctx.send(f'{ctx.author.name} я завершил добавление ролей')
+                    elif what.lower() in ['убрать','rm','remove']:
+                        for member in ctx.guild.members:
+                            if rolee in member.roles:
+                                await member.remove_roles(rolel)
+                        await ctx.send(f'{ctx.author.name} я завершил очистку ролей')
     else:
-        await ctx.send(f'**❌ {author.mention} вы не ввели один из аргументов (добавить,убрать).**')
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 
 #--------------------------------ADMIN COMMANDS--------------------------------
 
 @client.command()
-@commands.has_role(702847035153317918)
-async def новости(ctx, channelid=int(), *, new):
+async def новости(ctx, channel=discord.TextChannel, *, new):
     await ctx.channel.purge(limit=1,check=is_me)
-    channel1=discord.utils.get(client.get_all_channels(), id=channelid)
-    emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description='**' + str(new) + '**')
-    emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
-    emb.set_thumbnail(url=ctx.guild.icon_url)
-    emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
-    await channel1.send('@News')
-    await channel1.send(embed=emb)
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role2=discord.utils.get(ctx.guild.roles,id=702847035153317918)
+            if role2 in ctx.author.roles:
+                role=discord.utils.get(ctx.guid.roles,id=703845094922649661)
+                emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=f'**{new}**')
+                emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
+                await channel.send(content=f'{role.mention}',embed=emb)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(administrator=True) in ctx.author.guild_permissions:
+                role=discord.utils.get(ctx.guid.roles,id=703845094922649661)
+                emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=f'**{new}**')
+                emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
+                emb.set_thumbnail(url=ctx.guild.icon_url)
+                emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
+                await channel.send(content=f'{role.mention}',embed=emb)
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Administration'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Administration']:
+                if role in ctx.author.roles:
+                    role=discord.utils.get(ctx.guid.roles,id=703845094922649661)
+                    emb = discord.Embed(title='**Новости**', colour=discord.Color.red(), description=f'**{new}**')
+                    emb.set_author(name=ctx.guild.name, icon_url=emb.Empty)
+                    emb.set_thumbnail(url=ctx.guild.icon_url)
+                    emb.set_footer(text='Администрация ХК©', icon_url=emb.Empty)
+                    await channel.send(content=f'{role.mention}',embed=emb)
+    else:
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 @client.command()
 @commands.has_permissions(administrator=True)
 async def лс(ctx,member: discord.Member):
     await ctx.channel.purge(limit=1,check=is_me)
-    try:
-        messages = await member.dm_channel.history().flatten()
-        if len(messages)!=0:
-            async for message in member.dm_channel.history():
-                if not message.author.bot:
-                    await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
-        await ctx.send(f'{member.name} ваше лс пустое')
-    except AttributeError:
-        await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
-        await member.create_dm()
+    with open(filename,mode='w') as f:
+        json_data = json.load(f)
+    if json_data[0][ctx.guild.id][0]['mod-automod']=='on':
+        if ctx.guild.id==655019462080069642:
+            role2=discord.utils.get(ctx.guild.roles,id=702847035153317918)
+            if role2 in ctx.author.roles:
+                try:
+                    messages = await member.dm_channel.history().flatten()
+                    if len(messages)!=0:
+                        async for message in member.dm_channel.history():
+                            if not message.author.bot:
+                                await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+                    else:
+                        await ctx.send(f'{member.name} ваше лс пустое')
+                except AttributeError:
+                    await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
+                    await member.create_dm()
+                    messages = await member.dm_channel.history().flatten()
+                    if len(messages)!=0:
+                        async for message in member.dm_channel.history():
+                            if not message.author.bot:
+                                await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+                    else:
+                        await ctx.send(f'{member.name} ваше лс пустое')
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='off':
+            if discord.Permissions(administrator=True) in ctx.author.guild_permissions:
+                try:
+                    messages = await member.dm_channel.history().flatten()
+                    if len(messages)!=0:
+                        async for message in member.dm_channel.history():
+                            if not message.author.bot:
+                                await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+                    else:
+                        await ctx.send(f'{member.name} ваше лс пустое')
+                except AttributeError:
+                    await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
+                    await member.create_dm()
+                    messages = await member.dm_channel.history().flatten()
+                    if len(messages)!=0:
+                        async for message in member.dm_channel.history():
+                            if not message.author.bot:
+                                await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+                    else:
+                        await ctx.send(f'{member.name} ваше лс пустое')
+            else:
+                await ctx.send(f'**❌ {ctx.author.mention} недостаточно прав!**')
+        elif json_data[0][ctx.guild.id][0]['custom_roles']=='on' and len(json_data[0][ctx.guild.id][1]['Administration'])>0:
+            for role in json_data[0][ctx.guild.id][1]['Administration']:
+                if role in ctx.author.roles:
+                    try:
+                        messages = await member.dm_channel.history().flatten()
+                        if len(messages)!=0:
+                            async for message in member.dm_channel.history():
+                                if not message.author.bot:
+                                    await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+                        else:
+                            await ctx.send(f'{member.name} ваше лс пустое')
+                    except AttributeError:
+                        await ctx.send(f'❌**Похоже у {member.mention} нет лс с {client.user.name}\n Произвожу создание...**')
+                        await member.create_dm()
+                        messages = await member.dm_channel.history().flatten()
+                        if len(messages)!=0:
+                            async for message in member.dm_channel.history():
+                                if not message.author.bot:
+                                    await ctx.send(f'```{member.name}: \n{message.content} \n({message.created_at})```')
+                        else:
+                            await ctx.send(f'{member.name} ваше лс пустое')
+    else:
+        await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
 
 #--------------------------------PRIVATE COMMANDS--------------------------------
 
