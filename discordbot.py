@@ -16,7 +16,7 @@ import urllib.parse, urllib.request
 from discord.ext import commands,tasks
 from discord.ext.commands import BucketType
 filename='all_data.json'
-if os.path.exists(r'/root/botcool/all_data.json')==False:
+if os.path.exists(r'root/botcool/all_data.json')==False:
     with open(filename, mode='w') as f:
         mydata=[{}]
         json.dump(mydata,f,indent=2,ensure_ascii=False)
@@ -39,7 +39,7 @@ def something0():
             if guild.id not in json_data[0]:
                 with open(filename, mode='w') as f:
                     json_data[0][guild.id]=[{
-                        'prefix':'!',
+                        'prefix':'=',
                         'premium':'off',
                         'lvl':'off',
                         'economy':'off',
@@ -50,13 +50,13 @@ def something0():
                         'games':'off'},
                         {}]
                     json.dump(json_data,f,indent=2,ensure_ascii=False)
-            if guild.id not in guess and json_data[0][guild.id]['games']=='on':
+            if guild.id not in guess and json_data[0][guild.id][0]['games']=='on':
                 guess[guild.id]=[]
-            if guild.id not in player1 and json_data[0][guild.id]['games']=='on':
+            if guild.id not in player1 and json_data[0][guild.id][0]['games']=='on':
                 player1[guild.id]=''
-            if guild.id not in player2 and json_data[0][guild.id]['games']=='on':
+            if guild.id not in player2 and json_data[0][guild.id][0]['games']=='on':
                 player2[guild.id]=''
-            if guild.id not in TheBoard and json_data[0][guild.id]['games']=='on':
+            if guild.id not in TheBoard and json_data[0][guild.id][0]['games']=='on':
                 TheBoard[guild.id]={
                     'topL':' ', 'topM':' ', 'topR':' ',
                     'midL':' ', 'midM':' ', 'midR':' ',
@@ -66,22 +66,23 @@ async def start1():
     with open(filename, mode='r') as f:
         json_data = json.load(f)
     while True:
-        for user in client.user:
-            if user.guild.id in json_data[0] and json_data[0][user.guild.id][0]['economy']=='on':
-                author_balance = json_data[0][user.guild.id][1]['balance'][user.id]
-                author_business = json_data[0][user.guild.id][1]['business_owners'][user.id]
-                if user.id in json_data[0][user.guild.id][1]['business_owners']:
-                    сумма2=author_balance+random.randint(1,json_data[0][user.guild.id][1]['business'][author_business][1])
-                    if сумма2<=1000000000000:
-                        with open(filename, mode='w') as f:
-                            author_balance=сумма2
-                            json.dump(json_data,f,indent=2,ensure_ascii=False)
-                        await asyncio.sleep(86400)
-                    else:
-                        with open(filename, mode='w') as f:
-                            author_balance=1000000000000
-                            json.dump(json_data,f,indent=2,ensure_ascii=False)
-                        await asyncio.sleep(86400)
+        for guild in client.guilds:
+            for member in guild.members:
+                if member.guild.id in json_data[0] and json_data[0][member.guild.id][0]['economy']=='on':
+                    author_balance = json_data[0][member.guild.id][1]['balance'][member.id]
+                    author_business = json_data[0][member.guild.id][1]['business_owners'][member.id]
+                    if member.id in json_data[0][member.guild.id][1]['business_owners']:
+                        сумма2=author_balance+random.randint(1,json_data[0][member.guild.id][1]['business'][author_business][1])
+                        if сумма2<=1000000000000:
+                            with open(filename, mode='w') as f:
+                                author_balance=сумма2
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            await asyncio.sleep(86400)
+                        else:
+                            with open(filename, mode='w') as f:
+                                author_balance=1000000000000
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            await asyncio.sleep(86400)
 def get_prefix(client, message):
     try:
         with open(filename, mode='r') as f:
@@ -89,9 +90,10 @@ def get_prefix(client, message):
     except json.JSONDecodeError:
         print('!!!!СРОЧНО ПРЕДПРИМИТЕ МЕРЫ, ПО НЕИЗВЕСТНОЙ ПРИЧИНЕ ФАЙЛ С ДАННЫМИ СТЁРСЯ!!!!')
     else:
-        return json_data[0][message.guild.id][0]['prefix']
+        if message.guild.id in json_data[0]:
+            return json_data[0][message.guild.id][0]['prefix']
 PREFIX=get_prefix
-client = commands.Bot(command_prefix=PREFIX)
+client = commands.Bot(command_prefix=get_prefix)
 client.remove_command('help')
 @client.event
 async def on_ready():
@@ -310,7 +312,7 @@ async def on_guild_join(guild):
         if guild.id not in json_data[0]:
             with open(filename, mode='w') as f:
                 json_data[0][guild.id]=[{
-                    'prefix':'!',
+                    'prefix':'=',
                     'premium':'off',
                     'lvl':'off',
                     'economy':'off',
@@ -430,7 +432,7 @@ async def помощь(ctx):
             {PREFIX}плей (youtube_url or search) - Проиграть музыку из ютуба(Лимит - 30 минут)
             {PREFIX}очередь - Просмотреть очередь
             {PREFIX}удалить (number) - Удалить какой-либо объект из очереди
-            {PREFIX}очистить - Очистить весь список
+            {PREFIX}clear_track - Очистить весь список
             **''')
             await message0.edit(content=None,embed=emb)
         if reaction.message.id==message0.id and reaction.emoji=='🔍' and user==ctx.author and not user.bot:
@@ -1672,7 +1674,7 @@ async def shop_remove(ctx,role2=discord.Role):
                         await ctx.send(f'**❌ {ctx.author.mention} такой роли не существует в магазине!**')
     else:
         await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-@client.command(aliases=['s_ed','шоп_адд','изменить_роль','редактировать_шоп'])
+@client.command(aliases=['s_ed','шоп_эд','изменить_роль','редактировать_шоп'])
 async def shop_edit(ctx,role2=discord.Role,price=int()):
     await ctx.channel.purge(limit=1,check=is_me)
     with open(filename,mode='r') as f:
@@ -5755,8 +5757,8 @@ async def удалить(ctx,number=1):
             await ctx.send(f'{ctx.author.mention} установите в настройках кастомные роли для DJ')
     else:
         await ctx.send('**❌ Для начала включите элемент DJ в настройках!**')
-@client.command(aliases=['clear_track'])
-async def очистить(ctx):
+@client.command()
+async def clear_track(ctx):
     await ctx.channel.purge(limit=1,check=is_me)
     with open(filename,mode='w') as f:
         json_data = json.load(f)
@@ -5820,83 +5822,87 @@ async def on_message_edit(before, after):
 async def on_message_delete(message):
     with open(filename,mode='w') as f:
         json_data = json.load(f)
-    if json_data[0][message.guild.id][0]['logs']=='on':
-        if len(json_data[0][message.guild.id][1]['log_channels']['basic-logs'])>0:
-            if message.content == None:
-                return
-            embemb = discord.Embed(colour=discord.Color.red(), description=
-            f"**Удалил сообщение в:** {message.channel.mention}\n**Содержание:** ```{message.content}```\n**Айди:**\n```Юзер: {message.author.id}\nСообщение: {message.id}```")
-            embemb.set_author(name=f"{message.author.name}({message.author.id})", icon_url=message.author.avatar_url)
-            embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
-            for channel in json_data[0][message.guild.id][1]['log_channels']['basic-logs']:
-                await channel.send(embed=embemb)
+    if message.guild.id in json_data[0]:
+        if json_data[0][message.guild.id][0]['logs']=='on':
+            if len(json_data[0][message.guild.id][1]['log_channels']['basic-logs'])>0:
+                if message.content == None:
+                    return
+                embemb = discord.Embed(colour=discord.Color.red(), description=
+                f"**Удалил сообщение в:** {message.channel.mention}\n**Содержание:** ```{message.content}```\n**Айди:**\n```Юзер: {message.author.id}\nСообщение: {message.id}```")
+                embemb.set_author(name=f"{message.author.name}({message.author.id})", icon_url=message.author.avatar_url)
+                embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+                for channel in json_data[0][message.guild.id][1]['log_channels']['basic-logs']:
+                    await channel.send(embed=embemb)
 @client.event
 async def on_member_join(member):
     with open(filename, mode='r') as f:
         json_data = json.load(f)
-    if json_data[0][member.guild.id][0]['mod-automod']=='on' and member.id in json_data[0][member.guild.id][1]['muted']:
-        role =  discord.utils.get(member.guild.roles,name='Muted')
-        await member.add_roles(role)
-    if json_data[0][member.guild.id][0]['economy']=='on' and member.id not in json_data[0][member.guild.id][1]['balance'] and member.id not in json_data[0][member.guild.id][1]['marry'] and member.id not in json_data[0][member.guild.id][1]['business_owners']:
-        with open(filename,mode='w') as f:
-            json_data[0][member.guild.id][1]['balance'][member.id]=0
-            json_data[0][member.guild.id][1]['marry'][member.id]=None
-            json_data[0][member.guild.id][1]['business_owners'][member.id]=None
-            json.dump(json_data,f,indent=2,ensure_ascii=False)
-    if json_data[0][member.guild.id][0]['lvl']=='on' and member.id not in json_data[0][member.guild.id][1]['lvl'] and member.id not in json_data[0][member.guild.id][1]['exp']:
-        with open(filename,mode='w') as f:
-            json_data[0][member.guild.id][1]['lvl'][member.id]=0
-            json_data[0][member.guild.id][1]['exp'][member.id]=0
-            json.dump(json_data,f,indent=2,ensure_ascii=False)
-    if json_data[0][member.guild.id][0]['logs']=='on':
-        if len(json_data[0][member.guild.id][1]['log_channels']['basic-logs'])>0 and len(json_data[0][member.guild.id][1]['log_channels']['hello-goodbye'])>0:
-            embemb = discord.Embed(colour=discord.Color.green(), description=
-            f"**{member.mention} вошёл:**\n**Имя:** {member.mention}```({member.id})```\n**Дата захода:** ```{member.joined_at}```\n**Возраст аккаунта:** ```{(datetime.today()-member.created_at)}```\n**Кол-во людей:** {len(member.guild.members)}\n**Айди:** ```Юзер: {member.id}\n Сервер: {member.guild.id}```")
-            embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
-            embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
-            for channel in json_data[0][member.guild.id][1]['log_channels']['basic-logs']:
-                await channel.send(embed=embemb)
-            for channel2 in json_data[0][member.guild.id][1]['log_channels']['hello-goodbye']:
-                await channel2.send(f"Привет, {member.mention}, добро пожаловать на {member.guild.name}!")
+    if member.guild.id in json_data[0]:
+        if json_data[0][member.guild.id][0]['mod-automod']=='on' and member.id in json_data[0][member.guild.id][1]['muted']:
+            role =  discord.utils.get(member.guild.roles,name='Muted')
+            await member.add_roles(role)
+        if json_data[0][member.guild.id][0]['economy']=='on' and member.id not in json_data[0][member.guild.id][1]['balance'] and member.id not in json_data[0][member.guild.id][1]['marry'] and member.id not in json_data[0][member.guild.id][1]['business_owners']:
+            with open(filename,mode='w') as f:
+                json_data[0][member.guild.id][1]['balance'][member.id]=0
+                json_data[0][member.guild.id][1]['marry'][member.id]=None
+                json_data[0][member.guild.id][1]['business_owners'][member.id]=None
+                json.dump(json_data,f,indent=2,ensure_ascii=False)
+        if json_data[0][member.guild.id][0]['lvl']=='on' and member.id not in json_data[0][member.guild.id][1]['lvl'] and member.id not in json_data[0][member.guild.id][1]['exp']:
+            with open(filename,mode='w') as f:
+                json_data[0][member.guild.id][1]['lvl'][member.id]=0
+                json_data[0][member.guild.id][1]['exp'][member.id]=0
+                json.dump(json_data,f,indent=2,ensure_ascii=False)
+        if json_data[0][member.guild.id][0]['logs']=='on':
+            if len(json_data[0][member.guild.id][1]['log_channels']['basic-logs'])>0 and len(json_data[0][member.guild.id][1]['log_channels']['hello-goodbye'])>0:
+                embemb = discord.Embed(colour=discord.Color.green(), description=
+                f"**{member.mention} вошёл:**\n**Имя:** {member.mention}```({member.id})```\n**Дата захода:** ```{member.joined_at}```\n**Возраст аккаунта:** ```{(datetime.today()-member.created_at)}```\n**Кол-во людей:** {len(member.guild.members)}\n**Айди:** ```Юзер: {member.id}\n Сервер: {member.guild.id}```")
+                embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
+                embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+                for channel in json_data[0][member.guild.id][1]['log_channels']['basic-logs']:
+                    await channel.send(embed=embemb)
+                for channel2 in json_data[0][member.guild.id][1]['log_channels']['hello-goodbye']:
+                    await channel2.send(f"Привет, {member.mention}, добро пожаловать на {member.guild.name}!")
 @client.event
 async def on_member_remove(member):
     with open(filename, mode='r') as f:
         json_data = json.load(f)
-    if json_data[0][member.guild.id][0]['economy']=='on' and member.id in json_data[0][member.guild.id][1]['balance'] and member.id in json_data[0][member.guild.id][1]['marry'] and member.id in json_data[0][member.guild.id][1]['business_owners']:
-        with open(filename,mode='w') as f:
-            json_data[0][member.guild.id][1]['balance'].pop(member.id)
-            json_data[0][member.guild.id][1]['marry'].pop(member.id)
-            json_data[0][member.guild.id][1]['business_owners'].pop(member.id)
-            json.dump(json_data,f,indent=2,ensure_ascii=False)
-    if json_data[0][member.guild.id][0]['lvl']=='on' and member.id in json_data[0][member.guild.id][1]['lvl'] and member.id in json_data[0][member.guild.id][1]['exp']:
-        with open(filename,mode='w') as f:
-            json_data[0][member.guild.id][1]['lvl'].pop(member.id)
-            json_data[0][member.guild.id][1]['exp'].pop(member.id)
-            json.dump(json_data,f,indent=2,ensure_ascii=False)
-    if json_data[0][member.guild.id][0]['logs']=='on':
-        if len(json_data[0][member.guild.id][1]['log_channels']['basic-logs'])>0 and len(json_data[0][member.guild.id][1]['log_channels']['hello-goodbye'])>0:
-            listofroles=[]
-            for role in member.roles:
-                listofroles.append(str(role.name))
-            embemb = discord.Embed(colour=discord.Color.red(), description=
-            f"**{member.name} вышел:**\n**Имя:** **{member.name}({member.id}){member.mention}**\n**Роли:** {listofroles}\n**Айди:** ```Юзер: {member.id}```")
-            listofroles.clear()
-            embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
-            embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
-            for channel in json_data[0][member.guild.id][1]['log_channels']['basic-logs']:
-                await channel.send(embed=embemb)
-            for channel2 in json_data[0][member.guild.id][1]['log_channels']['hello-goodbye']:
-                await channel2.send(f"**{member.name} покинул нас!**")
+    if member.guild.id in json_data[0]:
+        if json_data[0][member.guild.id][0]['economy']=='on' and member.id in json_data[0][member.guild.id][1]['balance'] and member.id in json_data[0][member.guild.id][1]['marry'] and member.id in json_data[0][member.guild.id][1]['business_owners']:
+            with open(filename,mode='w') as f:
+                json_data[0][member.guild.id][1]['balance'].pop(member.id)
+                json_data[0][member.guild.id][1]['marry'].pop(member.id)
+                json_data[0][member.guild.id][1]['business_owners'].pop(member.id)
+                json.dump(json_data,f,indent=2,ensure_ascii=False)
+        if json_data[0][member.guild.id][0]['lvl']=='on' and member.id in json_data[0][member.guild.id][1]['lvl'] and member.id in json_data[0][member.guild.id][1]['exp']:
+            with open(filename,mode='w') as f:
+                json_data[0][member.guild.id][1]['lvl'].pop(member.id)
+                json_data[0][member.guild.id][1]['exp'].pop(member.id)
+                json.dump(json_data,f,indent=2,ensure_ascii=False)
+        if json_data[0][member.guild.id][0]['logs']=='on':
+            if len(json_data[0][member.guild.id][1]['log_channels']['basic-logs'])>0 and len(json_data[0][member.guild.id][1]['log_channels']['hello-goodbye'])>0:
+                listofroles=[]
+                for role in member.roles:
+                    listofroles.append(str(role.name))
+                embemb = discord.Embed(colour=discord.Color.red(), description=
+                f"**{member.name} вышел:**\n**Имя:** **{member.name}({member.id}){member.mention}**\n**Роли:** {listofroles}\n**Айди:** ```Юзер: {member.id}```")
+                listofroles.clear()
+                embemb.set_author(name=f"{member.name}", icon_url=member.avatar_url)
+                embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+                for channel in json_data[0][member.guild.id][1]['log_channels']['basic-logs']:
+                    await channel.send(embed=embemb)
+                for channel2 in json_data[0][member.guild.id][1]['log_channels']['hello-goodbye']:
+                    await channel2.send(f"**{member.name} покинул нас!**")
 @client.event
 async def on_member_update(before,after):
     with open(filename, mode='r') as f:
         json_data = json.load(f)
-    if json_data[0][after.guild.id][0]['logs']=='on':
-        if len(json_data[0][after.guild.id][1]['log_channels']['basic-logs'])>0:
-            async for entry in channel.guild.audit_logs(limit=1,action=discord.AuditLogAction.member_role_update):
-                embemb = discord.Embed(colour=discord.Color.red(), description=f'**У {entry.target.name} обновились роли**\n**До:** {entry.target.roles}\n**После:** {entry.target.roles}')
-                embemb.set_author(name=f"{before.name}", icon_url=before.avatar_url)
-                embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
-                for channel in json_data[0][after.guild.id][1]['log_channels']['basic-logs']:
-                    await channel.send(embed=embemb)
+    if after.guild.id in json_data[0]:
+        if json_data[0][after.guild.id][0]['logs']=='on':
+            if len(json_data[0][after.guild.id][1]['log_channels']['basic-logs'])>0:
+                async for entry in channel.guild.audit_logs(limit=1,action=discord.AuditLogAction.member_role_update):
+                    embemb = discord.Embed(colour=discord.Color.red(), description=f'**У {entry.target.name} обновились роли**\n**До:** {entry.target.roles}\n**После:** {entry.target.roles}')
+                    embemb.set_author(name=f"{before.name}", icon_url=before.avatar_url)
+                    embemb.set_footer(text=f"{client.user.name}",icon_url=client.user.avatar_url)
+                    for channel in json_data[0][after.guild.id][1]['log_channels']['basic-logs']:
+                        await channel.send(embed=embemb)
 client.run('NjgyNDg0NDY3MjcyOTA4ODA5.Xqkuqw.Ave_PhAsUq9OmOniDKen99B1JPo')
