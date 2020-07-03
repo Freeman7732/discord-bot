@@ -1,18 +1,6 @@
 import discord
-import os
-import re
 import json
-import time
-import random
-import typing
-import asyncio
-import requests
-import youtube_dl
-from datetime import datetime
-from collections import Counter
-import urllib.parse, urllib.request
-from discord.ext import commands,tasks
-from discord.ext.commands import BucketType
+from discord.ext import commands
 filename='all_data.json'
 
 class customization(commands.Cog):
@@ -27,16 +15,32 @@ class customization(commands.Cog):
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if new_prefix!=None:
-            with open(filename, mode='w') as f:
-                try:
-                    json_data[0][str(ctx.guild.id)][0]['prefix']=new_prefix
-                except:
-                    print('Ошибка №0 customization.py')
-                else:
-                    json.dump(json_data,f,indent=2,ensure_ascii=False)
-            await ctx.send(embed=discord.Embed(colour=discord.Color.green(),description=f'✅ **{new_prefix} - новый префикс**'))
+            if len(new_prefix)<=3:
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['prefix']=new_prefix
+                    except:
+                        print('Ошибка №0 команда prefix')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **{new_prefix} - новый префикс**'
+                    )
+                tag=ctx.author.discriminator
+                emb.set_author(name=f'{ctx.author.name}#{tag}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Color.red(),
+                    description=f'❌ **Длина префикса не должна превышать 3 символа!**'
+                    )
+                tag=ctx.author.discriminator
+                emb.set_author(name=f'{ctx.author.name}#{tag}')
+                await ctx.send(embed=emb)
         else:
-            await ctx.send(embed=discord.Embed(colour=discord.Color.purple(),description='♻️ **{} - текущий префикс'.format(json_data[0][str(ctx.guild.id)][0]['prefix'])))
+            await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description='✴️ **{} - текущий префикс'.format(json_data[0][str(ctx.guild.id)][0]['prefix'])))
+    '''
     @commands.command(aliases=['bot-commander','управляющий','командир','bot commander'])
     @commands.has_permissions(administrator=True)
     async def bot_commander(self,ctx,enable_or_disable:str,role:discord.Role=None):
@@ -45,13 +49,13 @@ class customization(commands.Cog):
         await ctx.channel.purge(limit=1,check=is_me)
         with open(filename, mode='r') as f:
             json_data = json.load(f)
-        if enable_or_disable in ['enable','вкл','включить'] and role!=None:
-            if json_data[0][str(ctx.guild.id)][1]['bot-commander-role']==0:
+        if enable_or_disable.lower() in ['enable','вкл','включить'] and role!=None:
+            if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
                 with open(filename, mode='w') as f:
                     try:
-                        json_data[0][str(ctx.guild.id)][1]['bot-commander-role']=role.id
+                        json_data[0][str(ctx.guild.id)][2]['bot-commander-role']=role.id
                     except:
-                        print('Ошибка №1 customization.py')
+                        print('Ошибка №0 команда bot_commander')
                     else:
                         json_dump(json_data,f,indent=2,ensure_ascii=False)
                 emb=discord.Embed(
@@ -60,13 +64,13 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb)
-        elif enable_or_disable in ['disable','выкл','выключить'] and role==None:
+        elif enable_or_disable.lower() in ['disable','выкл','выключить']:
             if json_data[0][str(ctx.guild.id)][1]['bot-commander-role']!=0:
                 with open(filename, mode='w') as f:
                     try:
-                        json_data[0][str(ctx.guild.id)][1]['bot-commander-role']=0
+                        json_data[0][str(ctx.guild.id)][2]['bot-commander-role']=0
                     except:
-                        print('Ошибка №2 customization.py')
+                        print('Ошибка №1 команда bot_commander')
                     else:
                         json_dump(json_data,f,indent=2,ensure_ascii=False)
                 emb=discord.Embed(
@@ -83,14 +87,14 @@ class customization(commands.Cog):
         await ctx.channel.purge(limit=1,check=is_me)
         with open(filename, mode='r') as f:
             json_data = json.load(f)
-        if enable_or_disable in ['enable','вкл','включить'] and channel!=None and role!=None:
+        if enable_or_disable.lower() in ['enable','вкл','включить'] and channel!=None and role!=None:
             if len(json_data[0][str(ctx.guild.id)][1]['member-agree'])==0:
                 with open(filename, mode='w') as f:
                     try:
-                        json_data[0][str(ctx.guild.id)][1]['member-agree'].insert(0,channel.id)
-                        json_data[0][str(ctx.guild.id)][1]['member-agree'].insert(1,role.id)
+                        json_data[0][str(ctx.guild.id)][2]['member-agree'].insert(0,channel.id)
+                        json_data[0][str(ctx.guild.id)][2]['member-agree'].insert(1,role.id)
                     except:
-                        print('Ошибка №3 customization.py')
+                        print('Ошибка №0 команда member_agree')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 emb=discord.Embed(
@@ -99,13 +103,21 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb)
-        elif enable_or_disable in ['disable','выкл','выключить'] and channel==None and role==None:
+            else:
+                channel=self.client.get_channel(json_data[0][str(ctx.guild.id)][2]['member-agree'][0])
+                emb=discord.Embed(
+                    colour=discord.Color.red(),
+                    description='❌ **Для начала выключите {} как канал подтверждений!**'.format(channel.mention)
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb)
+        elif enable_or_disable.lower() in ['disable','выкл','выключить'] and channel==None and role==None:
             if len(json_data[0][str(ctx.guild.id)][1]['member-agree'])>0:
                 with open(filename, mode='w') as f:
                     try:
-                        json_data[0][str(ctx.guild.id)][1]['member-agree'].clear()
+                        json_data[0][str(ctx.guild.id)][2]['member-agree'].clear()
                     except:
-                        print('Ошибка №4 customization.py')
+                        print('Ошибка №1 команда member_agree')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 emb=discord.Embed(
@@ -114,3 +126,520 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Color.red(),
+                    description='❌ **Для начала включите определённый канал, как канал подтверждений!**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb)
+    '''
+    @commands.command(aliases=['вкл','включить'])
+    @commands.has_permissions(manage_server=True)
+    async def enable(self,ctx,module:str):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+        if module.lower() in ['lvl','лвл','levels','level','левел']:
+            if json_data[0][str(ctx.guild.id)][0]['lvl']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['lvl']='on'
+                        json_data[0][str(ctx.guild.id)][1]['lvl']={}
+                        json_data[0][str(ctx.guild.id)][1]['lvl']['user_data']={}
+                        json_data[0][str(ctx.guild.id)][1]['lvl']['limit0']=[]
+                        json_data[0][str(ctx.guild.id)][1]['lvl']['exp_on_channels']=[]
+                        json_data[0][str(ctx.guild.id)][1]['lvl']['exp_off_channels']=[]
+                        json_data[0][str(ctx.guild.id)][1]['lvl']['lvl_roles']={}
+                        for user in ctx.guild.members:
+                            if not user.bot:
+                                json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][user.id]=[]
+                                json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][user.id].insert(0,0)
+                                json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][user.id].insert(1,0)
+                    except:
+                        print('Ошибка №0 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно включили лвл в {ctx.guild.name}!')
+        elif module.lower() in ['economy','экономика','экономи','economics']:
+            if json_data[0][str(ctx.guild.id)][0]['economy']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['economy']='on'
+                        json_data[0][str(ctx.guild.id)][1]['economy']={}
+                        json_data[0][str(ctx.guild.id)][1]['economy']['value']='HC coins'
+                        json_data[0][str(ctx.guild.id)][1]['economy']['start-balance']=0
+                        json_data[0][str(ctx.guild.id)][1]['economy']['user_data']={}
+                        json_data[0][str(ctx.guild.id)][1]['economy']['business']={}
+                        json_data[0][str(ctx.guild.id)][1]['economy']['shop']={}
+                        json_data[0][str(ctx.guild.id)][1]['economy']['limit1']=[]
+                        json_data[0][str(ctx.guild.id)][1]['economy']['warnings']=[]
+                        json_data[0][str(ctx.guild.id)][1]['economy']['money_on_channnels']=[]
+                        json_data[0][str(ctx.guild.id)][1]['economy']['money_off_channels']=[]
+                        for user in ctx.guild.members:
+                            if not user.bot:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id]=[]
+                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id].insert(0,0)
+                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id].insert(1,None)
+                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id].insert(2,None)
+                    except:
+                        print('Ошибка №1 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно включили экономику в {ctx.guild.name}!')
+        elif module.lower() in ['moderation','модерация','mod','мод']:
+            if json_data[0][str(ctx.guild.id)][0]['moderation']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['moderation']='on'
+                        json_data[0][str(ctx.guild.id)][1]['muted']=[]
+                        json_data[0][str(ctx.guild.id)][1]['Moderation-Role']=None
+                    except:
+                        print('Ошибка №2 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                if discord.utils.find(lambda role: role.name=='HC_Muted',ctx.guild.roles)==None:
+                    await ctx.guild.create_role(name='HC_Muted',colour=discord.Colour.from_rgb(0,0,0),permissions=discord.Permissions(send_messages=False),reason='For mutes')
+                    await ctx.send(f'{ctx.author.mention} вы успешно включили модерацию в {ctx.guild.name}!')
+                else:
+                    await ctx.send(f'{ctx.author.mention} вы успешно включили модерацию в {ctx.guild.name}!')
+        elif module.lower() in ['auto-mod','automod','автомод','авто-мод','auto_mod','авто_мод']:
+            if json_data[0][str(ctx.guild.id)][0]['auto-mod']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['auto-mod']='on'
+                        json_data[0][str(ctx.guild.id)][1]['ignore-guilds']=[]
+                    except:
+                        print('Ошибка №3 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно включили авто-модерацию в {ctx.guild.name}!')
+        elif module.lower() in ['giveaway','гивэвей','раздачи']:
+            if json_data[0][str(ctx.guild.id)][0]['giveaway']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['giveaway']='on'
+                        json_data[0][str(ctx.guild.id)][1]['участники']=[]
+                        json_data[0][str(ctx.guild.id)][1]['winners_count']=0
+                    except:
+                        print('Ошибка №4 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                if discord.utils.find(lambda role: role.name=='Giveaways', ctx.guild.roles)==None:
+                    await ctx.guild.create_role(name='Giveaways',permissions=discord.Permissions(manage_server=True),reason='For giveaways')
+                await ctx.send(f'{ctx.author.mention} вы успешно включили розыгрыши в {ctx.guild.name}!')
+        elif module.lower() in ['dj','дж','диджей']:
+            if json_data[0][str(ctx.guild.id)][0]['DJ']=='off':
+                if json_data[0][str(ctx.guild.id)][0]['premium']=='on':
+                    with open(filename, mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][0]['DJ']='on'
+                            json_data[0][str(ctx.guild.id)][1]['musics']=[]
+                            json_data[0][str(ctx.guild.id)][1]['DJ']=None
+                        except:
+                            print('Ошибка №5 команда enable')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await ctx.send(f'{ctx.author.mention} вы успешно включили диджея в {ctx.guild.name}!')
+                else:
+                    await ctx.send(f'{ctx.author.mention} для начала преобретите премиум')
+        elif module.lower() in ['logs','логи','log','лог']:
+            if json_data[0][str(ctx.guild.id)][0]['logs']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['logs']='on'
+                        json_data[0][str(ctx.guild.id)][0]['log_channels']={}
+                        json_data[0][str(ctx.guild.id)][1]['log_channels']['hello-goodbye']=[655077252853399592]
+                        json_data[0][str(ctx.guild.id)][1]['log_channels']['basic-logs']=[655071977815408640]
+                    except:
+                        print('Ошибка №6 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно включили логи в {ctx.guild.name}!')
+                await ctx.send(f'{ctx.author.mention} укажите канал логов приветствий и обычных логов')
+        elif module.lower() in ['games','игры','game','game']:
+            if json_data[0][str(ctx.guild.id)][0]['games']=='off':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['games']='on'
+                        json_data[0][str(ctx.guild.id)][1]['games']={
+                            'guess':[],
+                            'player1':'',
+                            'player2':'',
+                            'TheBoard':{
+                                'topL':' ', 'topM':' ', 'topR':' ',
+                                'midL':' ', 'midM':' ', 'midR':' ',
+                                'lowL':' ', 'lowM':' ', 'lowR':' '
+                            }
+                        }
+                    except:
+                        print('Ошибка №7 команда enable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                if ('🤔Ведущий "Угадай-ка"' and '👱🏿Ведущий "Крестики-нолики"') not in ctx.guild.roles:
+                    await ctx.guild.create_role(name='🤔Ведущий "Угадай-ка"',colour=discord.Color.blue(),hoist=False,mentionable=False,reason='Необходимо для игры')
+                    await ctx.guild.create_role(name='👱🏿Ведущий "Крестики-нолики"',colour=discord.Color.red(),hoist=False,mentionable=False,reason='Необходимо для игры') 
+                await ctx.send(f'{ctx.author.mention} вы успешно включили игры в {ctx.guild.name}')
+            else:
+                await ctx.send(f'{ctx.author.mention} на данный момент доступны ["Prefix","LVL","Economy","Moderation","AutoMod","Giveaway","DJ","Logs","Games"] модули')
+    @commands.command(aliases=['выкл','выключить'])
+    @commands.has_permissions(manage_server=True)
+    async def disable(self,ctx,module:str):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if module.lower() in ['lvl','лвл','levels','level','левел']:
+            if json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['lvl']='off'
+                        json_data[0][str(ctx.guild.id)][1].pop('lvl')
+                    except:
+                        print('Ошибка №0 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили левел в {ctx.guild.name}!')
+        elif module.lower() in ['economy','экономика','экономи','economics']:
+            if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['economy']='off'
+                        json_data[0][str(ctx.guild.id)][1].pop('economy')
+                    except:
+                        print('Ошибка №1 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили экономику в {ctx.guild.name}!')
+        elif module.lower() in ['moderation','модерация','mod','мод']:
+            if json_data[0][str(ctx.guild.id)][0]['mod-automod']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                            json_data[0][str(ctx.guild.id)][0]['mod-automod']='off'
+                            json_data[0][str(ctx.guild.id)][1].pop('muted')
+                            json_data[0][str(ctx.guild.id)][1].pop('Moderation-Role')
+                    except:
+                        print('Ошибка №2 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили mod-automod в {ctx.guild.name}!')
+        elif module.lower() in ['auto-mod','automod','автомод','авто-мод','auto_mod','авто_мод']:
+            if json_data[0][str(ctx.guild.id)][0]['auto-mod']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['auto-mod']='off'
+                        json_data[0][str(ctx.guild.id)][1].pop('ignore-guilds')
+                    except:
+                        print('Ошибка №3 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили авто-модерацию в {ctx.guild.name}!')
+        elif module.lower() in ['giveaway','гивэвей','раздачи']:
+            if json_data[0][str(ctx.guild.id)][0]['giveaway']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['giveaway']='off'
+                        json_data[0][str(ctx.guild.id)][1].pop('участники')
+                        json_data[0][str(ctx.guild.id)][1].pop('winners_count')
+                    except:
+                        print('Ошибка №3 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили розыгрыши в {ctx.guild.name}!')
+        elif module.lower() in ['dj','дж','диджей']:
+            if json_data[0][str(ctx.guild.id)][0]['DJ']=='on':
+                if json_data[0][str(ctx.guild.id)][0]['premium']=='on':
+                    with open(filename, mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][0]['DJ']='off'
+                            json_data[0][str(ctx.guild.id)][1].pop('musics')
+                            json_data[0][str(ctx.guild.id)][1].pop('DJ')
+                        except:
+                            print('Ошибка №4 команда disable')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await ctx.send(f'{ctx.author.mention} вы успешно выключили диджея в {ctx.guild.name}!')
+                else:
+                    await ctx.send(f'{ctx.author.mention} для начала преобретите премиум')
+        elif module.lower() in ['logs','логи','log','лог']:
+            if json_data[0][str(ctx.guild.id)][0]['logs']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['logs']='off'
+                        json_data[0][str(ctx.guild.id)][1].pop('log_channels')
+                    except:
+                        print('Ошибка №5 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили логи в {ctx.guild.name}!')
+        elif module.lower() in ['games','игры','game','game']:
+            if json_data[0][str(ctx.guild.id)][0]['games']=='on':
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][0]['games']='off'
+                        json_data[0][str(ctx.guild.id)][1].pop('games')
+                    except:
+                        print('Ошибка №6 команда disable')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно выключили игры в {ctx.guild.name}!')
+        else:
+            await ctx.send(f'{ctx.author.mention} на данный момент доступны ["Prefix","LVL","Economy","Moderation","AutoMod","Giveaway","DJ","Logs","Games"] модули')
+    @commands.command(aliases=['мод-роль','mod-role','mod role','мод роль'])
+    @commands.has_permissions(administrator=True)
+    async def mod_role(self,ctx,enable_or_disable:str,role:discord.Role=None):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if enable_or_disable.lower() in ['enable','вкл','включить'] and role!=None:
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['Moderation-Role']=role.id
+                    except:
+                        print('Ошибка №0 команда mod-role')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                emb = discord.Embed(colour=discord.Color.green(),description=f'✅ **{role.name} установлена как роль модерации**')
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb)
+            elif enable_or_disable.lower() in ['disable','выкл','выключить']:
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['Moderation-Role']=None
+                    except:
+                        print('Ошибка №1 команда mod-role')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+    '''
+    @commands.command(aliases=['лог_сеттингс','настройки_логов','настроить_логи'])
+    @commands.has_permissions(manage_server=True)
+    async def logs_settings(self,ctx,element:str,channel:discord.TextChannel):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['logs']=='on':
+            if element.lower() in ['hello-goodbye','привет-пока','member-join','member-leave','join-leave']:
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['log_channels']['hello-goodbye'].append(channel.id)
+                    except:
+                        print('Ошибка №0 команда logs-settings')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно изменили канал логов привет-пока!')
+            elif element.lower in ['basic-logs','обычные-логи','standart','стандарт']:
+                with open(filename, mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['log_channels']['basic-logs'].append(channel.id)
+                    except:
+                        print('Ошибка №1 команда logs-settings')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно изменили канал обычных логов!')
+            else:
+                await ctx.send(f'{ctx.author.mention} на данный момент доступны опции "standart","join-leave" и значение "channel"!')
+        else:
+            await ctx.send('**❌ Для начала включите элемент LOGS в настройках!**')
+    @commands.command(aliases=['ignore-guilds','ignore guilds'])
+    @commands.has_permissions(manage_server=True)
+    async def ignore_guilds(self,ctx,guild:discord.Guild):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['mod-automod']=='on':
+            with open(filename, mode='w') as f:
+                try:
+                    json_data[0][str(ctx.guild.id)][1]['ignore-guilds'].append(guild.id)
+                except:
+                    print('Ошибка №0 команда ignore-guilds')
+                else:
+                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+            emb=discord.Embed(
+                colour=discord.Colour.green(),
+                description=f'✅ **{guild.name} успешно занесена в список игнорируемых серверов**'
+            )
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
+            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+            await ctx.send(embed=emb)
+        else:
+            await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
+    @commands.command(aliases=['custom_roles','настроить_роли','настройка_ролей','set_roles','set-roles'])
+    @commands.has_permissions(manage_server=True)
+    async def roles_settings(self,ctx,module:str,role:discord.Role,number:int=None):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['DJ']=='on':
+            if module.lower() in ['dj','диджей','дж']:
+                with open(filename,mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['DJ']=role.id
+                    except:
+                        print('Ошибка №0 команда set-roles')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                emb=discord.Embed(
+                    colour=discord.Colour.green(),
+                    description=f'✅ **Роль {role.name} успешно установлена, как роль DJ-я'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description='❌ **На данный момент доступен модуль "DJ" в котором можно указать параметр "role"**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+        elif json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
+            if module.lower() in ['lvl_roles','roles_lvl','лвл_роли','роли_лвл','lvl_role','лвл_роль','lvl-roles','roles-lvl','лвл-роли','роли-лвл','lvl-role','лвл-роль']:
+                if int(number)<=100 and int(number)>0:
+                    with open(filename,mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['lvl']['lvl_roles'][int(number)]=role.id
+                        except:
+                            print('Ошибка №1 команда set-roles')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=f'✅ **Роль {role.name} успешно установлена, как роль за {number} лвл'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description='❌ **Указанное вами число больше ста либо меньше нуля, что противоречит лимитам лвла**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description='❌ **На данный момент доступен модуль "lvl-Role" в котором можно указать параметр "role" и под. параметр "number"**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+        else:
+            await ctx.send('**❌ Для начала включите элемент LvL или DJ в настройках!**')
+    @commands.command(aliases=['custom_channels','настроить_каналы','настройка_каналов','set_channels'])
+    @commands.has_permissions(manage_server=True)
+    async def channel_settings(self,ctx,element:str,channel:discord.TextChannel):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
+            if element.lower() in ['nonexp_channels','noexp_channels']:
+                with open(filename,mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['exp_off_channels'].append(channel.id)
+                    except:
+                        print('Ошибка №0 команда set-channels')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно добавили канал {channel.name} как канал не дающий exp!')
+            elif element.lower() in ['exp_channels','expon_channels']:
+                with open(filename,mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['exp_on_channels'].append(channel.id)
+                    except:
+                        print('Ошибка №1 команда set-channels')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно добавили канал {channel.name} как канал дающий exp!')
+            else:
+                await ctx.send(f'{ctx.author.mention} на данный момент доступна опция "CHANNEL" и значения "NONexp_channels","exp_channels"!')
+        elif json_data[0][str(ctx.guild.id)][0]['economy']=='on':
+            if element.lower() in ['nonmoney_channels','nomoney_channels']:
+                with open(filename,mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['economy']['money_off_channels'].append(channel.id)
+                    except:
+                        print('Ошибка №2 команда set-channels')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно добавили канал {channel.name} как канал не дающий деньги!')
+            elif element.lower() in ['money_channels','moneypon_channels']:
+                with open(filename,mode='w') as f:
+                    try:
+                        json_data[0][str(ctx.guild.id)][1]['economy']['money_on_channels'].append(channel.id)
+                    except:
+                        print('Ошибка №3 команда set-channels')
+                    else:
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
+                await ctx.send(f'{ctx.author.mention} вы успешно добавили канал {channel.name} как канал дающий деньги!')
+            else:
+                await ctx.send(f'{ctx.author.mention} на данный момент доступна опция "CHANNEL" и значения "NONmoney_channels","money_channels"!')
+        else:
+            await ctx.send('**❌ Для начала включите элемент LVL или ECONOMY в настройках!**')
+    @commands.command(aliases=['restart'])
+    async def перезапустить(self,ctx,module:str):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        author = ctx.author
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
+            if module.lower() in ['лвлы','lvls','levels','левелы','лвл']:
+                if commands.has_permissions(manage_server=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
+                    with open(filename, mode='w') as f1:
+                        try:
+                            for member in ctx.guild.members:
+                                if member.id in json_data[0][str(ctx.guild.id)][1]['lvl']['user_data']:
+                                    json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][member.id].pop()
+                                    json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][member.id].pop()
+                                    json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][user.id].insert(0,0)
+                                    json_data[0][str(ctx.guild.id)][1]['lvl']['user_data'][user.id].insert(1,0)
+                                json_data[0][str(ctx.guild.id)][1]['lvl']['limit0'].clear()
+                        except:
+                            print('Ошибка №0 команда перезапустить')
+                        else:
+                            json.dump(json_data,f1,indent=2,ensure_ascii=False)
+                    await ctx.send(f'🚩{author.name} перезапустил лвлы! 🚩')
+        elif json_data[0][str(ctx.guild.id)][0]['economy']=='on':
+            if module.lower() in ['экономику','economy','экономика']:
+                if commands.has_permissions(manage_server=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
+                    with open(filename, mode='w') as f:
+                        try:
+                            for member in ctx.guild.members:
+                                if member.id in json_data[0][str(ctx.guild.id)][1]['economy']['user_data']:
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][member.id].pop()
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][member.id].pop()
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][member.id].pop()
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][member.id].insert(0,0)
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][member.id].insert(1,None)
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][member.id].insert(2,None)
+                                json_data[0][str(ctx.guild.id)][1]['economy']['limit1'].clear()
+                        except:
+                            print('Ошибка №1 команда перезапустить')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    await ctx.send(f'🚩{author.name} перезапустил экономику! 🚩')
+        else:
+            await ctx.send('**❌ Для начала включите элементы ECONOMY и LVL в настройках!**')
+    '''
+def setup(client):
+    client.add_cog(customization(client))
