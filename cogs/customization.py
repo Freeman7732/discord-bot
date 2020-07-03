@@ -7,7 +7,7 @@ class customization(commands.Cog):
     def __init__(self,client):
         self.client=client
     @commands.command(aliases=['p','п','префикс'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def prefix(self,ctx,new_prefix:str=None):
         def is_me(m):
             return m.author==ctx.author
@@ -80,7 +80,7 @@ class customization(commands.Cog):
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb)
     @commands.command(aliases=['member-agree','member agree','верефикация','подтверждение'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def member_agree(self,ctx,enable_or_disable:str,channel:discord.TextChannel=None,role:discord.Role=None):
         def is_me(m):
             return m.author==ctx.author
@@ -135,7 +135,7 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb)
     '''
     @commands.command(aliases=['вкл','включить'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def enable(self,ctx,module:str):
         def is_me(m):
             return m.author==ctx.author
@@ -228,7 +228,7 @@ class customization(commands.Cog):
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 if discord.utils.find(lambda role: role.name=='Giveaways', ctx.guild.roles)==None:
-                    await ctx.guild.create_role(name='Giveaways',permissions=discord.Permissions(manage_server=True),reason='For giveaways')
+                    await ctx.guild.create_role(name='Giveaways',permissions=discord.Permissions(manage_guild=True),reason='For giveaways')
                 await ctx.send(f'{ctx.author.mention} вы успешно включили розыгрыши в {ctx.guild.name}!')
         elif module.lower() in ['dj','дж','диджей']:
             if json_data[0][str(ctx.guild.id)][0]['DJ']=='off':
@@ -285,7 +285,7 @@ class customization(commands.Cog):
             else:
                 await ctx.send(f'{ctx.author.mention} на данный момент доступны ["Prefix","LVL","Economy","Moderation","AutoMod","Giveaway","DJ","Logs","Games"] модули')
     @commands.command(aliases=['выкл','выключить'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def disable(self,ctx,module:str):
         def is_me(m):
             return m.author==ctx.author
@@ -420,7 +420,7 @@ class customization(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
     '''
     @commands.command(aliases=['лог_сеттингс','настройки_логов','настроить_логи'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def logs_settings(self,ctx,element:str,channel:discord.TextChannel):
         def is_me(m):
             return m.author==ctx.author
@@ -451,7 +451,7 @@ class customization(commands.Cog):
         else:
             await ctx.send('**❌ Для начала включите элемент LOGS в настройках!**')
     @commands.command(aliases=['ignore-guilds','ignore guilds'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def ignore_guilds(self,ctx,guild:discord.Guild):
         def is_me(m):
             return m.author==ctx.author
@@ -476,7 +476,7 @@ class customization(commands.Cog):
         else:
             await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
     @commands.command(aliases=['custom_roles','настроить_роли','настройка_ролей','set_roles','set-roles'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def roles_settings(self,ctx,module:str,role:discord.Role,number:int=None):
         def is_me(m):
             return m.author==ctx.author
@@ -543,7 +543,7 @@ class customization(commands.Cog):
         else:
             await ctx.send('**❌ Для начала включите элемент LvL или DJ в настройках!**')
     @commands.command(aliases=['custom_channels','настроить_каналы','настройка_каналов','set_channels'])
-    @commands.has_permissions(manage_server=True)
+    @commands.has_permissions(manage_guild=True)
     async def channel_settings(self,ctx,element:str,channel:discord.TextChannel):
         def is_me(m):
             return m.author==ctx.author
@@ -604,7 +604,7 @@ class customization(commands.Cog):
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
             if module.lower() in ['лвлы','lvls','levels','левелы','лвл']:
-                if commands.has_permissions(manage_server=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
+                if commands.has_permissions(manage_guild=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
                     with open(filename, mode='w') as f1:
                         try:
                             for member in ctx.guild.members:
@@ -621,7 +621,7 @@ class customization(commands.Cog):
                     await ctx.send(f'🚩{author.name} перезапустил лвлы! 🚩')
         elif json_data[0][str(ctx.guild.id)][0]['economy']=='on':
             if module.lower() in ['экономику','economy','экономика']:
-                if commands.has_permissions(manage_server=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
+                if commands.has_permissions(manage_guild=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
                     with open(filename, mode='w') as f:
                         try:
                             for member in ctx.guild.members:
