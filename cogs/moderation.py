@@ -277,7 +277,6 @@ class Moderation(commands.Cog):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        author = ctx.author
         with open(filename,mode='w') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
@@ -342,7 +341,7 @@ class Moderation(commands.Cog):
                 await ctx.send(embed=emb)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
-    @commands.command('разбан','анбан')
+    @commands.command(aliases=['разбан','анбан'])
     async def unban(self,ctx,user:discord.User):
         def is_me(m):
             return m.author==ctx.author
