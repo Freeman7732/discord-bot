@@ -77,7 +77,12 @@ async def load(ctx, extensions):
         return m.author==ctx.author
     await ctx.channel.purge(limit=1,check=is_me)
     commands.Bot.load_extension(client,name=f'cogs.{extensions}')
-    await ctx.send('loaded')
+    emb=discord.Embed(
+        colour=discord.Colour.green(),
+        description='✅ **Loaded**'
+    )
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    await ctx.send(embed=emb)
 @client.command()
 @commands.is_owner()
 async def unload(ctx, extensions):
@@ -85,7 +90,12 @@ async def unload(ctx, extensions):
         return m.author==ctx.author
     await ctx.channel.purge(limit=1,check=is_me)
     commands.Bot.unload_extension(client,name=f'cogs.{extensions}')
-    await ctx.send('unloaded')
+    emb=discord.Embed(
+        colour=discord.Colour.green(),
+        description='✅ **Unloaded**'
+    )
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    await ctx.send(embed=emb)
 @client.command()
 @commands.is_owner()
 async def reloading(ctx, extensions):
@@ -94,7 +104,34 @@ async def reloading(ctx, extensions):
     await ctx.channel.purge(limit=1,check=is_me)
     commands.Bot.unload_extension(client,name=f'cogs.{extensions}')
     commands.Bot.load_extension(client,name=f'cogs.{extensions}')
-    await ctx.send('reloaded')
+    emb=discord.Embed(
+        colour=discord.Colour.green(),
+        description='✅ **Reloaded**'
+    )
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    await ctx.send(embed=emb)
+@client.command(aliases=['add-premium','premium','add premium'])
+@commands.is_owner()
+async def premiumfy(ctx,GuilD:discord.Guild):
+    def is_me(m):
+        return m.author==ctx.author
+    await ctx.channel.purge(limit=1,check=is_me)
+    with open(filename, mode='r') as f:
+        json_data=json.load(f)
+    with open(filename, mode='w') as f:
+        try:
+            json_data[0][str(GuilD.id)][0]['premium']='on'
+        except:
+            print('Ошибка №0 команда add-premium')
+        else:
+            json.dump(json_data,f,indent=2,ensure_ascii=False)
+    emb=discord.Embed(
+        colour=discord.Colour.green(),
+        description=f'✅ **Премиум включен в {GuilD.name}**'
+    )
+    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    await ctx.send(embed=emb)
 @client.event
 async def on_message(message):
     if message.channel!=discord.DMChannel:
@@ -102,6 +139,9 @@ async def on_message(message):
 @client.event
 async def on_command_error(ctx,error):
     author=ctx.author
+    def is_me(m):
+        return m.author==ctx.author
+    await ctx.channel.purge(limit=1,check=is_me)
     if isinstance(error, commands.CommandOnCooldown):
         emoji=client.get_emoji(727919178547462214)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, ошибка попробуйте через {error.retry_after:.0f}s !**', colour=discord.Color.dark_green())
@@ -145,7 +185,7 @@ async def on_command_error(ctx,error):
     elif isinstance(error, commands.CommandNotFound):
         emoji=client.get_emoji(727919178547462214)
         unknown_command=str(error).split('"')[1]
-        emb = discord.Embed(description=f'**{emoji} {author.mention}, прописанная вами команда {unknown_command} не найдена!**', colour=discord.Color.red())
+        emb = discord.Embed(description=f'**{emoji} {author.mention}, прописанная вами команда "{unknown_command}"" не найдена!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
         emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
         await ctx.send(embed=emb,delete_after=10.0)
