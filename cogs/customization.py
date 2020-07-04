@@ -7,7 +7,6 @@ class customization(commands.Cog):
     def __init__(self,client):
         self.client=client
     @commands.command(aliases=['p','п','префикс'])
-    @commands.has_permissions(manage_guild=True)
     async def prefix(self,ctx,new_prefix:str=None):
         def is_me(m):
             return m.author==ctx.author
@@ -16,20 +15,21 @@ class customization(commands.Cog):
             json_data = json.load(f)
         if new_prefix!=None:
             if len(new_prefix)<=3:
-                with open(filename, mode='w') as f:
-                    try:
-                        json_data[0][str(ctx.guild.id)][0]['prefix']=new_prefix
-                    except:
-                        print('Ошибка №0 команда prefix')
-                    else:
-                        json.dump(json_data,f,indent=2,ensure_ascii=False)
-                emb=discord.Embed(
-                    colour=discord.Color.green(),
-                    description=f'✅ **{new_prefix} - новый префикс**'
-                    )
-                tag=ctx.author.discriminator
-                emb.set_author(name=f'{ctx.author.name}#{tag}')
-                await ctx.send(embed=emb)
+                if commands.has_permissions(manage_guild=True):
+                    with open(filename, mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][0]['prefix']=new_prefix
+                        except:
+                            print('Ошибка №0 команда prefix')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Color.green(),
+                        description=f'✅ **{new_prefix} - новый префикс**'
+                        )
+                    tag=ctx.author.discriminator
+                    emb.set_author(name=f'{ctx.author.name}#{tag}')
+                    await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
                     colour=discord.Color.red(),
@@ -39,8 +39,7 @@ class customization(commands.Cog):
                 emb.set_author(name=f'{ctx.author.name}#{tag}')
                 await ctx.send(embed=emb)
         else:
-            await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description='✴️ **{} - текущий префикс'.format(json_data[0][str(ctx.guild.id)][0]['prefix'])))
-    '''
+            await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description=f'✴️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'))
     @commands.command(aliases=['bot-commander','управляющий','командир','bot commander'])
     @commands.has_permissions(administrator=True)
     async def bot_commander(self,ctx,enable_or_disable:str,role:discord.Role=None):
@@ -79,6 +78,7 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb)
+    '''
     @commands.command(aliases=['member-agree','member agree','верефикация','подтверждение'])
     @commands.has_permissions(manage_guild=True)
     async def member_agree(self,ctx,enable_or_disable:str,channel:discord.TextChannel=None,role:discord.Role=None):
