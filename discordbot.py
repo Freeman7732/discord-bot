@@ -9,7 +9,7 @@ def something0():
     with open(filename, mode='r') as f:
         json_data = json.load(f)
     for guild in client.guilds:
-        if guild.id not in json_data[0]:
+        if str(guild.id) not in json_data[0]:
             with open(filename, mode='w') as f:
                 json_data[0][str(guild.id)]=[{
                     'prefix':'=',
@@ -150,7 +150,7 @@ async def on_command_error(ctx,error):
         emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
         await ctx.send(embed=emb,delete_after=10.0)
 
-for filename in os.listdir('./cogs'):
-    if filename.endswith('.py'):
-        commands.Bot.load_extension(client,name=f'cogs.{filename[:-3]}')
+for file in os.listdir('./cogs'):
+    if file.endswith('.py'):
+        commands.Bot.load_extension(client,name=f'cogs.{file[:-3]}')
 client.run('NjgyNDg0NDY3MjcyOTA4ODA5.XvoK8g.-eAbqavrG-rmTzUKlLpLljGucDI')
