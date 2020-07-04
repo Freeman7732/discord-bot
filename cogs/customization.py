@@ -42,7 +42,7 @@ class customization(commands.Cog):
             await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description=f'✴️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'))
     @commands.command(aliases=['bot-commander','управляющий','командир','bot commander'])
     @commands.has_permissions(administrator=True)
-    async def bot_commander(self,ctx,enable_or_disable:str,role:discord.Role=None):
+    async def botcommander(self,ctx,enable_or_disable:str,role:discord.Role=None):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
