@@ -39,7 +39,7 @@ class customization(commands.Cog):
                 emb.set_author(name=f'{ctx.author.name}#{tag}')
                 await ctx.send(embed=emb)
         else:
-            await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description=f'✴️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'))
+            await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description=f'☢️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'))
     @commands.command(aliases=['bot-commander','управляющий','командир','bot commander'])
     @commands.has_permissions(administrator=True)
     async def botcommander(self,ctx,enable_or_disable:str,role:discord.Role=None):
