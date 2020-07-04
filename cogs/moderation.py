@@ -615,7 +615,7 @@ class Moderation(commands.Cog):
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][ctx.guid.id][1]['moderation']=='on':
-            if json_data[0][str(ctx.guild.id)][1]['Moderation-Role']!=None:
+            if json_data[0][str(ctx.guild.id)][1]['Moderation-Role']!=0:
                 role = discord.utils.get(ctx.guild.roles,id=json_data[0][str(ctx.guild.id)][1]['Moderation-Role'])
                 filtered=list(filter(lambda x: role in x.roles, ctx.guild.members))
                 for member in filtered:
