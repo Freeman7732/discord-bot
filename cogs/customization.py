@@ -449,6 +449,7 @@ class customization(commands.Cog):
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if module.lower() in ['lvl','лвл','levels','level','левел']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -458,8 +459,23 @@ class customization(commands.Cog):
                         print('Ошибка №0 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили левел в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Модуль  LvL выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Модуль  LvL уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+            '''
         elif module.lower() in ['economy','экономика','экономи','economics']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -469,20 +485,48 @@ class customization(commands.Cog):
                         print('Ошибка №1 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили экономику в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Экономический модуль выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Экономический уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+            '''
         elif module.lower() in ['moderation','модерация','mod','мод']:
-            if json_data[0][str(ctx.guild.id)][0]['mod-automod']=='on':
+            if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
                 with open(filename, mode='w') as f:
                     try:
-                            json_data[0][str(ctx.guild.id)][0]['mod-automod']='off'
+                            json_data[0][str(ctx.guild.id)][0]['moderation']='off'
                             json_data[0][str(ctx.guild.id)][1].pop('muted')
                             json_data[0][str(ctx.guild.id)][1].pop('Moderation-Role')
                     except:
                         print('Ошибка №2 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили mod-automod в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Модерационный модуль выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Модерационный уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         elif module.lower() in ['auto-mod','automod','автомод','авто-мод','auto_mod','авто_мод']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['auto-mod']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -492,8 +536,23 @@ class customization(commands.Cog):
                         print('Ошибка №3 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили авто-модерацию в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Авто-модерационный модуль выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Авто-модерационный модуль уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+            '''
         elif module.lower() in ['giveaway','гивэвей','раздачи']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['giveaway']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -504,8 +563,23 @@ class customization(commands.Cog):
                         print('Ошибка №3 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили розыгрыши в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Модуль раздач выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Модуль раздач уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+            '''
         elif module.lower() in ['dj','дж','диджей']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['DJ']=='on':
                 if json_data[0][str(ctx.guild.id)][0]['premium']=='on':
                     with open(filename, mode='w') as f:
@@ -517,10 +591,31 @@ class customization(commands.Cog):
                             print('Ошибка №4 команда disable')
                         else:
                             json.dump(json_data,f,indent=2,ensure_ascii=False)
-                    await ctx.send(f'{ctx.author.mention} вы успешно выключили диджея в {ctx.guild.name}!')
+                    emb=discord.Embed(
+                        colour=discord.Color.green(),
+                        description=f'✅ **Диджейский модуль выключен в {ctx.guild.name}**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    await ctx.send(embed=emb)
                 else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **В {ctx.guild.name} не преобретён премиум для включения диджейского модуля**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
                     await ctx.send(f'{ctx.author.mention} для начала преобретите премиум')
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Диджейский модуль уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+            '''
         elif module.lower() in ['logs','логи','log','лог']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['logs']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -530,8 +625,23 @@ class customization(commands.Cog):
                         print('Ошибка №5 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили логи в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Модуль логгирования выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Модуль логгирования уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+            '''
         elif module.lower() in ['games','игры','game','game']:
+            '''
             if json_data[0][str(ctx.guild.id)][0]['games']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -541,9 +651,28 @@ class customization(commands.Cog):
                         print('Ошибка №6 команда disable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} вы успешно выключили игры в {ctx.guild.name}!')
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Игровой модуль выключен в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Игровой модуль уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0
+            '''
         else:
-            await ctx.send(f'{ctx.author.mention} на данный момент доступны ["Prefix","LVL","Economy","Moderation","AutoMod","Giveaway","DJ","Logs","Games"] модули')
+            emb=discord.Embed(
+                colour=discord.Colour.red(),
+                description=f'❌ **Введённый вами модуль "{module.lower()}" не подходит, попробуйте Economy,LvL,Moderation,AutoMod,Giveaway,DJ,Logs,Games**'
+            )
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+            await ctx.send(embed=emb,delete_after=15.0)
     @commands.command(aliases=['мод-роль','mod-role','mod role','мод роль'])
     @commands.has_permissions(administrator=True)
     async def mod_role(self,ctx,enable_or_disable:str,role:discord.Role=None):
@@ -561,8 +690,12 @@ class customization(commands.Cog):
                         print('Ошибка №0 команда mod-role')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                emb = discord.Embed(colour=discord.Color.green(),description=f'✅ **{role.name} установлена как роль модерации**')
+                emb = discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **{role.name} установлена как роль модерации**'
+                )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                 await ctx.send(embed=emb)
             elif enable_or_disable.lower() in ['disable','выкл','выключить']:
                 with open(filename, mode='w') as f:
@@ -572,6 +705,20 @@ class customization(commands.Cog):
                         print('Ошибка №1 команда mod-role')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
+                emb=discord.Embed(
+                    colour=discord.Color.green(),
+                    description=f'✅ **Модерационная роль выключена в {ctx.guild.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Введённый вами параметр "{enable_or_disable.lower()}" не подходит, попробуйте Enable, Disable**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=15.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
     '''
