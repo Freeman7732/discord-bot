@@ -4,6 +4,7 @@ import discord
 import re
 import json
 import asyncio
+from typing import Optional
 from discord.ext import commands
 filename='all_data.json'
 
@@ -11,33 +12,50 @@ class Moderation(commands.Cog):
     def __init__(self,client):
         self.client=client
     @commands.command(aliases=['м','mute','m'])
-    async def мут(self,ctx,member:discord.Member,timename:str,*,reason:str=None):
+    async def мут(self,ctx,member:discord.Member,timename:str,*,reason:Optional[str]):
         author = ctx.author
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if member!=author:
             if author.top_role>=member.top_role:
                 if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-                    if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderator-Role']):
+                    if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                         role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
                         if role not in member.roles:
-                            if member.id not in json_data[0][str(ctx.guild.id)][1]['muted']:
+                            if member.id not in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                 await member.add_roles(role)
                                 with open(filename,mode='w') as f:
                                     try:
-                                        json_data[0][str(ctx.guild.id)][1]['muted'].append(member.id)
+                                        json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].append(member.id)
                                     except:
                                         print('Ошибка №0 команда mute')
                                     else:
                                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                                 emb0 = discord.Embed(colour=discord.Color.red())
                                 emb0.set_author(name=author.name,icon_url=author.avatar_url)
+                                emb0.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                                 emb1 = discord.Embed(colour=discord.Color.red())
-                                emb2 = discord.Embed(colour=discord.Color.green())
-                                emb2.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
+                                emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                                emb2 = discord.Embed(
+                                    colour=discord.Color.green(),
+                                    description=(
+                                        f'**Юзер:** {member.name} ({member.id})\n'
+                                        '**Действие:** Анмут\n'
+                                        '**Причина:** Автоматический анмут'
+                                    )
+                                )
                                 emb2.set_author(name=author.name,icon_url=author.avatar_url)
-                                emb3 = discord.Embed(colour=discord.Color.green())
-                                emb3.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Анмут\n**Причина:** Автоматический анмут')
+                                emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                                emb3 = discord.Embed(
+                                    colour=discord.Color.green(),
+                                    description=(
+                                        f'**Сервер:** {ctx.guild.name}\n'
+                                        f'**Автор:** {author.mention}\n'
+                                        '**Действие:** Анмут\n'
+                                        '**Причина:** Автоматический анмут'
+                                    )
+                                )
+                                emb3.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                                 results00 = re.findall(r'[a-z,A-Z,а-я, А-Я]+',timename.lower())
                                 results11 = re.findall(r'\d+',timename)
                                 if timename in ['inf','навсегда','беск']:
@@ -54,11 +72,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} секунд',embed=emb0)
                                     await asyncio.sleep(int(time1))
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №1 команда mute')
                                             else:
@@ -74,11 +92,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} минут',embed=emb0)
                                     await asyncio.sleep(int(time1)*60)
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №2 команда mute')
                                             else:
@@ -94,11 +112,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} часов',embed=emb0)
                                     await asyncio.sleep(int(time1)*3600)
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №3 команда mute')
                                             else:
@@ -114,11 +132,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} дней',embed=emb0)
                                     await asyncio.sleep(int(time1)*86400)
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №4 команда mute')
                                             else:
@@ -134,11 +152,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} недель',embed=emb0)
                                     await asyncio.sleep(int(time1)*604800)
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №5 команда mute')
                                             else:
@@ -154,11 +172,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} месяцев',embed=emb0)
                                     await asyncio.sleep(int(time1)*2419200)
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №6 команда mute')
                                             else:
@@ -174,11 +192,11 @@ class Moderation(commands.Cog):
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} лет',embed=emb0)
                                     await asyncio.sleep(int(time1)*29030400)
-                                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                         await member.remove_roles(role)
                                         with open(filename,mode='w') as f:
                                             try:
-                                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                             except:
                                                 print('Ошибка №7 команда mute')
                                             else:
@@ -201,6 +219,13 @@ class Moderation(commands.Cog):
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                             await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **Недостаточно прав, необходимо иметь kick members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=10.0)
             else:
@@ -209,7 +234,6 @@ class Moderation(commands.Cog):
                     description=f'❌ **Ваша роль недостаточно высока для мута данного человека**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             emb=discord.Embed(
@@ -217,43 +241,50 @@ class Moderation(commands.Cog):
                 description=f'❌ **Не пытайтесь замутить самого себя**'
             )
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
             await ctx.send(embed=emb,delete_after=10.0)
     @commands.command(aliases=['unmute'])
-    async def анмут(self,ctx,member:discord.Member,reason:str=None):
+    async def анмут(self,ctx,member:discord.Member,reason:Optional[str]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        author = ctx.author
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderator-Role']):
+            if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                 role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
                 if role in member.roles:
                     await member.remove_roles(role)
                     with open(filename,mode='w') as f:
-                        if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
-                            json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                        if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
+                            json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                             json.dump(json_data,f,indent=2,ensure_ascii=False)
                     emb=discord.Embed(
                         colour=discord.Colour.green(),
-                        description=f'**Сервер:** {ctx.guild.name}\n**Автор:** {ctx.author.mention}\n**Действие:** Анмут\n**Причина:** {reason}'
+                        description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Анмут\n'
+                            f'**Причина:** {reason}'
+                        )
                     )
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     emb1=discord.Embed(
                         colour=discord.Colour.green(),
-                        description=f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n**Действие:** Анмут\n**Причина:** {reason}'
+                        description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Анмут\n'
+                            f'**Причина:** {reason}'
+                        )
                     )
                     emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     await member.send(embed=emb)
                     await ctx.send(embed=emb1)
                 else:
-                    if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
+                    if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                         with open(filename,mode='w') as f:
-                            if member.id in json_data[0][str(ctx.guild.id)][1]['muted']:
-                                json_data[0][str(ctx.guild.id)][1]['muted'].remove(member.id)
+                            if member.id in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
+                                json_data[0][str(ctx.guild.id)][1]['moderation']['muted'].remove(member.id)
                                 json.dump(json_data,f,indent=2,ensure_ascii=False)
                         emb=discord.Embed(
                             colour=discord.Colour.red(),
@@ -261,7 +292,7 @@ class Moderation(commands.Cog):
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
-                        await ctx.send(embed=emb)
+                        await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         emb=discord.Embed(
                             colour=discord.Colour.red(),
@@ -269,56 +300,89 @@ class Moderation(commands.Cog):
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
-                        await ctx.send(embed=emb)
+                        await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь kick members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')  
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)  
     @commands.command(aliases=['в','warn','w'])
-    async def варн(self,ctx,member:discord.Member,*,reason:str=None):
+    async def варн(self,ctx,member:discord.Member,*,reason:Optional[str]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderator-Role']):
+            if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                 emb = discord.Embed(
                     colour=discord.Colour.red(),
-                    description=f'**Сервер:** {ctx.guild.name}\n**Автор:** {ctx.author.mention}\n**Действие:** Предупреждение\n**Причина:** {reason}'
+                    description=(
+                        f'**Сервер:** {ctx.guild.name}\n'
+                        f'**Автор:** {ctx.author.mention}\n'
+                        '**Действие:** Предупреждение\n'
+                        f'**Причина:** {reason}'
+                    )
                 )
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                 emb1 = discord.Embed(
                     colour=discord.Colour.from_rgb(255,255,0),
-                    description=f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n**Действие:** Предупреждение\n**Причина:** {reason}'
+                    description=(
+                        f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                        '**Действие:** Предупреждение\n'
+                        f'**Причина:** {reason}'
+                    )
                 )
                 emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                 await member.send(embed=emb)
                 await ctx.send(embed=emb1)      
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь kick members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=10.0)
     @commands.command(aliases=['ban','b','б'])
-    async def бан(self,ctx,member:discord.Member,*,reason:str=None):
+    async def бан(self,ctx,member:discord.Member,*,reason:Optional[str]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
         author = ctx.author
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if member!=author and ctx.author.top_role>=member.top_role:
-                if commands.has_permissions(ban_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderation-Role']):
+                if commands.has_permissions(ban_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                     emb = discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n**Действие:** Бан\n**Причина:** {reason}'
+                        description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Бан\n'
+                            f'**Причина:** {reason}'
+                        )
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     emb1 = discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Бан\n**Причина:** {reason}'
+                        description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {author.mention}\n'
+                            '**Действие:** Бан\n'
+                            f'**Причина:** {reason}'
+                        )
                     )
                     emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     try:
+                        await member.send(embed=emb1)
                         await member.ban(reason=reason,delete_message_days=0)
                     except:
                         emb=discord.Embed(
@@ -329,8 +393,14 @@ class Moderation(commands.Cog):
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                         await ctx.send(embed=emb)
                     else:
-                        await member.send(embed=emb1)
                         await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь ban members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
@@ -338,22 +408,22 @@ class Moderation(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
-                await ctx.send(embed=emb)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['разбан','анбан'])
     async def unban(self,ctx,user:discord.User):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderation-Role']):
+            if commands.has_permissions(ban_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                 emb=discord.Embed(
                     colour=discord.Colour.green(),
                     description=(
-                        f'**Юзер:** {user.name}#{user.discriminator} ({user.id})'
+                        f'**Юзер:** {user.name}#{user.discriminator} ({user.id})\n'
                         '**Действие:** Анбан'
                     )
                 )
@@ -361,19 +431,26 @@ class Moderation(commands.Cog):
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                 await ctx.guild.unban(user)
                 await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь ban members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('❌ **Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('❌ **Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['кик'])
     async def kick(self,ctx,member:discord.Member,reason:str):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if member!=ctx.author:
                 if ctx.author.top_role>=member.top_role:
-                    if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderation-Role']):
+                    if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                         emb=discord.Embed(
                             colour=discord.Colour.red(),
                             description=(
@@ -393,9 +470,10 @@ class Moderation(commands.Cog):
                                 f'**Причина:** {reason}'
                             )
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                        emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                         try:
+                            await member.send(embed=emb)
                             await member.kick(reason=reason)
                         except:
                             emb=discord.Embed(
@@ -404,9 +482,16 @@ class Moderation(commands.Cog):
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
-                            await ctx.send(embed=emb)
+                            await ctx.send(embed=emb,delete_after=10.0)
                         else:
-                            await ctx.send(embed=emb)
+                            await ctx.send(embed=emb1)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **Недостаточно прав, необходимо иметь kick members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
@@ -414,7 +499,7 @@ class Moderation(commands.Cog):
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                    await ctx.send(embed=emb)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
@@ -422,60 +507,98 @@ class Moderation(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                await ctx.send(embed=emb)
-        else:
-            await ctx.send('❌ **Для начала включите элемент Moderation в настройках!**')
-    @commands.command(aliases=['lockdown','block'])
-    async def блок(self,ctx):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
-            json_data = json.load(f)
-        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(manage_channels=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderation-Role']):
-                role = ctx.guild.default_role
-                await ctx.channel.set_permissions(role,send_messages=False)
-                emb = discord.Embed(
-                    title = '🚨**БЛОКИРОВКА**🚨',
-                    colour = discord.Colour.red(),
-                    description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
-                )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                await ctx.send(embed=emb)
-        else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
-    @commands.command(aliases=['unblock'])
-    async def анблок(self,ctx):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
-            json_data = json.load(f)
-        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(manage_channels=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderation-Role']):
-                role = ctx.guild.default_role
-                await ctx.channel.set_permissions(role,send_messages=None)
-                emb = discord.Embed(
-                    title = '✅**Чат Разблокирован**✅',
-                    colour = discord.Colour.green(),
-                    description = "✅ Чат открыт"
-                )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
-    @commands.command(aliases=['clear','очистить','клир','purge'])
-    async def очисть(self,ctx,number:int=5,member:discord.Member=None):
+            await ctx.send('❌ **Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['lockdown','block'])
+    async def блок(self,ctx,channel:Optional[discord.TextChannel]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(manage_messages=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['Moderation-Role']):
+            if commands.has_permissions(manage_channels=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
+                if channel==None:
+                    role = ctx.guild.default_role
+                    await ctx.channel.set_permissions(role,send_messages=False)
+                    emb = discord.Embed(
+                        title = '🚨**БЛОКИРОВКА**🚨',
+                        colour = discord.Colour.red(),
+                        description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                    await ctx.send(embed=emb)
+                else:
+                    role = ctx.guild.default_role
+                    await channel.set_permissions(role,send_messages=False)
+                    emb = discord.Embed(
+                        title = '🚨**БЛОКИРОВКА**🚨',
+                        colour = discord.Colour.red(),
+                        description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                    await channel.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь manage channels или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['unblock'])
+    async def анблок(self,ctx,channel:Optional[discord.TextChannel]):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if commands.has_permissions(manage_channels=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
+                if channel==None:
+                    role = ctx.guild.default_role
+                    await ctx.channel.set_permissions(role,send_messages=None)
+                    emb = discord.Embed(
+                        title = '✅**Чат Разблокирован**✅',
+                        colour = discord.Colour.green(),
+                        description = "✅ Чат открыт"
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                    await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    role = ctx.guild.default_role
+                    await channel.set_permissions(role,send_messages=None)
+                    emb = discord.Embed(
+                        title = '✅**Чат Разблокирован**✅',
+                        colour = discord.Colour.green(),
+                        description = "✅ Чат открыт"
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                    await channel.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь manage channels или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['clear','очистить','клир','purge'])
+    async def очисть(self,ctx,number:Optional[int],member:Optional[discord.Member]):
+        def is_me(m):
+            return m.author==ctx.author
+        await ctx.channel.purge(limit=1,check=is_me)
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if commands.has_permissions(manage_messages=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
                 if member!=None:
                     count=0
                     async for message in member.history(limit=number):
@@ -501,16 +624,22 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь manage messages или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['mass_role','масс_роль','mass-role','mass role','масс-роль','масс роль'])
     @commands.has_permissions(manage_roles=True)
     async def массроль(self,ctx,add_remove:str,first_role:discord.Role,second_role:discord.Role):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        author = ctx.author
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if add_remove.lower() in ['добавить','add','доб']:
@@ -540,19 +669,37 @@ class Moderation(commands.Cog):
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                 await ctx.send(embed=emb)
             else:
-                await ctx.send(f'**❌ {author.mention} вы не ввели один из аргументов (add,remove).**')
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Введённый вами модуль "{add_remove.lower()}" не подходит, попробуйте Add,Remove**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    async def have_commander_role(self,ctx):
+        with open(filename, mode='r') as f:
+            json_data=json.load(f)
+        if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']!=0:
+            role=ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role'])
+            return role in ctx.author.roles
+        else:
+            emb=discord.Embed(
+                colour=discord.Colour.red(),
+                description='❌ **Роль командующего ботом не установлена, для начала установите**'
+            )
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+            await ctx.send(embed=emb)
     @commands.command(aliases=['dm'])
-    @commands.has_permissions(administrator=True)
     async def лс(self,ctx,member: discord.Member):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
-        with open(filename,mode='w') as f:
+        with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(administrator=True) or commands.has_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']):
+            if commands.has_permissions(administrator=True) or commands.check(await Moderation.have_commander_role):
                 try:
                     messages = await member.dm_channel.history().flatten()
                     all_messages=''
@@ -604,6 +751,13 @@ class Moderation(commands.Cog):
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                         await ctx.send(embed=emb)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Недостаточно прав, необходимо иметь administrator или {json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
     @commands.command(aliases=['report'])
@@ -615,8 +769,8 @@ class Moderation(commands.Cog):
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][ctx.guid.id][1]['moderation']=='on':
-            if json_data[0][str(ctx.guild.id)][1]['Moderation-Role']!=0:
-                role = discord.utils.get(ctx.guild.roles,id=json_data[0][str(ctx.guild.id)][1]['Moderation-Role'])
+            if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']!=0:
+                role = discord.utils.get(ctx.guild.roles,id=json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role'])
                 filtered=list(filter(lambda x: role in x.roles, ctx.guild.members))
                 for member in filtered:
                     emb = discord.Embed(
@@ -628,7 +782,7 @@ class Moderation(commands.Cog):
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     await member.send(embed=emb)
             else:
-                await ctx.send(f'❌ **Не задана мод роль, невозможно отправить репорт*')
+                await ctx.send(f'❌ **Не задана модерационная роль, невозможно отправить репорт*')
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
 def setup(client):
