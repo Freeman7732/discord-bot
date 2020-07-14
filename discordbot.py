@@ -102,8 +102,7 @@ async def reloading(ctx, extensions):
     def is_me(m):
         return m.author==ctx.author
     await ctx.channel.purge(limit=1,check=is_me)
-    commands.Bot.unload_extension(client,name=f'cogs.{extensions}')
-    commands.Bot.load_extension(client,name=f'cogs.{extensions}')
+    commands.Bot.reload_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
         description='✅ **Reloaded**'
@@ -185,7 +184,7 @@ async def on_command_error(ctx,error):
     elif isinstance(error, commands.CommandNotFound):
         emoji=client.get_emoji(727919178547462214)
         unknown_command=str(error).split('"')[1]
-        emb = discord.Embed(description=f'**{emoji} {author.mention}, прописанная вами команда "{unknown_command}"" не найдена!**', colour=discord.Color.red())
+        emb = discord.Embed(description=f'**{emoji} {author.mention}, прописанная вами команда "{unknown_command}" не найдена!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
         emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
         await ctx.send(embed=emb,delete_after=10.0)
