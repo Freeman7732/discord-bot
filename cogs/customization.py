@@ -1,5 +1,6 @@
 import discord
 import json
+from typing import Optional
 from discord.ext import commands
 filename='all_data.json'
 
@@ -7,7 +8,7 @@ class customization(commands.Cog):
     def __init__(self,client):
         self.client=client
     @commands.command(aliases=['p','п','префикс'])
-    async def prefix(self,ctx,new_prefix:str=None):
+    async def prefix(self,ctx,new_prefix:Optional[str]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
@@ -25,23 +26,36 @@ class customization(commands.Cog):
                             json.dump(json_data,f,indent=2,ensure_ascii=False)
                     emb=discord.Embed(
                         colour=discord.Color.green(),
-                        description=f'✅ **{new_prefix} - новый префикс**'
+                        description=f'✅ **{json_data[0][str(ctx.guild.id)][0]["prefix"]} - новый префикс**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
                     await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description='❌ **Недостаточно прав, необходимо иметь Управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Color.red(),
                     description=f'❌ **Длина префикса не должна превышать 3 символа!**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                await ctx.send(embed=emb)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send(embed=discord.Embed(colour=discord.Color.orange(),description=f'☢️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'))
+            emb=discord.Embed(
+                colour=discord.Colour.orange(),
+                description=f'☢️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'
+            )
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+            await ctx.send(embed=emb)
     @commands.command(aliases=['bot-commander','управляющий','командир','bot commander'])
     @commands.has_permissions(administrator=True)
-    async def botcommander(self,ctx,enable_or_disable:str,role:discord.Role=None):
+    async def botcommander(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
@@ -254,14 +268,23 @@ class customization(commands.Cog):
                 with open(filename, mode='w') as f:
                     try:
                         json_data[0][str(ctx.guild.id)][0]['moderation']='on'
-                        json_data[0][str(ctx.guild.id)][1]['muted']=[]
-                        json_data[0][str(ctx.guild.id)][1]['Moderation-Role']=0
+                        json_data[0][str(ctx.guild.id)][1]['moderation']={}
+                        json_data[0][str(ctx.guild.id)][1]['moderation']['muted']=[]
+                        json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=0
                     except:
                         print('Ошибка №2 команда enable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 if discord.utils.find(lambda role: role.name=='HC_Muted',ctx.guild.roles)==None:
-                    await ctx.guild.create_role(name='HC_Muted',colour=discord.Colour.from_rgb(0,0,0),permissions=discord.Permissions(send_messages=False),reason='For mutes')
+                    await ctx.guild.create_role(
+                        name='HC_Muted',
+                        colour=discord.Colour.from_rgb(105,105,105),
+                        position=ctx.guild.get_member(682484467272908809).top_role.position-1,
+                        reason='For mutes'
+                    )
+                    role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
+                    for channel in ctx.guild.text_channels:
+                        await channel.set_permissions(role,send_messages=False)
                 emb=discord.Embed(
                     colour=discord.Color.green(),
                     description=f'✅ **Модерационный модуль включен в {ctx.guild.name}**'
@@ -505,8 +528,7 @@ class customization(commands.Cog):
                 with open(filename, mode='w') as f:
                     try:
                             json_data[0][str(ctx.guild.id)][0]['moderation']='off'
-                            json_data[0][str(ctx.guild.id)][1].pop('muted')
-                            json_data[0][str(ctx.guild.id)][1].pop('Moderation-Role')
+                            json_data[0][str(ctx.guild.id)][1].pop('moderation')
                     except:
                         print('Ошибка №2 команда disable')
                     else:
@@ -675,7 +697,7 @@ class customization(commands.Cog):
             await ctx.send(embed=emb,delete_after=15.0)
     @commands.command(aliases=['мод-роль','mod-role','mod role','мод роль'])
     @commands.has_permissions(administrator=True)
-    async def mod_role(self,ctx,enable_or_disable:str,role:discord.Role=None):
+    async def mod_role(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
@@ -692,7 +714,7 @@ class customization(commands.Cog):
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 emb = discord.Embed(
                     colour=discord.Color.green(),
-                    description=f'✅ **{role.name} установлена как роль модерации**'
+                    description=f'✅ **"{role.name}" установлена как роль модерации**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
