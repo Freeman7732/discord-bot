@@ -30,7 +30,8 @@ def something0():
 def get_prefix(client, message):
     with open(filename, mode='r') as f:
         json_data = json.load(f)
-    return json_data[0][str(message.guild.id)][0]['prefix']
+    if message.guild!=None:
+        return json_data[0][str(message.guild.id)][0]['prefix']
 client = commands.Bot(command_prefix=get_prefix)
 client.remove_command('help')
 @client.event
@@ -96,7 +97,7 @@ async def unload(ctx, extensions):
     )
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
     await ctx.send(embed=emb)
-@client.command()
+@client.command(aliases=['reload'])
 @commands.is_owner()
 async def reloading(ctx, extensions):
     def is_me(m):
@@ -111,7 +112,7 @@ async def reloading(ctx, extensions):
     await ctx.send(embed=emb)
 @client.command(aliases=['add-premium','premium','add premium'])
 @commands.is_owner()
-async def premiumfy(ctx,GuilD:discord.Guild):
+async def premiumfy(ctx,Guild:discord.Guild):
     def is_me(m):
         return m.author==ctx.author
     await ctx.channel.purge(limit=1,check=is_me)
@@ -126,7 +127,7 @@ async def premiumfy(ctx,GuilD:discord.Guild):
             json.dump(json_data,f,indent=2,ensure_ascii=False)
     emb=discord.Embed(
         colour=discord.Colour.green(),
-        description=f'✅ **Премиум включен в {GuilD.name}**'
+        description=f'✅ **Премиум включен в {Guild.name}**'
     )
     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
