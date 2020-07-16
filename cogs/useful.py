@@ -46,7 +46,7 @@ class useful(commands.Cog):
                 f"⚫ **Оффлайн:** {len(list(filter(lambda x: x.status == discord.Status.offline, ctx.guild.members)))}\n"
                 f"🛡️ **Уровень верификации:** {ctx.guild.verification_level}\n"
                 f"🎹 **Всего каналов:** {len(ctx.guild.channels)}\n"
-                f"🔊 **Голосовых каналов:** {len(ctx.guild.voice_channels)}\\n"
+                f"🔊 **Голосовых каналов:** {len(ctx.guild.voice_channels)}\n"
                 f"⌨️ **Текстовых каналов:** {len(ctx.guild.text_channels)}\n"
                 f"💼 **Всего ролей:** {len(ctx.guild.roles)}\n"
                 f"🙂 **Людей на сервере:** {ctx.guild.member_count}\n"
