@@ -53,7 +53,7 @@ class customization(commands.Cog):
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
             await ctx.send(embed=emb)
-    @commands.command(aliases=['bot-commander','управляющий','командир','bot commander'])
+    @commands.command(aliases=['bot-commander','управляющий','командир','командер'])
     @commands.has_permissions(administrator=True)
     async def botcommander(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
         def is_me(m):
@@ -276,14 +276,13 @@ class customization(commands.Cog):
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 if discord.utils.find(lambda role: role.name=='HC_Muted',ctx.guild.roles)==None:
-                    position_integer=ctx.guild.get_member(self.client.user.id).top_role.position-1
                     await ctx.guild.create_role(
                         name='HC_Muted',
                         colour=discord.Colour.from_rgb(105,105,105),
-                        position=position_integer,
                         reason='For mutes'
                     )
                     role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
+                    await role.edit(position=ctx.guild.get_member(682484467272908809).top_role.position-1)
                     for channel in ctx.guild.text_channels:
                         await channel.set_permissions(role,send_messages=False)
                 emb=discord.Embed(
@@ -696,7 +695,7 @@ class customization(commands.Cog):
             )
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
             await ctx.send(embed=emb,delete_after=15.0)
-    @commands.command(aliases=['мод-роль','mod-role','mod role','мод роль'])
+    @commands.command(aliases=['мод-роль','mod-role'])
     @commands.has_permissions(administrator=True)
     async def mod_role(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
         def is_me(m):
