@@ -110,7 +110,7 @@ async def reloading(ctx, extensions):
     )
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
     await ctx.send(embed=emb)
-@client.command(aliases=['add-premium','premium','add premium'])
+@client.command(aliases=['add-premium','premium'])
 @commands.is_owner()
 async def premiumfy(ctx,Guild:discord.Guild):
     def is_me(m):
