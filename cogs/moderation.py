@@ -649,7 +649,7 @@ class Moderation(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['mass_role','масс_роль','mass-role','mass role','масс-роль','масс роль'])
+    @commands.command(aliases=['mass_role','масс_роль','mass-role','масс-роль'])
     @commands.has_permissions(manage_roles=True)
     async def массроль(self,ctx,add_remove:str,first_role:discord.Role,second_role:discord.Role):
         def is_me(m):
