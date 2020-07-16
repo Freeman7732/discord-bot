@@ -276,10 +276,11 @@ class customization(commands.Cog):
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                 if discord.utils.find(lambda role: role.name=='HC_Muted',ctx.guild.roles)==None:
+                    position_integer=ctx.guild.get_member(self.client.user.id).top_role.position-1
                     await ctx.guild.create_role(
                         name='HC_Muted',
                         colour=discord.Colour.from_rgb(105,105,105),
-                        position=ctx.guild.get_member(682484467272908809).top_role.position-1,
+                        position=position_integer,
                         reason='For mutes'
                     )
                     role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
