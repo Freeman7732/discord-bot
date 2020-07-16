@@ -120,7 +120,7 @@ async def premiumfy(ctx,Guild:discord.Guild):
         json_data=json.load(f)
     with open(filename, mode='w') as f:
         try:
-            json_data[0][str(GuilD.id)][0]['premium']='on'
+            json_data[0][str(Guild.id)][0]['premium']='on'
         except:
             print('Ошибка №0 команда add-premium')
         else:
