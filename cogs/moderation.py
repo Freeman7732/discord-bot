@@ -318,33 +318,49 @@ class Moderation(commands.Cog):
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
-                emb = discord.Embed(
-                    colour=discord.Colour.red(),
-                    description=(
-                        f'**Сервер:** {ctx.guild.name}\n'
-                        f'**Автор:** {ctx.author.mention}\n'
-                        '**Действие:** Предупреждение\n'
-                        f'**Причина:** {reason}'
+            if member!=ctx.author:
+                if member.top_role<=ctx.author.top_role:
+                    if commands.has_permissions(kick_members=True) or commands.has_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']):
+                        emb = discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=(
+                                f'**Сервер:** {ctx.guild.name}\n'
+                                f'**Автор:** {ctx.author.mention}\n'
+                                '**Действие:** Предупреждение\n'
+                                f'**Причина:** {reason}'
+                            )
+                        )
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                        emb1 = discord.Embed(
+                            colour=discord.Colour.from_rgb(255,255,0),
+                            description=(
+                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                '**Действие:** Предупреждение\n'
+                                f'**Причина:** {reason}'
+                            )
+                        )
+                        emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                        await member.send(embed=emb)
+                        await ctx.send(embed=emb1)      
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **Недостаточно прав, необходимо иметь kick members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Ваша роль недостаточно высока для мута данного человека**'
                     )
-                )
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
-                emb1 = discord.Embed(
-                    colour=discord.Colour.from_rgb(255,255,0),
-                    description=(
-                        f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                        '**Действие:** Предупреждение\n'
-                        f'**Причина:** {reason}'
-                    )
-                )
-                emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
-                await member.send(embed=emb)
-                await ctx.send(embed=emb1)      
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
-                    description=f'❌ **Недостаточно прав, необходимо иметь kick members или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
+                    description=f'❌ **Не пытайтесь замутить самого себя**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb,delete_after=10.0)
@@ -412,7 +428,7 @@ class Moderation(commands.Cog):
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['разбан','анбан'])
-    async def unban(self,ctx,user:discord.User):
+    async def unban(self,ctx,user:discord.abc.User):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
