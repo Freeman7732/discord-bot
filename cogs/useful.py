@@ -2,6 +2,7 @@ import discord
 import json
 import requests
 import googletrans
+from typing import Optional
 from googletrans import Translator
 from discord.ext import commands
 filename='all_data.json'
@@ -58,7 +59,7 @@ class useful(commands.Cog):
         embed.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
         await ctx.send(embed=embed)
     @commands.command(aliases=['user'])
-    async def юзер(self,ctx,member:discord.Member=None):
+    async def юзер(self,ctx,member:Optional[discord.Member]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
@@ -90,7 +91,7 @@ class useful(commands.Cog):
             emb.set_footer(text=f'ID: {author.id}')
             await ctx.send(embed=emb)
     @commands.command(aliases=['avatar'])
-    async def аватар(self,ctx,member:discord.Member=None):
+    async def аватар(self,ctx,member:Optional[discord.Member]):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
@@ -103,7 +104,7 @@ class useful(commands.Cog):
             emb.set_image(url=ctx.author.avatar_url)
             await ctx.send(embed=emb)
     @commands.command(aliases=['covid'])
-    async def ковид(self,ctx, country:str):
+    async def ковид(self,ctx,country:str):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
