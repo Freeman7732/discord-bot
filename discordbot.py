@@ -80,7 +80,7 @@ async def load(ctx, extensions):
     commands.Bot.load_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
-        description='✅ **Loaded**'
+        description=f'✅ **Loaded {extensions}**'
     )
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
     await ctx.send(embed=emb)
@@ -93,7 +93,7 @@ async def unload(ctx, extensions):
     commands.Bot.unload_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
-        description='✅ **Unloaded**'
+        description=f'✅ **Unloaded {extensions}**'
     )
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
     await ctx.send(embed=emb)
@@ -106,7 +106,7 @@ async def reloading(ctx, extensions):
     commands.Bot.reload_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
-        description='✅ **Reloaded**'
+        description=f'✅ **Reloaded {extensions}**'
     )
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
     await ctx.send(embed=emb)
