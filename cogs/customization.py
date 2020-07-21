@@ -9,9 +9,7 @@ class customization(commands.Cog):
         self.client=client
     @commands.command(aliases=['p','п','префикс'])
     async def prefix(self,ctx,new_prefix:Optional[str]):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if new_prefix!=None:
@@ -29,7 +27,7 @@ class customization(commands.Cog):
                         description=f'✅ **{json_data[0][str(ctx.guild.id)][0]["prefix"]} - новый префикс**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -51,14 +49,12 @@ class customization(commands.Cog):
                 description=f'☢️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'
             )
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
             await ctx.send(embed=emb)
     @commands.command(aliases=['bot-commander','управляющий','командир','командер'])
     @commands.has_permissions(administrator=True)
     async def botcommander(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if enable_or_disable.lower() in ['enable','вкл','включить']:
@@ -76,7 +72,7 @@ class customization(commands.Cog):
                         description=f'✅ **{role.mention} установлена как роль управлающего ботом**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -106,7 +102,7 @@ class customization(commands.Cog):
                     description=f'✅ **Роль управляющего ботом успешно сброшена**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -126,9 +122,7 @@ class customization(commands.Cog):
     @commands.command(aliases=['member-agree','member agree','верефикация','подтверждение'])
     @commands.has_permissions(manage_guild=True)
     async def member_agree(self,ctx,enable_or_disable:str,channel:discord.TextChannel=None,role:discord.Role=None):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if enable_or_disable.lower() in ['enable','вкл','включить'] and channel!=None and role!=None:
@@ -181,9 +175,7 @@ class customization(commands.Cog):
     @commands.command(aliases=['вкл','включить'])
     @commands.has_permissions(manage_guild=True)
     async def enable(self,ctx,module:str):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if module.lower() in ['lvl','лвл','levels','level','левел']:
@@ -212,7 +204,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модуль LvL включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -253,7 +245,7 @@ class customization(commands.Cog):
                     description=f'✅ **Экономический модуль включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -290,7 +282,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модерационный модуль включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -315,7 +307,7 @@ class customization(commands.Cog):
                     description=f'✅ **Авто-модерационный модуль включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -344,7 +336,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модуль рулеток включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -372,7 +364,7 @@ class customization(commands.Cog):
                         description=f'✅ **Диджейский модуль включен в {ctx.guild.name}**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -407,7 +399,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модуль логгирования включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -446,7 +438,7 @@ class customization(commands.Cog):
                     description=f'✅ **Игровой модуль включен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -466,9 +458,7 @@ class customization(commands.Cog):
     @commands.command(aliases=['выкл','выключить'])
     @commands.has_permissions(manage_guild=True)
     async def disable(self,ctx,module:str):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if module.lower() in ['lvl','лвл','levels','level','левел']:
@@ -487,7 +477,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модуль  LvL выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -513,7 +503,7 @@ class customization(commands.Cog):
                     description=f'✅ **Экономический модуль выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -538,7 +528,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модерационный модуль выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -563,7 +553,7 @@ class customization(commands.Cog):
                     description=f'✅ **Авто-модерационный модуль выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -590,7 +580,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модуль раздач выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -618,7 +608,7 @@ class customization(commands.Cog):
                         description=f'✅ **Диджейский модуль выключен в {ctx.guild.name}**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -652,7 +642,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модуль логгирования выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -678,7 +668,7 @@ class customization(commands.Cog):
                     description=f'✅ **Игровой модуль выключен в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -698,9 +688,7 @@ class customization(commands.Cog):
     @commands.command(aliases=['мод-роль','mod-role'])
     @commands.has_permissions(administrator=True)
     async def mod_role(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
@@ -717,7 +705,7 @@ class customization(commands.Cog):
                     description=f'✅ **"{role.name}" установлена как роль модерации**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             elif enable_or_disable.lower() in ['disable','выкл','выключить']:
                 with open(filename, mode='w') as f:
@@ -732,7 +720,7 @@ class customization(commands.Cog):
                     description=f'✅ **Модерационная роль выключена в {ctx.guild.name}**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -747,9 +735,7 @@ class customization(commands.Cog):
     @commands.command(aliases=['лог_сеттингс','настройки_логов','настроить_логи'])
     @commands.has_permissions(manage_guild=True)
     async def logs_settings(self,ctx,element:str,channel:discord.TextChannel):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['logs']=='on':
@@ -778,9 +764,7 @@ class customization(commands.Cog):
     @commands.command(aliases=['ignore-guilds','ignore guilds'])
     @commands.has_permissions(manage_guild=True)
     async def ignore_guilds(self,ctx,guild:discord.Guild):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['mod-automod']=='on':
@@ -796,16 +780,14 @@ class customization(commands.Cog):
                 description=f'✅ **{guild.name} успешно занесена в список игнорируемых серверов**'
             )
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
-            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
             await ctx.send(embed=emb)
         else:
             await ctx.send('**❌ Для начала включите элемент MOD-AUTOMOD в настройках!**')
     @commands.command(aliases=['custom_roles','настроить_роли','настройка_ролей','set_roles','set-roles'])
     @commands.has_permissions(manage_guild=True)
     async def roles_settings(self,ctx,module:str,role:discord.Role,number:int=None):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['DJ']=='on':
@@ -822,7 +804,7 @@ class customization(commands.Cog):
                     description=f'✅ **Роль {role.name} успешно установлена, как роль DJ-я'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -830,7 +812,7 @@ class customization(commands.Cog):
                     description='❌ **На данный момент доступен модуль "DJ" в котором можно указать параметр "role"**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
         elif json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
             if module.lower() in ['lvl_roles','roles_lvl','лвл_роли','роли_лвл','lvl_role','лвл_роль','lvl-roles','roles-lvl','лвл-роли','роли-лвл','lvl-role','лвл-роль']:
@@ -847,7 +829,7 @@ class customization(commands.Cog):
                         description=f'✅ **Роль {role.name} успешно установлена, как роль за {number} лвл'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -855,7 +837,7 @@ class customization(commands.Cog):
                         description='❌ **Указанное вами число больше ста либо меньше нуля, что противоречит лимитам лвла**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
@@ -863,16 +845,14 @@ class customization(commands.Cog):
                     description='❌ **На данный момент доступен модуль "lvl-Role" в котором можно указать параметр "role" и под. параметр "number"**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}')
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
         else:
             await ctx.send('**❌ Для начала включите элемент LvL или DJ в настройках!**')
     @commands.command(aliases=['custom_channels','настроить_каналы','настройка_каналов','set_channels'])
     @commands.has_permissions(manage_guild=True)
     async def channel_settings(self,ctx,element:str,channel:discord.TextChannel):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['lvl']=='on':
@@ -921,9 +901,7 @@ class customization(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент LVL или ECONOMY в настройках!**')
     @commands.command(aliases=['restart'])
     async def перезапустить(self,ctx,module:str):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
