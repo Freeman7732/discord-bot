@@ -12,9 +12,7 @@ class useful(commands.Cog):
         self.client=client
     @commands.command(aliases=['information','информация','инфо'])
     async def info(self,ctx):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         emb = discord.Embed(
             title='**Информация о боте**',
             colour=discord.Colour.orange(),
@@ -30,9 +28,7 @@ class useful(commands.Cog):
         await ctx.send(embed=emb)
     @commands.command(aliases=['сервер'])
     async def server(self,ctx):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         embed = discord.Embed(
             title=f"**{ctx.guild.name}**",
             colour=discord.Color.orange(),
@@ -56,13 +52,11 @@ class useful(commands.Cog):
         )
         embed.set_thumbnail(url=ctx.guild.icon_url)
         embed.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-        embed.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}')
+        embed.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=embed)
     @commands.command(aliases=['user'])
     async def юзер(self,ctx,member:Optional[discord.Member]):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         if member!=None:
             emb = discord.Embed(title=f'**Информация о пользователе "{member.display_name}":**',colour=discord.Color.orange())
             emb.add_field(name='',value='Основная информация')
@@ -92,9 +86,7 @@ class useful(commands.Cog):
             await ctx.send(embed=emb)
     @commands.command(aliases=['avatar'])
     async def аватар(self,ctx,member:Optional[discord.Member]):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         if member!=None:
             emb = discord.Embed(title=f'Аватар **{member.display_name}**:',colour=discord.Color.orange())
             emb.set_image(url=member.avatar_url)
@@ -105,9 +97,7 @@ class useful(commands.Cog):
             await ctx.send(embed=emb)
     @commands.command(aliases=['covid'])
     async def ковид(self,ctx,country:str):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         if Translator().detect(country).lang=='ru':
             for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
                 if item['country'] == Translator().translate(country,src='ru',dest='en'):
