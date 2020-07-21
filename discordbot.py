@@ -74,9 +74,7 @@ async def on_guild_remove(guild):
 @client.command()
 @commands.is_owner()
 async def load(ctx, extensions):
-    def is_me(m):
-        return m.author==ctx.author
-    await ctx.channel.purge(limit=1,check=is_me)
+    await ctx.message.delete()
     commands.Bot.load_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
@@ -87,9 +85,7 @@ async def load(ctx, extensions):
 @client.command()
 @commands.is_owner()
 async def unload(ctx, extensions):
-    def is_me(m):
-        return m.author==ctx.author
-    await ctx.channel.purge(limit=1,check=is_me)
+    await ctx.message.delete()
     commands.Bot.unload_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
@@ -100,9 +96,7 @@ async def unload(ctx, extensions):
 @client.command(aliases=['reload'])
 @commands.is_owner()
 async def reloading(ctx, extensions):
-    def is_me(m):
-        return m.author==ctx.author
-    await ctx.channel.purge(limit=1,check=is_me)
+    await ctx.message.delete()
     commands.Bot.reload_extension(client,name=f'cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
@@ -113,9 +107,7 @@ async def reloading(ctx, extensions):
 @client.command(aliases=['add-premium','premium'])
 @commands.is_owner()
 async def premiumfy(ctx,Guild:discord.Guild):
-    def is_me(m):
-        return m.author==ctx.author
-    await ctx.channel.purge(limit=1,check=is_me)
+    await ctx.message.delete()
     with open(filename, mode='r') as f:
         json_data=json.load(f)
     with open(filename, mode='w') as f:
@@ -136,12 +128,20 @@ async def premiumfy(ctx,Guild:discord.Guild):
 async def on_message(message):
     if message.channel!=discord.DMChannel:
         await client.process_commands(message)
+    if client.user.mentioned_in(message) and message.guild!=None:
+        with open(filename,mode='r') as f:
+            json_data=json.load(f)
+        emb=discord.Embed(
+            colour=discord.Colour.orange(),
+            description=f'☢️ **Префикс бота в {message.guild.name}: {json_data[0][str(message.guild.id)][0]["prefix"]}**'
+        )
+        emb.set_author(name=f'{message.author.name}#{message.author.discriminator}',icon_url=message.author.avatar_url)
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        await message.channel.send(embed=emb)
 @client.event
 async def on_command_error(ctx,error):
     author=ctx.author
-    def is_me(m):
-        return m.author==ctx.author
-    await ctx.channel.purge(limit=1,check=is_me)
+    await ctx.message.delete()
     if isinstance(error, commands.CommandOnCooldown):
         emoji=client.get_emoji(727919178547462214)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, ошибка попробуйте через {error.retry_after:.0f}s !**', colour=discord.Color.dark_green())
