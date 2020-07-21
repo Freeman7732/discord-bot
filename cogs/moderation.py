@@ -17,7 +17,7 @@ class Moderation(commands.Cog):
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if member!=author:
-            if author.top_role.permissions>member.top_role.permissions:
+            if author.top_role>member.top_role:
                 if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
                     if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
                         if ctx.author.guild_permissions.kick_members==True:
@@ -208,7 +208,7 @@ class Moderation(commands.Cog):
                                         colour=discord.Colour.red(),
                                         description=f'❌ **{ctx.author.mention} в введенном вами {time_name} не удалось распознать время**'
                                     )
-                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                     await ctx.send(embed=emb,delete_after=10.0)
                             else:
@@ -216,7 +216,7 @@ class Moderation(commands.Cog):
                                     colour=discord.Colour.red(),
                                     description=f'❌ **{member.mention} уже замьючен**'
                                 )
-                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                         else:
@@ -224,7 +224,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь право кикать участников**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -415,7 +415,7 @@ class Moderation(commands.Cog):
                                         colour=discord.Colour.red(),
                                         description=f'❌ **{ctx.author.mention} в введенном вами {time_name} не удалось распознать время**'
                                     )
-                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                     await ctx.send(embed=emb,delete_after=10.0)
                             else:
@@ -423,7 +423,7 @@ class Moderation(commands.Cog):
                                     colour=discord.Colour.red(),
                                     description=f'❌ **{member.mention} уже замьючен**'
                                 )
-                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                         else:
@@ -431,7 +431,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=10.0)
@@ -440,14 +440,14 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Ваша роль недостаточно высока для мута данного человека**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             emb=discord.Embed(
                 colour=discord.Colour.red(),
                 description=f'❌ **Не пытайтесь замутить самого себя**'
             )
-            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
             await ctx.send(embed=emb,delete_after=10.0)
     @commands.command(aliases=['unmute'])
     async def анмут(self,ctx,member:discord.Member,reason:Optional[str]):
@@ -482,7 +482,7 @@ class Moderation(commands.Cog):
                                 f'**Причина:** {reason}'
                             )
                         )
-                        emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await member.send(embed=emb)
                         await ctx.send(embed=emb1)
@@ -496,7 +496,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **У {member.mention} нет роли {role.mention}'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                         else:
@@ -504,7 +504,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **У {member.mention} нет роли {role.mention}'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -512,7 +512,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь право кикать участников или {json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]}**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -541,7 +541,7 @@ class Moderation(commands.Cog):
                                 f'**Причина:** {reason}'
                             )
                         )
-                        emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await member.send(embed=emb)
                         await ctx.send(embed=emb1)
@@ -555,7 +555,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **У {member.mention} нет роли {role.mention}'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                         else:
@@ -563,7 +563,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **У {member.mention} нет роли {role.mention}'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -571,7 +571,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)  
@@ -582,7 +582,7 @@ class Moderation(commands.Cog):
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if member!=ctx.author:
-                if member.top_role.permissions<ctx.author.top_role.permissions:
+                if member.top_role<ctx.author.top_role:
                     if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
                         if ctx.author.guild_permissions.kick_members==True:
                             emb = discord.Embed(
@@ -603,7 +603,7 @@ class Moderation(commands.Cog):
                                     f'**Причина:** {reason}'
                                 )
                             )
-                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.send(embed=emb)
                             await ctx.send(embed=emb1)      
@@ -612,7 +612,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь право кикать участников**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -634,7 +634,7 @@ class Moderation(commands.Cog):
                                     f'**Причина:** {reason}'
                                 )
                             )
-                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.send(embed=emb)
                             await ctx.send(embed=emb1)      
@@ -643,21 +643,21 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
                         description=f'❌ **Ваша роль недостаточно высока для варна данного человека**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
                     description=f'❌ **Не пытайтесь предупредить самого себя**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=10.0)
@@ -669,7 +669,7 @@ class Moderation(commands.Cog):
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if member!=author:
-                if ctx.author.top_role.permissions>member.top_role.permissions:
+                if ctx.author.top_role>member.top_role:
                     if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
                         if ctx.author.guild_permissions.ban_members==True:
                             emb = discord.Embed(
@@ -680,7 +680,7 @@ class Moderation(commands.Cog):
                                     f'**Причина:** {reason}'
                                 )
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             emb1 = discord.Embed(
                                 colour=discord.Colour.red(),
@@ -700,7 +700,7 @@ class Moderation(commands.Cog):
                                     colour=discord.Colour.red(),
                                     description=f'❌ **Не удалось забанить {member.mention} попробуйте сделать это вручную**'
                                 )
-                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb)
                             else:
@@ -710,7 +710,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь право банить участников**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -722,7 +722,7 @@ class Moderation(commands.Cog):
                                     f'**Причина:** {reason}'
                                 )
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             emb1 = discord.Embed(
                                 colour=discord.Colour.red(),
@@ -742,7 +742,7 @@ class Moderation(commands.Cog):
                                     colour=discord.Colour.red(),
                                     description=f'❌ **Не удалось забанить {member.mention} попробуйте сделать это вручную**'
                                 )
-                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb)
                             else:
@@ -752,14 +752,14 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
                         description=f'❌ **Не пытайтесь забанить того, чья роль выше вашей**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
@@ -767,7 +767,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Не пытайтесь забанить самого себя**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
@@ -787,7 +787,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.red(),
                             description=f'❌ **{user.name}#{user.discriminator} не забанен**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         emb=discord.Embed(
@@ -797,7 +797,7 @@ class Moderation(commands.Cog):
                                 '**Действие:** Анбан'
                             )
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.guild.unban(user)
                         await ctx.send(embed=emb)
@@ -806,7 +806,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь право банить участников**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -817,7 +817,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.red(),
                             description=f'❌ **{user.name}#{user.discriminator} не забанен**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         emb=discord.Embed(
@@ -827,7 +827,7 @@ class Moderation(commands.Cog):
                                 '**Действие:** Анбан'
                             )
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.guild.unban(user)
                         await ctx.send(embed=emb)
@@ -836,7 +836,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('❌ **Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
@@ -847,7 +847,7 @@ class Moderation(commands.Cog):
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if member!=ctx.author:
-                if ctx.author.top_role.permissions>member.top_role.permissions:
+                if ctx.author.top_role>member.top_role:
                     if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
                         if ctx.author.guild_permissions.kick_members==True:
                             emb=discord.Embed(
@@ -869,7 +869,7 @@ class Moderation(commands.Cog):
                                     f'**Причина:** {reason}'
                                 )
                             )
-                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             try:
                                 await member.send(embed=emb)
@@ -879,7 +879,7 @@ class Moderation(commands.Cog):
                                     colour=discord.Colour.red(),
                                     description=f'❌ **Не удалось забанить {member.mention} попробуйте сделать это вручную**'
                                 )
-                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                             else:
@@ -889,7 +889,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь право кикать участников**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -912,7 +912,7 @@ class Moderation(commands.Cog):
                                     f'**Причина:** {reason}'
                                 )
                             )
-                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             try:
                                 await member.send(embed=emb)
@@ -922,7 +922,7 @@ class Moderation(commands.Cog):
                                     colour=discord.Colour.red(),
                                     description=f'❌ **Не удалось забанить {member.mention} попробуйте сделать это вручную**'
                                 )
-                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                             else:
@@ -932,14 +932,14 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
                         description=f'❌ **Ваша роль недостаточно высока для мута данного человека**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
@@ -947,7 +947,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Не пытайтесь кикнуть самого себя**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
@@ -972,7 +972,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.red(),
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await ctx.send(embed=emb)
                     else:
@@ -987,7 +987,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.red(),
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await channel.send(embed=emb)
                 else:
@@ -995,7 +995,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь право управлять каналами**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -1011,7 +1011,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.red(),
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await ctx.send(embed=emb)
                     else:
@@ -1026,7 +1026,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.red(),
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await channel.send(embed=emb)
                 else:
@@ -1034,7 +1034,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
@@ -1058,7 +1058,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
@@ -1073,7 +1073,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await channel.send(embed=emb,delete_after=10.0)
                 else:
@@ -1081,7 +1081,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь право управлять каналами**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -1097,7 +1097,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
@@ -1112,7 +1112,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
                         await channel.send(embed=emb,delete_after=10.0)
                 else:
@@ -1120,7 +1120,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
@@ -1145,7 +1145,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{count} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
@@ -1154,7 +1154,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{number} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -1162,7 +1162,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь право управлять каналами**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
@@ -1179,7 +1179,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{count} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
@@ -1188,7 +1188,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{number} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -1196,7 +1196,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
@@ -1217,7 +1217,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.green(),
                     description=f'✅ **{count} людей успешно получили роль {second_role.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             elif add_remove.lower() in ['убрать','rm','remove','уб']:
@@ -1230,7 +1230,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.green(),
                     description=f'✅ **У {count} людей успешно удалена роль {second_role.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -1238,7 +1238,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Введённый вами параметр "{add_remove.lower()}" не подходит, попробуйте Add,Remove**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
@@ -1264,7 +1264,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1272,7 +1272,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                     except AttributeError:
@@ -1290,7 +1290,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1298,7 +1298,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                 else:
@@ -1306,7 +1306,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь права администратора**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles:
@@ -1324,7 +1324,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1332,7 +1332,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     except AttributeError:
@@ -1350,7 +1350,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1358,7 +1358,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -1366,7 +1366,7 @@ class Moderation(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}"**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
@@ -1386,7 +1386,7 @@ class Moderation(commands.Cog):
                         colour=discord.Color.red(),
                         description=f'{author.mention} **Отправил вам репорт - {arg}**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await member.send(embed=emb)
             else:
@@ -1394,7 +1394,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Роль модерации не задана, невозможно отправить репорт'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
