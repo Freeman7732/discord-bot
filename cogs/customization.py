@@ -26,7 +26,7 @@ class customization(commands.Cog):
                         colour=discord.Color.green(),
                         description=f'✅ **{json_data[0][str(ctx.guild.id)][0]["prefix"]} - новый префикс**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
@@ -34,21 +34,21 @@ class customization(commands.Cog):
                         colour=discord.Colour.red(),
                         description='❌ **Недостаточно прав, необходимо иметь Управление сервером**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Color.red(),
                     description=f'❌ **Длина префикса не должна превышать 3 символа!**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             emb=discord.Embed(
                 colour=discord.Colour.orange(),
                 description=f'☢️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'
             )
-            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
             await ctx.send(embed=emb)
     @commands.command(aliases=['bot-commander','управляющий','командир','командер'])
@@ -71,7 +71,7 @@ class customization(commands.Cog):
                         colour=discord.Color.green(),
                         description=f'✅ **{role.mention} установлена как роль управлающего ботом**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
@@ -79,14 +79,14 @@ class customization(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Роль командира бота занята ролью {ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).mention}, отключите её прежде чем включать**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
                     description=f'❌ **Не указан параметр Role**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
         elif enable_or_disable.lower() in ['disable','выкл','выключить']:
             if json_data[0][str(ctx.guild.id)][1]['bot-commander-role']!=0:
@@ -101,7 +101,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Роль управляющего ботом успешно сброшена**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -109,14 +109,14 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Роль командующего ботом не задана, для начала установите её**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             emb=discord.Embed(
                 colour=discord.Colour.red(),
                 description=f'❌ **Введённый вами параметр "{enable_or_disable.lower()}" не подходит, попробуйте Enable,Disable**'
             )
-            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
             await ctx.send(embed=emb,delete_after=15.0)
     '''
     @commands.command(aliases=['member-agree','member agree','верефикация','подтверждение'])
@@ -139,7 +139,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **{channel.mention} установлен как канал подтверждений, {role.mention} установлена как роль за прохождение проверки**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb)
             else:
                 channel=self.client.get_channel(json_data[0][str(ctx.guild.id)][2]['member-agree'][0])
@@ -147,7 +147,7 @@ class customization(commands.Cog):
                     colour=discord.Color.red(),
                     description='❌ **Для начала выключите {} как канал подтверждений!**'.format(channel.mention)
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb)
         elif enable_or_disable.lower() in ['disable','выкл','выключить'] and channel==None and role==None:
             if len(json_data[0][str(ctx.guild.id)][1]['member-agree'])>0:
@@ -162,14 +162,14 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Канал подтверждений и роль за подтверждение успешно сброшены**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
                     colour=discord.Color.red(),
                     description='❌ **Для начала включите определённый канал, как канал подтверждений!**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb)
     '''
     @commands.command(aliases=['вкл','включить'])
@@ -203,7 +203,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модуль LvL включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -211,7 +211,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модуль LvL уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['economy','экономика','экономи','economics']:
@@ -244,7 +244,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Экономический модуль включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -252,7 +252,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Экономический модуль уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['moderation','модерация','mod','мод']:
@@ -280,7 +280,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модерационный модуль включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -288,7 +288,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модерационный модуль уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
         elif module.lower() in ['auto-mod','automod','автомод','авто-мод','auto_mod','авто_мод']:
             '''
@@ -305,7 +305,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Авто-модерационный модуль включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -313,7 +313,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Авто-модерационный модуль уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['giveaway','гивэвей','раздачи','giveaways']:
@@ -334,7 +334,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модуль рулеток включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -342,7 +342,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модуль рулеток уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['dj','дж','диджей']:
@@ -362,7 +362,7 @@ class customization(commands.Cog):
                         colour=discord.Color.green(),
                         description=f'✅ **Диджейский модуль включен в {ctx.guild.name}**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
@@ -370,14 +370,14 @@ class customization(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **Ваш сервер не преобрёл премиум, для включения диджейского модуля**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
                     description=f'❌ **Диджейский модуль уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['logs','логи','log','лог']:
@@ -397,7 +397,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модуль логгирования включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -405,7 +405,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модуль логгирования уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['games','игры','game','game']:
@@ -436,7 +436,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Игровой модуль включен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -444,7 +444,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Игровой модуль уже включен, если хотите выключить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}disable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         else:
@@ -452,7 +452,7 @@ class customization(commands.Cog):
                 colour=discord.Colour.red(),
                 description=f'❌ **Введённый вами модуль "{module.lower()}" не подходит, попробуйте Economy,LvL,Moderation,AutoMod,Giveaway,DJ,Logs,Games**'
             )
-            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
             await ctx.send(embed=emb,delete_after=15.0)
     @commands.command(aliases=['выкл','выключить'])
     @commands.has_permissions(manage_guild=True)
@@ -475,7 +475,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модуль  LvL выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -483,7 +483,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модуль  LvL уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['economy','экономика','экономи','economics']:
@@ -501,7 +501,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Экономический модуль выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -509,7 +509,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Экономический уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['moderation','модерация','mod','мод']:
@@ -526,7 +526,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модерационный модуль выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -534,7 +534,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модерационный уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
         elif module.lower() in ['auto-mod','automod','автомод','авто-мод','auto_mod','авто_мод']:
             '''
@@ -551,7 +551,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Авто-модерационный модуль выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -559,7 +559,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Авто-модерационный модуль уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['giveaway','гивэвей','раздачи']:
@@ -578,7 +578,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модуль раздач выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -586,7 +586,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модуль раздач уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['dj','дж','диджей']:
@@ -606,7 +606,7 @@ class customization(commands.Cog):
                         colour=discord.Color.green(),
                         description=f'✅ **Диджейский модуль выключен в {ctx.guild.name}**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb)
                 else:
@@ -614,7 +614,7 @@ class customization(commands.Cog):
                         colour=discord.Colour.red(),
                         description=f'❌ **В {ctx.guild.name} не преобретён премиум для включения диджейского модуля**'
                     )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     await ctx.send(embed=emb,delete_after=10.0)
                     await ctx.send(f'{ctx.author.mention} для начала преобретите премиум')
             else:
@@ -622,7 +622,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Диджейский модуль уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['logs','логи','log','лог']:
@@ -640,7 +640,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модуль логгирования выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -648,7 +648,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Модуль логгирования уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['games','игры','game','game']:
@@ -666,7 +666,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Игровой модуль выключен в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -674,7 +674,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Игровой модуль уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0
             '''
         else:
@@ -682,7 +682,7 @@ class customization(commands.Cog):
                 colour=discord.Colour.red(),
                 description=f'❌ **Введённый вами модуль "{module.lower()}" не подходит, попробуйте Economy,LvL,Moderation,AutoMod,Giveaway,DJ,Logs,Games**'
             )
-            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
             await ctx.send(embed=emb,delete_after=15.0)
     @commands.command(aliases=['мод-роль','mod-role'])
     @commands.has_permissions(administrator=True)
@@ -703,7 +703,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **"{role.name}" установлена как роль модерации**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             elif enable_or_disable.lower() in ['disable','выкл','выключить']:
@@ -718,7 +718,7 @@ class customization(commands.Cog):
                     colour=discord.Color.green(),
                     description=f'✅ **Модерационная роль выключена в {ctx.guild.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -726,7 +726,7 @@ class customization(commands.Cog):
                     colour=discord.Colour.red(),
                     description=f'❌ **Введённый вами параметр "{enable_or_disable.lower()}" не подходит, попробуйте Enable, Disable**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png',size=1024))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=15.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
