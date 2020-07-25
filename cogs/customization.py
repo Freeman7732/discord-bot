@@ -694,7 +694,7 @@ class customization(commands.Cog):
             if enable_or_disable.lower() in ['enable','вкл','включить'] and role!=None:
                 with open(filename, mode='w') as f:
                     try:
-                        json_data[0][str(ctx.guild.id)][1]['Moderation-Role']=role.id
+                        json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=role.id
                     except:
                         print('Ошибка №0 команда mod-role')
                     else:
@@ -709,7 +709,7 @@ class customization(commands.Cog):
             elif enable_or_disable.lower() in ['disable','выкл','выключить']:
                 with open(filename, mode='w') as f:
                     try:
-                        json_data[0][str(ctx.guild.id)][1]['Moderation-Role']=0
+                        json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=0
                     except:
                         print('Ошибка №1 команда mod-role')
                     else:
