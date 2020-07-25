@@ -1,11 +1,14 @@
-import discord
+import os
+import io
 import json
+import discord
 import requests
-import googletrans
 import datetime
+import googletrans
 from typing import Optional
-from googletrans import Translator
 from discord.ext import commands
+from googletrans import Translator
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 filename='all_data.json'
 
 class useful(commands.Cog):
@@ -65,10 +68,10 @@ class useful(commands.Cog):
                         title=f'**Информация о пользователе "{member.display_name}":**',
                         colour=discord.Colour.orange(),
                         description=(
-                            '**Основная информация**'
-                            f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                            f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                            f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                            '**Основная информация**\n'
+                            f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                            f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                            f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                             f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                         )
                     )
@@ -82,11 +85,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Играет в:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Играет в:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -98,11 +101,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Стримит:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Стримит:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -114,11 +117,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Слушает:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Слушает:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -130,27 +133,27 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Смотрит:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Смотрит:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activity.type==discord.CustomActivity:
+                        elif member.activity.type==discord.ActivityType.custom:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {member.activity.emoji} {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {member.activity.emoji} {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -158,68 +161,68 @@ class useful(commands.Cog):
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
                     elif len(member.activities)==2:
-                        if member.activities[0]==discord.ActivityType.playing or member.activities[1]==discord.ActivityType.playing:
+                        if member.activities[1]==discord.ActivityType.playing:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Играет в:** {member.activities[member.activities.index(discord.ActivityType.playing)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Играет в:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.streaming or member.activities[1]==discord.ActivityType.streaming:
+                        elif member.activities[1]==discord.ActivityType.streaming:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Стримит:** {member.activities[member.activities.index(discord.ActivityType.streaming)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Стримит:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.listening or member.activities[1]==discord.ActivityType.listening:
+                        elif member.activities[1]==discord.ActivityType.listening:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Слушает:** {member.activities[member.activities.index(discord.ActivityType.listening)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Слушает:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.watching or member.activities[1]==discord.ActivityType.watching:
+                        elif member.activities[1]==discord.ActivityType.watching:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Смотрит:** {member.activities[member.activities.index(discord.ActivityType.watching)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Смотрит:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -231,10 +234,10 @@ class useful(commands.Cog):
                     title=f'**Информация о пользователе "{member.display_name}":**',
                     colour=discord.Colour.orange(),
                     description=(
-                        '**Основная информация**'
-                        f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                        f'**Статус:** {self.client.get_emoji(735183392026656790)}Оффлайн'
-                        f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                        '**Основная информация**\n'
+                        f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                        f'**Статус:** {self.client.get_emoji(735183392026656790)}Оффлайн\n'
+                        f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                         f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                     )
                 )
@@ -247,10 +250,10 @@ class useful(commands.Cog):
                         title=f'**Информация о пользователе "{member.display_name}":**',
                         colour=discord.Colour.orange(),
                         description=(
-                            '**Основная информация**'
-                            f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                            f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                            f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                            '**Основная информация**\n'
+                            f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                            f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                            f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                             f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                         )
                     )
@@ -264,11 +267,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Играет в:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Играет в:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -280,11 +283,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Стримит:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Стримит:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -296,11 +299,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Слушает:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Слушает:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -312,27 +315,27 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Смотрит:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Смотрит:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activity.type==discord.CustomActivity:
+                        elif member.activity.type==discord.ActivityType.custom:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {member.activity.emoji} {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {member.activity.emoji} {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -340,68 +343,68 @@ class useful(commands.Cog):
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
                     elif len(member.activities)==2:
-                        if member.activities[0]==discord.ActivityType.playing or member.activities[1]==discord.ActivityType.playing:
+                        if member.activities[1]==discord.ActivityType.playing:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Играет в:** {member.activities[member.activities.index(discord.ActivityType.playing)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Играет в:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.streaming or member.activities[1]==discord.ActivityType.streaming:
+                        elif member.activities[1]==discord.ActivityType.streaming:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Стримит:** {member.activities[member.activities.index(discord.ActivityType.streaming)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Стримит:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.listening or member.activities[1]==discord.ActivityType.listening:
+                        elif member.activities[1]==discord.ActivityType.listening:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Слушает:** {member.activities[member.activities.index(discord.ActivityType.listening)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Слушает:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.watching or member.activities[1]==discord.ActivityType.watching:
+                        elif member.activities[1]==discord.ActivityType.watching:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Смотрит:** {member.activities[member.activities.index(discord.ActivityType.watching)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Смотрит:** {member.activities[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -414,10 +417,10 @@ class useful(commands.Cog):
                         title=f'**Информация о пользователе "{member.display_name}":**',
                         colour=discord.Colour.orange(),
                         description=(
-                            '**Основная информация**'
-                            f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                            f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                            f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                            '**Основная информация**\n'
+                            f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                            f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                            f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                             f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                         )
                     )
@@ -431,11 +434,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Играет в:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Играет в:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -447,11 +450,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Стримит:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Стримит:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -463,11 +466,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Слушает:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Слушает:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -479,27 +482,27 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Смотрит:** {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Смотрит:** {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activity.type==discord.CustomActivity:
+                        elif member.activity.type==discord.ActivityType.custom:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {member.activity.emoji} {member.activity.name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {member.activity.emoji} {member.activity.name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -507,68 +510,68 @@ class useful(commands.Cog):
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
                     elif len(member.activities)==2:
-                        if member.activities[0]==discord.ActivityType.playing or member.activities[1]==discord.ActivityType.playing:
+                        if member.activities[1]==discord.ActivityType.playing:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Играет в:** {member.activites[member.activities.index(discord.ActivityType.playing)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Играет в:** {member.activites[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.streaming or member.activities[1]==discord.ActivityType.streaming:
+                        elif member.activities[1]==discord.ActivityType.streaming:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Стримит:** {member.activites[member.activities.index(discord.ActivityType.streaming)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Стримит:** {member.activites[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.listening or member.activities[1]==discord.ActivityType.listening:
+                        elif member.activities[1]==discord.ActivityType.listening:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Слушает:** {member.activites[member.activities.index(discord.ActivityType.listening)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Слушает:** {member.activites[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=member.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {member.id}')
                             await ctx.send(embed=emb)
-                        elif member.activities[0]==discord.ActivityType.watching or member.activities[1]==discord.ActivityType.watching:
+                        elif member.activities[1]==discord.ActivityType.watching:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{member.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {member.activities[member.activities.index(discord.CustomActivity)].emoji} {member.activities[member.activities.index(discord.CustomActivity)].name}'
-                                    f'**Смотрит:** {member.activites[member.activities.index(discord.ActivityType.watching)].name}'
-                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {member.name}#{member.discriminator} ({member.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {member.activities[0].emoji} {member.activities[0].name}\n'
+                                    f'**Смотрит:** {member.activites[1].name}\n'
+                                    f'**Присоединился:** {member.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {member.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -583,10 +586,10 @@ class useful(commands.Cog):
                         title=f'**Информация о пользователе "{author.display_name}":**',
                         colour=discord.Colour.orange(),
                         description=(
-                            '**Основная информация**'
-                            f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                            f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                            f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                            '**Основная информация**\n'
+                            f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                            f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                            f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                             f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                         )
                     )
@@ -600,11 +603,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Играет в:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Играет в:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -616,11 +619,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Стримит:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Стримит:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -632,11 +635,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Слушает:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Слушает:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -648,27 +651,27 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Cмотрит:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Cмотрит:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activity.type==discord.CustomActivity:
+                        elif author.activity.type==discord.ActivityType.custom:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {author.activity.emoji} {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {author.activity.emoji} {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -676,68 +679,68 @@ class useful(commands.Cog):
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
                     elif len(author.activities)==2:
-                        if author.activities[0]==discord.ActivityType.playing or author.activities[1]==discord.ActivityType.playing:
+                        if author.activities[1]==discord.ActivityType.playing:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Играет в:** {author.activities[author.activites.index(discord.ActivityType.playing)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Играет в:** {author.activities[1].name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.streaming or author.activities[1]==discord.ActivityType.streaming:
+                        elif author.activities[1]==discord.ActivityType.streaming:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Стримит:** {author.activities[author.activites.index(discord.ActivityType.streaming)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Стримит:** {author.activities[1].name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.listening or author.activities[1]==discord.ActivityType.listening:
+                        elif author.activities[1]==discord.ActivityType.listening:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Слушает:** {author.activities[author.activites.index(discord.ActivityType.listening)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Слушает:** {author.activities[1].name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.watching or author.activities[1]==discord.ActivityType.watching:
+                        elif author.activities[1]==discord.ActivityType.watching:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Смотрит:** {author.activities[author.activites.index(discord.ActivityType.watching)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391963742228)}Онлайн\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Смотрит:** {author.activities[1].name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -749,10 +752,10 @@ class useful(commands.Cog):
                     title=f'**Информация о пользователе "{author.display_name}":**',
                     colour=discord.Colour.orange(),
                     description=(
-                        '**Основная информация**'
-                        f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                        f'**Статус:** {self.client.get_emoji(735183392026656790)}Оффлайн'
-                        f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                        '**Основная информация**\n'
+                        f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                        f'**Статус:** {self.client.get_emoji(735183392026656790)}Оффлайн\n'
+                        f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                         f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                     )
                 )
@@ -765,10 +768,10 @@ class useful(commands.Cog):
                         title=f'**Информация о пользователе "{author.display_name}":**',
                         colour=discord.Colour.orange(),
                         description=(
-                            '**Основная информация**'
-                            f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                            f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                            f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                            '**Основная информация**\n'
+                            f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                            f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                            f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                             f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                         )
                     )
@@ -782,11 +785,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Играет в:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Играет в:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -798,11 +801,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Стримит:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Стримит:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -814,11 +817,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Слушает:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Слушает:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -830,27 +833,27 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Смотрит:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Смотрит:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activity.type==discord.CustomActivity:
+                        elif author.activity.type==discord.ActivityType.custom:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {author.activity.emoji} {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {author.activity.emoji} {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -858,68 +861,68 @@ class useful(commands.Cog):
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
                     elif len(author.activities)==2:
-                        if author.activities[0]==discord.ActivityType.playing or author.activities[1]==discord.ActivityType.playing:
+                        if author.activities[1]==discord.ActivityType.playing:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Играет в:** {author.activities[author.activities.index(discord.ActivityType.playing)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Играет в:** {author.activities[1].name}'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.streaming or author.activities[1]==discord.ActivityType.streaming:
+                        elif author.activities[1]==discord.ActivityType.streaming:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Стримит:** {author.activities[author.activities.index(discord.ActivityType.streaming)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Стримит:** {author.activities[1].name}'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.listening or author.activities[1]==discord.ActivityType.listening:
+                        elif author.activities[1]==discord.ActivityType.listening:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Слушает:** {author.activities[author.activities.index(discord.ActivityType.listening)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Слушает:** {author.activities[1].name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.watching or author.activities[1]==discord.ActivityType.watching:
+                        elif author.activities[1]==discord.ActivityType.watching:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Смотрит:** {author.activities[author.activities.index(discord.ActivityType.watching)].name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735183391695306763)}Не активен\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Смотрит:** {author.activities[1].name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -932,10 +935,10 @@ class useful(commands.Cog):
                         title=f'**Информация о пользователе "{author.display_name}":**',
                         colour=discord.Colour.orange(),
                         description=(
-                            '**Основная информация**'
-                            f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                            f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                            f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                            '**Основная информация**\n'
+                            f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                            f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                            f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                             f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                         )
                     )
@@ -949,11 +952,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Играет в:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Играет в:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -965,11 +968,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Стримит:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Стримит:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -981,11 +984,11 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Слушает:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Слушает:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -997,27 +1000,27 @@ class useful(commands.Cog):
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Смотрит:** {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Смотрит:** {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activity.type==discord.CustomActivity:
+                        elif author.activity.type==discord.ActivityType.custom:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {author.activity.emoji} {author.activity.name}'
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {author.activity.emoji} {author.activity.name}\n'
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -1025,68 +1028,68 @@ class useful(commands.Cog):
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
                     elif len(author.activities)==2:
-                        if author.activities[0]==discord.ActivityType.playing or author.activities[1]==discord.ActivityType.playing:
+                        if author.activities[1]==discord.ActivityType.playing:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Играет в:** {author.activities[author.activities.index(discord.ActivityType.playing)].name}' 
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Играет в:** {author.activities[1].name}\n' 
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.streaming or author.activities[1]==discord.ActivityType.streaming:
+                        elif author.activities[1]==discord.ActivityType.streaming:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Cтримит:** {author.activities[author.activities.index(discord.ActivityType.streaming)].name}' 
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Cтримит:** {author.activities[1].name}\n' 
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.listening or author.activities[1]==discord.ActivityType.listening:
+                        elif author.activities[1]==discord.ActivityType.listening:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Слушает:** {author.activities[author.activities.index(discord.ActivityType.listening)].name}' 
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Слушает:** {author.activities[1].name}\n' 
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
                             emb.set_thumbnail(url=author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'ID: {author.id}')
                             await ctx.send(embed=emb)
-                        elif author.activities[0]==discord.ActivityType.watching or author.activities[1]==discord.ActivityType.watching:
+                        elif author.activities[1]==discord.ActivityType.watching:
                             emb = discord.Embed(
                                 title=f'**Информация о пользователе "{author.display_name}":**',
                                 colour=discord.Colour.orange(),
                                 description=(
-                                    '**Основная информация**'
-                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})'
-                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить'
-                                    f'**Пользовательский статус:** {author.activities[author.activities.index(discord.CustomActivity)].emoji} {author.activities[author.activities.index(discord.CustomActivity)].name}'
-                                    f'**Смотрит:** {author.activities[author.activities.index(discord.ActivityType.watching)].name}' 
-                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}'
+                                    '**Основная информация**\n'
+                                    f'**Имя пользователя:** {author.name}#{author.discriminator} ({author.display_name})\n'
+                                    f'**Статус:** {self.client.get_emoji(735180578394996846)}Не беспокоить\n'
+                                    f'**Пользовательский статус:** {author.activities[0].emoji} {author.activities[0].name}\n'
+                                    f'**Смотрит:** {author.activities[1].name}\n' 
+                                    f'**Присоединился:** {author.joined_at.strftime("%d %b %Yг., %H:%M:%S")}\n'
                                     f'**Дата регистрации:** {author.created_at.strftime("%d %b %Yг., %H:%M:%S")}'
                                 )
                             )
@@ -1104,12 +1107,65 @@ class useful(commands.Cog):
             emb = discord.Embed(title=f'Аватар **{ctx.author.display_name}**:',colour=discord.Color.orange())
             emb.set_image(url=ctx.author.avatar_url_as(static_format='png'))
             await ctx.send(embed=emb)
+    '''
+    @commands.command(aliases = ['balance','баланс','bal','бал','money','level','profile','я','lvl','уровень','ранг','rank','card'])
+    async def _lvl_card(self,ctx,member:Optional[discord.Member]):
+        await ctx.message.delete()
+        if member==None:
+            async with ctx.typing():
+                url = Image.open(io.BytesIO(await ctx.author.avatar_url.read())).convert('RGBA').resize((227, 227), Image.ANTIALIAS)
+                image = Image.new("RGBA", (917, 374), (0, 0, 0, 0))
+                image.paste(url, (29, 22, 256, 249))
+                banner = Image.open(r'main_banner2.png') #место куда мы сохранили баннер
+                banner = banner.convert('RGBA')
+                image.paste(banner, (0, 0, 917, 374), banner)
+                idraw = ImageDraw.Draw(image)
+                name = ctx.author.name
+                tag = ctx.author.discriminator
+                font_50 = ImageFont.truetype("bahnschrift.ttf", size = 50)
+                font_25 = ImageFont.truetype("bahnschrift.ttf", size = 25)
+                idraw.text((294, 72), f'{name}#{tag}', font = font_50)
+                idraw.text((294, 137), f'О себе:', font = font_25)
+                idraw.text((120, 263), f'Лвл', font = font_25)
+                idraw.text((104, 293), f'Осталось XP', font = font_25)
+                idraw.text((183, 322), f'Баланс', font = font_25)
+                idraw.text((639, 263), f'Семейное положение', font = font_25)
+                idraw.text((639, 293), f'Текущий бизнес',font=font_25)
+                image.save(f'{ctx.author.name}.png') #место, куда сохраняем картинку
+                await ctx.send(file = discord.File(fp = f'{ctx.author.name}.png'))
+                os.remove(f'{ctx.author.name}.png')
+        else:
+            async with ctx.typing():
+                url = Image.open(io.BytesIO(await member.avatar_url.read())).convert('RGBA').resize((227, 227), Image.ANTIALIAS)
+                image = Image.new("RGBA", (917, 374), (0, 0, 0, 0))
+                image.paste(url, (29, 22, 256, 249))
+                banner = Image.open(r'main_banner2.png') #место куда мы сохранили баннер
+                banner = banner.convert('RGBA')
+                image.paste(banner, (0, 0, 917, 374), banner)
+                idraw = ImageDraw.Draw(image)
+                name = member.name
+                tag = member.discriminator
+                font_50 = ImageFont.truetype("bahnschrift.ttf", size = 50)
+                font_25 = ImageFont.truetype("bahnschrift.ttf", size = 25)
+                idraw.text((294, 72), f'{name}#{tag}', font = font_50)
+                idraw.text((294, 137), f'О себе:', font = font_25)
+                idraw.text((120, 263), f'Лвл', font = font_25)
+                idraw.text((104, 293), f'Осталось XP', font = font_25)
+                idraw.text((183, 322), f'Баланс', font = font_25)
+                idraw.text((639, 263), f'Семейное положение', font = font_25)
+                idraw.text((639, 293), f'Текущий бизнес',font=font_25)
+                image.save(f'{member.name}.png') #место, куда сохраняем картинку
+                await ctx.send(file = discord.File(fp = f'{member.name}.png'))
+                os.remove(f'{member.name}.png')
+    '''
     @commands.command(aliases=['covid'])
     async def ковид(self,ctx,country:str):
         await ctx.message.delete()
-        if Translator().detect(country).lang=='ru':
+        result=Translator().detect(country).lang
+        if result=='ru':
+            translation=Translator().translate(country,src='ru',dest='en')
             for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
-                if item['country'] == Translator().translate(country,src='ru',dest='en'):
+                if item['country'] == translation.text:
                     embed = discord.Embed(title=f'COVID-19 в {country}',colour = discord.Color.orange())
                     embed.add_field(name='Выздоровело:',          value=f'{item["recovered"]} человек')
                     embed.add_field(name='Заболело:',        value=f'{item["cases"]} человек')
@@ -1117,7 +1173,7 @@ class useful(commands.Cog):
                     embed.add_field(name='Проведено тестов:',    value=f'{item["tests"]} на человек')
                     embed.set_thumbnail(url=item["countryInfo"]['flag'])
                     await ctx.send(embed=embed)
-        elif Translator().detect(country).lang=='en':
+        elif result=='en':
             for item in json.loads(requests.get("https://corona.lmao.ninja/v2/countries").text):
                 if item['country'] == country:
                     embed = discord.Embed(title=f'COVID-19 в {country}',colour = discord.Color.orange())
@@ -1127,5 +1183,13 @@ class useful(commands.Cog):
                     embed.add_field(name='Проведено тестов:',    value=f'{item["tests"]} на человек')
                     embed.set_thumbnail(url=item["countryInfo"]['flag'])
                     await ctx.send(embed=embed)
+        else:
+            emb=discord.Embed(
+                colour=discord.Colour.red(),
+                description='❌ **Используйте для названий стран только английский и русский**'
+            )
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
+            await ctx.send(embed=emb,delete_after=10.0)
 def setup(client):
     client.add_cog(useful(client))
