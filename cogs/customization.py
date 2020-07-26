@@ -24,7 +24,7 @@ class customization(commands.Cog):
                             json.dump(json_data,f,indent=2,ensure_ascii=False)
                     emb=discord.Embed(
                         colour=discord.Color.green(),
-                        description=f'✅ **{json_data[0][str(ctx.guild.id)][0]["prefix"]} - новый префикс**'
+                        description=f'✅ `{json_data[0][str(ctx.guild.id)][0]["prefix"]}`** - новый префикс**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -45,8 +45,8 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             emb=discord.Embed(
-                colour=discord.Colour.orange(),
-                description=f'☢️ **Текущий префикс:** {json_data[0][str(ctx.guild.id)][0]["prefix"]}'
+                colour=discord.Colour.from_rgb(255, 255, 0),
+                description=f'**Текущий префикс:** `{json_data[0][str(ctx.guild.id)][0]["prefix"]}`'
             )
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -69,7 +69,7 @@ class customization(commands.Cog):
                             json_dump(json_data,f,indent=2,ensure_ascii=False)
                     emb=discord.Embed(
                         colour=discord.Color.green(),
-                        description=f'✅ **{role.mention} установлена как роль управлающего ботом**'
+                        description=f'✅ "{role.mention}" **установлена как роль управлающего ботом**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -77,14 +77,14 @@ class customization(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Роль командира бота занята ролью {ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).mention}, отключите её прежде чем включать**'
+                        description=f'❌ **Роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).mention}" уже установлена как роль командующего, отключите её прежде чем включать новую**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
-                    description=f'❌ **Не указан параметр Role**'
+                    description=f'❌ **Укажите роль, которая будет отвечать за командующего ботом**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
@@ -107,7 +107,7 @@ class customization(commands.Cog):
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
-                    description=f'❌ **Роль командующего ботом не задана, для начала установите её**'
+                    description=f'❌ **Роль командующего не задана, для начала установите её, прежде чем отключать**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
@@ -532,7 +532,7 @@ class customization(commands.Cog):
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
-                    description=f'❌ **Модерационный уже выключен, если хотите включить используйте `{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable`**'
+                    description=f'❌ **Модерационный уже выключен, если хотите включить используйте "{json_data[0][str(ctx.guild.id)][0]["prefix"]}enable"**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
@@ -691,45 +691,69 @@ class customization(commands.Cog):
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if enable_or_disable.lower() in ['enable','вкл','включить'] and role!=None:
-                with open(filename, mode='w') as f:
-                    try:
-                        json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=role.id
-                    except:
-                        print('Ошибка №0 команда mod-role')
+            if enable_or_disable.lower() in ['enable','вкл','включить']:
+                if role!=None:
+                    if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
+                        with open(filename, mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=role.id
+                            except:
+                                print('Ошибка №0 команда mod-role')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb = discord.Embed(
+                            colour=discord.Color.green(),
+                            description=f'✅ **"{role.mention}" установлена как роль модерации**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
                     else:
-                        json.dump(json_data,f,indent=2,ensure_ascii=False)
-                emb = discord.Embed(
-                    colour=discord.Color.green(),
-                    description=f'✅ **"{role.name}" установлена как роль модерации**'
-                )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                await ctx.send(embed=emb)
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **Роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).mention}" уже установлена, как модерационная, для начала выключите её, чтобы включить новую**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Укажите роль, которая будет отвечать за модерацию**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                    await ctx.send(embed=emb,delete_after=10.0)
             elif enable_or_disable.lower() in ['disable','выкл','выключить']:
-                with open(filename, mode='w') as f:
-                    try:
-                        json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=0
-                    except:
-                        print('Ошибка №1 команда mod-role')
-                    else:
-                        json.dump(json_data,f,indent=2,ensure_ascii=False)
-                emb=discord.Embed(
-                    colour=discord.Color.green(),
-                    description=f'✅ **Модерационная роль выключена в {ctx.guild.name}**'
-                )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                await ctx.send(embed=emb)
+                if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']!=0:
+                    with open(filename, mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=0
+                        except:
+                            print('Ошибка №1 команда mod-role')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Color.green(),
+                        description=f'✅ **Модерационная роль выключена в {ctx.guild.name}**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Роль модерации не включена, для начала включите, прежде чем выключить**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
                     description=f'❌ **Введённый вами параметр "{enable_or_disable.lower()}" не подходит, попробуйте Enable, Disable**'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                await ctx.send(embed=emb,delete_after=15.0)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     '''
     @commands.command(aliases=['лог_сеттингс','настройки_логов','настроить_логи'])
     @commands.has_permissions(manage_guild=True)
