@@ -20,7 +20,7 @@ class Moderation(commands.Cog):
             if author.top_role>member.top_role:
                 if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
                     if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
-                        if ctx.author.guild_permissions.kick_members==True:
+                        if author.guild_permissions.kick_members==True:
                             role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
                             if role not in member.roles and member.id not in json_data[0][str(ctx.guild.id)][1]['moderation']['muted']:
                                 await member.add_roles(role)
@@ -32,10 +32,10 @@ class Moderation(commands.Cog):
                                     else:
                                         json.dump(json_data,f,indent=2,ensure_ascii=False)
                                 emb0 = discord.Embed(colour=discord.Color.red())
-                                emb0.set_author(name=author.name,icon_url=author.avatar_url)
-                                emb0.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                emb0.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url_as(static_format='png'))
+                                emb0.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                                 emb1 = discord.Embed(colour=discord.Color.red())
-                                emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                                 emb2 = discord.Embed(
                                     colour=discord.Color.green(),
                                     description=(
@@ -44,8 +44,8 @@ class Moderation(commands.Cog):
                                         '**Причина:** Автоматический анмут'
                                     )
                                 )
-                                emb2.set_author(name=author.name,icon_url=author.avatar_url)
-                                emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                emb2.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url_as(static_format='png'))
+                                emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                                 emb3 = discord.Embed(
                                     colour=discord.Color.green(),
                                     description=(
@@ -55,20 +55,20 @@ class Moderation(commands.Cog):
                                         '**Причина:** Автоматический анмут'
                                     )
                                 )
-                                emb3.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                results00 = re.findall(r'[a-z,A-Z,а-я, А-Я]+',time_name.lower())
+                                emb3.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
+                                results00 = re.findall(r'[a-z,A-Z,а-я,А-Я]+',time_name.lower())
                                 results11 = re.findall(r'\d+',time_name)
                                 if time_name in ['inf','навсегда','беск']:
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb0)
                                 elif results00 in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s']]:
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} секунд',embed=emb0)
                                     await asyncio.sleep(int(time1))
@@ -87,8 +87,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} минут',embed=emb0)
                                     await asyncio.sleep(int(time1)*60)
@@ -107,8 +107,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} часов',embed=emb0)
                                     await asyncio.sleep(int(time1)*3600)
@@ -127,8 +127,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} дней',embed=emb0)
                                     await asyncio.sleep(int(time1)*86400)
@@ -147,8 +147,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} недель',embed=emb0)
                                     await asyncio.sleep(int(time1)*604800)
@@ -167,8 +167,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} месяцев',embed=emb0)
                                     await asyncio.sleep(int(time1)*2419200)
@@ -187,8 +187,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} лет',embed=emb0)
                                     await asyncio.sleep(int(time1)*29030400)
@@ -266,16 +266,16 @@ class Moderation(commands.Cog):
                                 results00 = re.findall(r'[a-z,A-Z,а-я, А-Я]+',time_name.lower())
                                 results11 = re.findall(r'\d+',time_name)
                                 if time_name in ['inf','навсегда','беск']:
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb0)
                                 elif results00 in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s']]:
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} секунд',embed=emb0)
                                     await asyncio.sleep(int(time1))
@@ -294,8 +294,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} минут',embed=emb0)
                                     await asyncio.sleep(int(time1)*60)
@@ -314,8 +314,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} часов',embed=emb0)
                                     await asyncio.sleep(int(time1)*3600)
@@ -334,8 +334,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} дней',embed=emb0)
                                     await asyncio.sleep(int(time1)*86400)
@@ -354,8 +354,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} недель',embed=emb0)
                                     await asyncio.sleep(int(time1)*604800)
@@ -374,8 +374,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} месяцев',embed=emb0)
                                     await asyncio.sleep(int(time1)*2419200)
@@ -394,8 +394,8 @@ class Moderation(commands.Cog):
                                     time1=''
                                     for i in results11:
                                         time1+=i
-                                    emb0.description(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
-                                    emb1.description(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
+                                    emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
+                                    emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
                                     await member.send(embed=emb1)
                                     await ctx.send(f'✅ {member.name} замутили на {int(time1)} лет',embed=emb0)
                                     await asyncio.sleep(int(time1)*29030400)
