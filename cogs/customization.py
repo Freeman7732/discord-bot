@@ -753,25 +753,25 @@ class customization(commands.Cog):
             json_data=json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if create_or_set.lower() in ['create','enable','summon','создать','включить']:
-                role = discord.utils.find(lambda role: role.name=='HC Muted',ctx.guild.roles)
+                role = discord.utils.get(ctx.guild.roles,name='HC Muted')
                 if role==None:
-                    role = await ctx.guild.create_role(
+                    role_ = await ctx.guild.create_role(
                         name='HC Muted',
                         сolour=discord.Colour.from_rgb(44,44,44),
                         reason='Для мутов'
                     )
                     for channel in ctx.guild.text_channels:
-                        await channel.set_permissions(role,send_messages=False)
+                        await channel.set_permissions(role_,send_messages=False)
                     with open(filename,mode='w') as f:
                         try:
-                            json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=role.id
+                            json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=role_.id
                         except:
                             print('Ошибка №0 команда muted-role')
                         else:
                             json.dump(json_data,f,indent=2,ensure_ascii=False)
                     emb=discord.Embed(
                         colour=discord.Colour.green(),
-                        description=f'✅ {role.mention} **Установлена как роль мута**'
+                        description=f'✅ {role_.mention} **Установлена как роль мута**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
