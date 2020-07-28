@@ -753,13 +753,14 @@ class customization(commands.Cog):
             json_data=json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if create_or_set.lower() in ['create','enable','summon','создать','включить']:
-                role = discord.utils.get(ctx.guild.roles,name='HC Muted')
+                role = discord.utils.get(ctx.guild.roles,name='⛔Muted')
                 if role==None:
-                    role_ = await ctx.guild.create_role(
-                        name='HC Muted',
+                    await ctx.guild.create_role(
+                        name='⛔Muted',
                         сolour=discord.Colour.from_rgb(44,44,44),
                         reason='Для мутов'
                     )
+                    role_=discord.utils.get(ctx.guild.roles,name='⛔Muted')
                     for channel in ctx.guild.text_channels:
                         await channel.set_permissions(role_,send_messages=False)
                     with open(filename,mode='w') as f:
