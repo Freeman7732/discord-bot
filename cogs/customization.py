@@ -755,12 +755,11 @@ class customization(commands.Cog):
             if create_or_set.lower() in ['create','enable','summon','создать','включить']:
                 role = discord.utils.get(ctx.guild.roles,name='⛔Muted')
                 if role==None:
-                    await ctx.guild.create_role(
+                    role_ = await ctx.guild.create_role(
                         name='⛔Muted',
-                        сolour=discord.Colour.from_rgb(44,44,44),
                         reason='Для мутов'
                     )
-                    role_=discord.utils.get(ctx.guild.roles,name='⛔Muted')
+                    await role_.edit(colour=discord.Colour.from_rgb(44,44,44))
                     for channel in ctx.guild.text_channels:
                         await channel.set_permissions(role_,send_messages=False)
                     with open(filename,mode='w') as f:
