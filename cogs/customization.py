@@ -261,21 +261,12 @@ class customization(commands.Cog):
                     try:
                         json_data[0][str(ctx.guild.id)][0]['moderation']='on'
                         json_data[0][str(ctx.guild.id)][1]['moderation']={}
-                        json_data[0][str(ctx.guild.id)][1]['moderation']['muted']=[]
+                        json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=0
                         json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=0
                     except:
                         print('Ошибка №2 команда enable')
                     else:
                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-                if discord.utils.find(lambda role: role.name=='HC_Muted',ctx.guild.roles)==None:
-                    await ctx.guild.create_role(
-                        name='HC_Muted',
-                        colour=discord.Colour.from_rgb(105,105,105),
-                        reason='For mutes'
-                    )
-                    role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
-                    for channel in ctx.guild.text_channels:
-                        await channel.set_permissions(role,send_messages=False)
                 emb=discord.Embed(
                     colour=discord.Color.green(),
                     description=f'✅ **Модерационный модуль включен в {ctx.guild.name}**'
@@ -748,7 +739,93 @@ class customization(commands.Cog):
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
-                    description=f'❌ **Введённый вами параметр "{enable_or_disable.lower()}" не подходит, попробуйте Enable, Disable**'
+                    description=f'❌ **Введённый параметр "{enable_or_disable.lower()}" не подходит, попробуйте Enable, Disable**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['mute-role','muted-role','mute_role'])
+    @commands.has_permissions(manage_roles=True)
+    async def muted_role(self,ctx,create_or_set:str,role_to_set:Optional[discord.Role]):
+        await ctx.message.delete()
+        with open(filename, mode='r') as f:
+            json_data=json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if create_or_set.lower() in ['create','enable','summon','создать','включить']:
+                role = discord.utils.find(lambda role: role.name=='HC Muted',ctx.guild.roles)
+                if role==None:
+                    role = await ctx.guild.create_role(
+                        name='HC Muted',
+                        сolour=discord.Colour.from_rgb(44,44,44),
+                        reason='Для мутов'
+                    )
+                    for channel in ctx.guild.text_channels:
+                        await channel.set_permissions(role,send_messages=False)
+                    with open(filename,mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=role.id
+                        except:
+                            print('Ошибка №0 команда muted-role')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=f'✅ {role.mention} **Установлена как роль мута**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
+                    await ctx.send(embed=emb)
+                else:
+                    if json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']!=role.id:
+                        with open(filename,mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=role.id
+                            except:
+                                print('Ошибка №0 команда muted-role')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb=discord.Embed(
+                            colour=discord.Colour.green(),
+                            description=f'✅ {role.mention} **Установлена как роль мута**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
+                        await ctx.send(embed=emb)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ {role.mention} **Уже установлена как роль мута**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        await ctx.send(embed=emb,delete_after=10.0)
+            elif create_or_set.lower() in ['set','задать','установить']:
+                if role_to_set.id!=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']:
+                    with open(filename,mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=role_to_set.id
+                        except:
+                            print('Ошибка №1 команда muted-role')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=f'✅ {role_to_set.mention} **Установлена как роль мута**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
+                    await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ {role_to_set.mention} **Уже установлена как роль мута**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Введённый параметр "{create_or_set.lower()}" не подходит, попробуйте Create или Set'
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 await ctx.send(embed=emb,delete_after=10.0)
