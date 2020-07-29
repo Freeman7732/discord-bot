@@ -922,7 +922,7 @@ class Moderation(commands.Cog):
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                        await ctx.send(embed=emb,delete_after=10.0)
+                        await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
                         overwrites=ctx.channel.overwrites_for(role)
@@ -935,7 +935,7 @@ class Moderation(commands.Cog):
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                        await channel.send(embed=emb,delete_after=10.0)
+                        await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
@@ -957,7 +957,7 @@ class Moderation(commands.Cog):
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                        await ctx.send(embed=emb,delete_after=10.0)
+                        await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
                         overwrites=ctx.channel.overwrites_for(role)
@@ -970,7 +970,7 @@ class Moderation(commands.Cog):
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
-                        await channel.send(embed=emb,delete_after=10.0)
+                        await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
