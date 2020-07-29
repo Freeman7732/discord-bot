@@ -843,11 +843,11 @@ class Moderation(commands.Cog):
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
-                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites=channel.overwrites_for(role)
                         overwrites.update(send_messages=False)
                         await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
@@ -856,7 +856,7 @@ class Moderation(commands.Cog):
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -878,11 +878,11 @@ class Moderation(commands.Cog):
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
-                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites=channel.overwrites_for(role)
                         overwrites.update(send_messages=False)
                         await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
@@ -891,7 +891,7 @@ class Moderation(commands.Cog):
                             description =f"✅ Чат закрыт, используйте {json_data[0][str(ctx.guild.id)][0]['prefix']}анблок, чтобы его открыть"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -921,11 +921,11 @@ class Moderation(commands.Cog):
                             description = "✅ Чат открыт"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
-                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites=channel.overwrites_for(role)
                         overwrites.update(send_messages=None)
                         await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
@@ -934,7 +934,7 @@ class Moderation(commands.Cog):
                             description = "✅ Чат открыт"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
@@ -956,11 +956,11 @@ class Moderation(commands.Cog):
                             description = "✅ Чат открыт"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
-                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites=channel.overwrites_for(role)
                         overwrites.update(send_messages=None)
                         await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
@@ -969,7 +969,7 @@ class Moderation(commands.Cog):
                             description = "✅ Чат открыт"
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}")
+                        emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
