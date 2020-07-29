@@ -22,7 +22,8 @@ class Moderation(commands.Cog):
                     if json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']!=0:
                         if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
                             if author.guild_permissions.kick_members==True:
-                                role=discord.utils.get(ctx.guild.roles,id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role'])
+                                muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
+                                role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                                 if role not in member.roles:
                                     await member.add_roles(role)
                                     emb0 = discord.Embed(colour=discord.Color.red())
@@ -173,7 +174,8 @@ class Moderation(commands.Cog):
                                 await ctx.send(embed=emb,delete_after=10.0)
                         else:
                             if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
-                                role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
+                                muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
+                                role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                                 if role not in member.roles:
                                     await member.add_roles(role)
                                     emb0 = discord.Embed(colour=discord.Color.red())
