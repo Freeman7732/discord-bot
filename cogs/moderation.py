@@ -834,11 +834,9 @@ class Moderation(commands.Cog):
                 if ctx.author.guild_permissions.manage_channels==True:
                     if channel==None:
                         role = ctx.guild.default_role
-                        await ctx.channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=False)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=False)
+                        await ctx.channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '🚨**БЛОКИРОВКА**🚨',
                             colour = discord.Colour.red(),
@@ -849,11 +847,9 @@ class Moderation(commands.Cog):
                         await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
-                        await channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=False)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=False)
+                        await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '🚨**БЛОКИРОВКА**🚨',
                             colour = discord.Colour.red(),
@@ -873,11 +869,9 @@ class Moderation(commands.Cog):
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
                     if channel==None:
                         role = ctx.guild.default_role
-                        await ctx.channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=False)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=False)
+                        await ctx.channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '🚨**БЛОКИРОВКА**🚨',
                             colour = discord.Colour.red(),
@@ -888,11 +882,9 @@ class Moderation(commands.Cog):
                         await ctx.send(embed=emb)
                     else:
                         role = ctx.guild.default_role
-                        await channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=False)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=False)
+                        await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '🚨**БЛОКИРОВКА**🚨',
                             colour = discord.Colour.red(),
@@ -920,11 +912,9 @@ class Moderation(commands.Cog):
                 if ctx.author.guild_permissions.manage_channels==True:
                     if channel==None:
                         role = ctx.guild.default_role
-                        await ctx.channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=None)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=None)
+                        await ctx.channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '✅**Чат Разблокирован**✅',
                             colour = discord.Colour.green(),
@@ -935,11 +925,9 @@ class Moderation(commands.Cog):
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         role = ctx.guild.default_role
-                        await channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=None)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=None)
+                        await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '✅**Чат Разблокирован**✅',
                             colour = discord.Colour.green(),
@@ -959,11 +947,9 @@ class Moderation(commands.Cog):
                 if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
                     if channel==None:
                         role = ctx.guild.default_role
-                        await ctx.channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=None)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=None)
+                        await ctx.channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '✅**Чат Разблокирован**✅',
                             colour = discord.Colour.green(),
@@ -974,11 +960,9 @@ class Moderation(commands.Cog):
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
                         role = ctx.guild.default_role
-                        await channel.edit(
-                            overwrites={
-                                role:discord.PermissionOverwrite(send_messages=None)
-                            }
-                        )
+                        overwrites=ctx.channel.overwrites_for(role)
+                        overwrites.update(send_messages=None)
+                        await channel.set_permissions(role,overwrite=overwrites)
                         emb = discord.Embed(
                             title = '✅**Чат Разблокирован**✅',
                             colour = discord.Colour.green(),
