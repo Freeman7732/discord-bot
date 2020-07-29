@@ -920,7 +920,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await ctx.send(embed=emb)
                     else:
@@ -933,7 +933,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await channel.send(embed=emb)
                 else:
@@ -955,7 +955,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await ctx.send(embed=emb)
                     else:
@@ -968,7 +968,7 @@ class Moderation(commands.Cog):
                             colour = discord.Colour.green(),
                             description = "✅ Чат открыт"
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url_as(static_format='png'))
                         await channel.send(embed=emb)
                 else:
@@ -1001,7 +1001,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{count} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
@@ -1010,7 +1010,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{number} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -1035,7 +1035,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{count} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                     else:
@@ -1044,7 +1044,7 @@ class Moderation(commands.Cog):
                             colour=discord.Colour.green(),
                             description=f'✅ **{number} сообщений успешно удалено**'
                         )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
@@ -1073,7 +1073,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.green(),
                     description=f'✅ **{count} людей успешно получили роль {second_role.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             elif add_remove.lower() in ['убрать','rm','remove','уб']:
@@ -1086,7 +1086,7 @@ class Moderation(commands.Cog):
                     colour=discord.Colour.green(),
                     description=f'✅ **У {count} людей успешно удалена роль {second_role.name}**'
                 )
-                emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
@@ -1120,7 +1120,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1128,7 +1128,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                     except AttributeError:
@@ -1146,7 +1146,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1154,7 +1154,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                 else:
@@ -1180,7 +1180,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1188,7 +1188,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     except AttributeError:
@@ -1206,7 +1206,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.orange(),
                                 description=f'```{all_messages}```'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb)
                         else:
@@ -1214,7 +1214,7 @@ class Moderation(commands.Cog):
                                 colour=discord.Colour.red(),
                                 description=f'❌ **Лс {member.name}#{member.discriminator} пустое**'
                             )
-                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.descriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                 else:
