@@ -25,13 +25,12 @@ class Moderation(commands.Cog):
                                 muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
                                 role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                                 if role not in member.roles:
-                                    await member.add_roles(role)
-                                    emb0 = discord.Embed(colour=discord.Color.red())
-                                    emb0.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
-                                    emb0.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    emb1 = discord.Embed(colour=discord.Color.red())
+                                    emb=discord.Embed(colour=discord.Color.red())
+                                    emb.set_author(name=author.name,icon_url=author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    emb1=discord.Embed(colour=discord.Color.red())
                                     emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    emb2 = discord.Embed(
+                                    emb2=discord.Embed(
                                         colour=discord.Color.green(),
                                         description=(
                                             f'**Юзер:** {member.name} ({member.id})\n'
@@ -39,9 +38,9 @@ class Moderation(commands.Cog):
                                             '**Причина:** Автоматический анмут'
                                         )
                                     )
-                                    emb2.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
+                                    emb2.set_author(name=author.name,icon_url=author.avatar_url)
                                     emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    emb3 = discord.Embed(
+                                    emb3=discord.Embed(
                                         colour=discord.Color.green(),
                                         description=(
                                             f'**Сервер:** {ctx.guild.name}\n'
@@ -51,112 +50,169 @@ class Moderation(commands.Cog):
                                         )
                                     )
                                     emb3.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    results00 = re.findall(r'[a-z,A-Z,а-я,А-Я]+',time_name.lower())
-                                    results11 = re.findall(r'\d+',time_name)
-                                    if time_name in ['inf','навсегда','беск']:
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
+                                    results = re.findall(r'[a-z,A-Z,а-я, А-Я]+',time_name.lower())
+                                    results1 = re.findall(r'\d+',time_name)
+                                    if results in ['inf','навсегда','беск','infinity','infinite']:
+                                        await member.add_roles(role)
+                                        emb.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb0)
-                                    elif results00 in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} секунд',embed=emb0)
-                                        await asyncio.sleep(int(time1))
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} минут',embed=emb0)
-                                        await asyncio.sleep(int(time1)*60)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} часов',embed=emb0)
-                                        await asyncio.sleep(int(time1)*3600)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['д'],['дней'],['день'],['day'],['days'],['d']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} дней',embed=emb0)
-                                        await asyncio.sleep(int(time1)*86400)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} недель',embed=emb0)
-                                        await asyncio.sleep(int(time1)*604800)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} месяцев',embed=emb0)
-                                        await asyncio.sleep(int(time1)*2419200)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['лет'],['год'],['year'],['years'],['y'],['г']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} лет',embed=emb0)
-                                        await asyncio.sleep(int(time1)*29030400)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
+                                        await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
                                     else:
-                                        emb=discord.Embed(
-                                            colour=discord.Colour.red(),
-                                            description=f'❌ **{ctx.author.mention} в введенном вами {time_name.lower()} не удалось распознать время**'
-                                        )
-                                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                        await ctx.send(embed=emb,delete_after=10.0)
+                                        showing_time=''
+                                        doing_time=''
+                                        if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд',embed=emb)
+                                        elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*60
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} минут\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} минут\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} минут',embed=emb)
+                                        elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*3600
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                'Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                        elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*86400
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день(-дня)(-дней)',embed=emb)
+                                        elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*604800
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недел(-ю)(-и)(-ь)',embed=emb)
+                                        elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*2419200
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                        elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*29030400
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                        await asyncio.sleep(int(doing_time))
+                                        if role in member.roles:
+                                            await member.remove_roles(role)
+                                            await ctx.send(embed=emb2)
+                                            await member.send(embed=emb3)
+                                        else:
+                                            emb=discord.Embed(
+                                                colour=discord.Colour.red(),
+                                                description=f'❌ {member.mention} **не замьючен**'
+                                            )
+                                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                            await ctx.send(embed=emb,delete_after=10.0)
                                 else:
                                     emb=discord.Embed(
                                         colour=discord.Colour.red(),
@@ -177,13 +233,12 @@ class Moderation(commands.Cog):
                                 muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
                                 role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                                 if role not in member.roles:
-                                    await member.add_roles(role)
-                                    emb0 = discord.Embed(colour=discord.Color.red())
-                                    emb0.set_author(name=author.name,icon_url=author.avatar_url)
-                                    emb0.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    emb1 = discord.Embed(colour=discord.Color.red())
+                                    emb=discord.Embed(colour=discord.Color.red())
+                                    emb.set_author(name=author.name,icon_url=author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    emb1=discord.Embed(colour=discord.Color.red())
                                     emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    emb2 = discord.Embed(
+                                    emb2=discord.Embed(
                                         colour=discord.Color.green(),
                                         description=(
                                             f'**Юзер:** {member.name} ({member.id})\n'
@@ -193,7 +248,7 @@ class Moderation(commands.Cog):
                                     )
                                     emb2.set_author(name=author.name,icon_url=author.avatar_url)
                                     emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    emb3 = discord.Embed(
+                                    emb3=discord.Embed(
                                         colour=discord.Color.green(),
                                         description=(
                                             f'**Сервер:** {ctx.guild.name}\n'
@@ -203,112 +258,169 @@ class Moderation(commands.Cog):
                                         )
                                     )
                                     emb3.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                    results00 = re.findall(r'[a-z,A-Z,а-я, А-Я]+',time_name.lower())
-                                    results11 = re.findall(r'\d+',time_name)
-                                    if time_name in ['inf','навсегда','беск']:
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
+                                    results = re.findall(r'[a-z,A-Z,а-я, А-Я]+',time_name.lower())
+                                    results1 = re.findall(r'\d+',time_name)
+                                    if results in ['inf','навсегда','беск','infinity','infinite']:
+                                        await member.add_roles(role)
+                                        emb.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb0)
-                                    elif results00 in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} секунд\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} секунд',embed=emb0)
-                                        await asyncio.sleep(int(time1))
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Действие:** Мут\n**Длительность:**{int(time1)} минут\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} минут',embed=emb0)
-                                        await asyncio.sleep(int(time1)*60)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} часов\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили на {int(time1)} часов',embed=emb0)
-                                        await asyncio.sleep(int(time1)*3600)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['д'],['дней'],['день'],['day'],['days'],['d']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} дней\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} дней',embed=emb0)
-                                        await asyncio.sleep(int(time1)*86400)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} недель\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} недель',embed=emb0)
-                                        await asyncio.sleep(int(time1)*604800)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} месяцев\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} месяцев',embed=emb0)
-                                        await asyncio.sleep(int(time1)*2419200)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
-                                    elif results00 in [['лет'],['год'],['year'],['years'],['y'],['г']]:
-                                        time1=''
-                                        for i in results11:
-                                            time1+=i
-                                        emb0.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
-                                        emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:**{int(time1)} лет\n**Причина:** {reason}')
-                                        await member.send(embed=emb1)
-                                        await ctx.send(f'✅ {member.name} замутили на {int(time1)} лет',embed=emb0)
-                                        await asyncio.sleep(int(time1)*29030400)
-                                        if role in member.roles:
-                                            await member.remove_roles(role)
-                                            await ctx.send(embed=emb2)
-                                            await member.send(embed=emb3)
+                                        await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
                                     else:
-                                        emb=discord.Embed(
-                                            colour=discord.Colour.red(),
-                                            description=f'❌ **{ctx.author.mention} в введенном вами {time_name.lower()} не удалось распознать время**'
-                                        )
-                                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                        await ctx.send(embed=emb,delete_after=10.0)
+                                        showing_time=''
+                                        doing_time=''
+                                        if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд',embed=emb)
+                                        elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*60
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} минут\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} минут\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} минут',embed=emb)
+                                        elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*3600
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                'Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                        elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*86400
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день(-дня)(-дней)',embed=emb)
+                                        elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*604800
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недел(-ю)(-и)(-ь)',embed=emb)
+                                        elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*2419200
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                        elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
+                                            await member.add_roles(role)
+                                            for i in results1:
+                                                showing_time+=i
+                                                doing_time+=i*29030400
+                                            emb.description=(
+                                                f'**Юзер:** {member.name} ({member.id})\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            emb1.description=(
+                                                f'**Сервер:** {ctx.guild.name}\n'
+                                                f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
+                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Причина:** {reason}'
+                                            )
+                                            await member.send(embed=emb1)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                        await asyncio.sleep(int(doing_time))
+                                        if role in member.roles:
+                                            await member.remove_roles(role)
+                                            await ctx.send(embed=emb2)
+                                            await member.send(embed=emb3)
+                                        else:
+                                            emb=discord.Embed(
+                                                colour=discord.Colour.red(),
+                                                description=f'❌ {member.mention} **не замьючен**'
+                                            )
+                                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                            await ctx.send(embed=emb,delete_after=10.0)
                                 else:
                                     emb=discord.Embed(
                                         colour=discord.Colour.red(),
@@ -644,6 +756,445 @@ class Moderation(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['soft-ban','softban','софт-бан','софт_бан','софтбан'])
+    async def soft_ban(self,ctx,member:discord.Member,reason:Optional[str]):
+        await ctx.message.delete()
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if member!=ctx.author:
+                if ctx.author.top_role>member.top_role:
+                    if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
+                        if ctx.author.guild_permissions.kick_members==True:
+                            emb = discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Софт-Бан\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            emb1 = discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Софт-Бан\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                            await member.send(embed=emb1)
+                            await member.ban(delete_message_days=7,reason=reason)
+                            await member.unban()
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь право кикать участников**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                            emb = discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Софт-Бан\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            emb1 = discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Софт-Бан\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                            await member.send(embed=emb1)
+                            await member.ban(delete_message_days=7,reason=reason)
+                            await member.unban()
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Не пытайтесь забанить того, чья роль выше вашей**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Не пытайтесь забанить самого себя**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['temp-ban','tempban','темп-бан','темпбан'])
+    async def temp_ban(self,ctx,member:discord.Member,duration:str,reason:Optional[str]):
+        with open(filename,mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
+                if ctx.author.guild_permissions.ban_members==True:
+                    emb = discord.Embed(colour=discord.Colour.red())
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    emb1 = discord.Embed(colour=discord.Colour.red())
+                    emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    results=re.findall(r'[a-z,A-Z,а-я,А-Я]+',duration.lower())
+                    results1=re.findall(r'\d+',duration)
+                    showing_time=''
+                    doing_time=''
+                    if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*60
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*3600
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*86400
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*604800
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*2419200
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*29030400
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    await asyncio.sleep(int(doing_time))
+                    await member.unban()
+                    emb2=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Автоматический Анбан'
+                        )
+                    )
+                    emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb2)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь право банить участников**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                    emb = discord.Embed(colour=discord.Colour.red())
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    emb1 = discord.Embed(colour=discord.Colour.red())
+                    emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    results=re.findall(r'[a-z,A-Z,а-я,А-Я]+',duration.lower())
+                    results1=re.findall(r'\d+',duration)
+                    showing_time=''
+                    doing_time=''
+                    if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*60
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*3600
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*86400
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*604800
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*2419200
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
+                        for i in results1:
+                            showing_time+=i
+                            doing_time+=i*29030400
+                        emb.description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        emb1.description=(
+                            f'**Сервер:** {ctx.guild.name}\n'
+                            f'**Автор:** {ctx.author.mention}\n'
+                            '**Действие:** Темп-Бан\n'
+                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Причина:** {reason}'
+                        )
+                        await ctx.send(embed=emb)
+                        await member.send(embed=emb1)
+                        await member.ban(reason=reason,delete_message_days=0)
+                    await asyncio.sleep(int(doing_time))
+                    await member.unban()
+                    emb2=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=(
+                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                            '**Действие:** Автоматический Анбан'
+                        )
+                    )
+                    emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb2)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['разбан','анбан'])
     async def unban(self,ctx,user:discord.abc.User):
         await ctx.message.delete()
@@ -809,7 +1360,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Ваша роль недостаточно высока для мута данного человека**'
+                        description=f'❌ **Ваша роль недостаточно высока для кика данного человека**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -830,70 +1381,88 @@ class Moderation(commands.Cog):
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
-                if ctx.author.guild_permissions.move_members==True:
-                    emb0=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=(
-                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                            '**Действие:** Войс-Кик\n'
-                            f'**Причина:** {reason}'
-                        )
-                    )
-                    emb0.set_author(name=f'',icon_url=ctx.author.avatar_url)
-                    emb0.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    emb1=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=(
-                            f'**Сервер:** {ctx.guild.name}\n'
-                            f'**Автор:** {ctx.author.mention}\n'
-                            '**Действие:** Войс-Кик\n'
-                            f'**Причина:** {reason}'
-                        )
-                    )
-                    emb1.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await member.edit(voice_channel=None,reason=reason)
-                    await ctx.send(embed=emb0)
-                    await member.send(embed=emb1)
+            if member!=ctx.author:
+                if ctx.author.top_role>member.top_role:
+                    if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
+                        if ctx.author.guild_permissions.move_members==True:
+                            emb0=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Войс-Кик\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb0.set_author(name=f'',icon_url=ctx.author.avatar_url)
+                            emb0.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            emb1=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Войс-Кик\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb1.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await member.edit(voice_channel=None,reason=reason)
+                            await ctx.send(embed=emb0)
+                            await member.send(embed=emb1)
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь право перемещать участников**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                            emb0=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Войс-Кик\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb0.set_author(name=f'',icon_url=ctx.author.avatar_url)
+                            emb0.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            emb1=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Войс-Кик\n'
+                                    f'**Причина:** {reason}'
+                                )
+                            )
+                            emb1.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await member.edit(voice_channel=None,reason=reason)
+                            await ctx.send(embed=emb0)
+                            await member.send(embed=emb1)
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь право перемещать участников**'
+                        description=f'❌ **Ваша роль недостаточно высока для войс-кика данного человека**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
-                    emb0=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=(
-                            f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                            '**Действие:** Войс-Кик\n'
-                            f'**Причина:** {reason}'
-                        )
-                    )
-                    emb0.set_author(name=f'',icon_url=ctx.author.avatar_url)
-                    emb0.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    emb1=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=(
-                            f'**Сервер:** {ctx.guild.name}\n'
-                            f'**Автор:** {ctx.author.mention}\n'
-                            '**Действие:** Войс-Кик\n'
-                            f'**Причина:** {reason}'
-                        )
-                    )
-                    emb1.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await member.edit(voice_channel=None,reason=reason)
-                    await ctx.send(embed=emb0)
-                    await member.send(embed=emb1)
-                else:
-                    emb=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    await ctx.send(embed=emb,delete_after=10.0)
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Не пытайтесь кикнуть из войса самого себя**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['lockdown','block'])
