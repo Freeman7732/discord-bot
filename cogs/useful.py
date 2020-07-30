@@ -28,7 +28,7 @@ class useful(commands.Cog):
                 f'**Invite Link:**\n[{self.client.user.name}](https://discord.com/api/oauth2/authorize?client_id=682484467272908809&permissions=8&scope=bot)'
             )
         )
-        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
+        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
         await ctx.send(embed=emb)
     @commands.command(aliases=['сервер'])
     async def server(self,ctx):
@@ -55,7 +55,7 @@ class useful(commands.Cog):
             timestamp=ctx.message.created_at
         )
         embed.set_thumbnail(url=ctx.guild.icon_url)
-        embed.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
+        embed.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
         embed.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=embed)
     @commands.command(aliases=['user'])
