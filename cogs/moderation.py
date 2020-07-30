@@ -356,8 +356,8 @@ class Moderation(commands.Cog):
                                         if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=i
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
@@ -389,8 +389,8 @@ class Moderation(commands.Cog):
                                         elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=str(int(i)*60)
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)*60
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
@@ -422,8 +422,8 @@ class Moderation(commands.Cog):
                                         elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=str(int(i)*3600)
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)*3600
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
@@ -455,8 +455,8 @@ class Moderation(commands.Cog):
                                         elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=str(int(i)*86400)
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)*86400
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
@@ -487,8 +487,8 @@ class Moderation(commands.Cog):
                                         elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=str(int(i)*604800)
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)*604800
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
@@ -520,8 +520,8 @@ class Moderation(commands.Cog):
                                         elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=str(int(i)*2419200)
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)*2419200
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
@@ -553,8 +553,8 @@ class Moderation(commands.Cog):
                                         elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
                                             await member.add_roles(role)
                                             for i in results1:
-                                                showing_time+=i
-                                                doing_time+=str(int(i)*29030400)
+                                                showing_time*=int(i)
+                                                doing_time*=int(i)*29030400
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
