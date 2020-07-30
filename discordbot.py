@@ -80,7 +80,7 @@ async def load(ctx, extensions):
         colour=discord.Colour.green(),
         description=f'✅ **Loaded {extensions}**'
     )
-    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
     await ctx.send(embed=emb)
 @client.command()
 @commands.is_owner()
@@ -91,7 +91,7 @@ async def unload(ctx, extensions):
         colour=discord.Colour.green(),
         description=f'✅ **Unloaded {extensions}**'
     )
-    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
     await ctx.send(embed=emb)
 @client.command(aliases=['reload'])
 @commands.is_owner()
@@ -102,7 +102,7 @@ async def reloading(ctx, extensions):
         colour=discord.Colour.green(),
         description=f'✅ **Reloaded {extensions}**'
     )
-    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
     await ctx.send(embed=emb)
 @client.command(aliases=['add-premium','premium'])
 @commands.is_owner()
@@ -122,7 +122,7 @@ async def add_premium(ctx,guild:discord.Guild):
         description=f'✅ **Премиум успешно включен в "{guild.name}"**'
     )
     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
-    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+    emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
     await ctx.send(embed=emb)
 @client.event
 async def on_message(message):
