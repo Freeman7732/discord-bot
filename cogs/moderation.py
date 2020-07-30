@@ -1851,7 +1851,7 @@ class Moderation(commands.Cog):
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['unblock'])
+    @commands.command(aliases=['unblock','unlock'])
     async def анблок(self,ctx,channel:Optional[discord.TextChannel]):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
