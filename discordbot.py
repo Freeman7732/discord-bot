@@ -106,7 +106,7 @@ async def reloading(ctx, extensions):
     await ctx.send(embed=emb)
 @client.command(aliases=['add-premium','premium'])
 @commands.is_owner()
-async def premiumfy(ctx,Guild:discord.Guild):
+async def add_premium(ctx,guild:discord.Guild):
     await ctx.message.delete()
     with open(filename, mode='r') as f:
         json_data=json.load(f)
@@ -119,7 +119,7 @@ async def premiumfy(ctx,Guild:discord.Guild):
             json.dump(json_data,f,indent=2,ensure_ascii=False)
     emb=discord.Embed(
         colour=discord.Colour.green(),
-        description=f'✅ **Премиум включен в {Guild.name}**'
+        description=f'✅ **Премиум успешно включен в "{guild.name}"**'
     )
     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url_as(static_format='png'))
     emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
@@ -128,15 +128,15 @@ async def premiumfy(ctx,Guild:discord.Guild):
 async def on_message(message):
     if message.channel!=discord.DMChannel:
         await client.process_commands(message)
-    if client.user.mentioned_in(message) and message.guild!=None:
+    if client.user.mentioned_in(message) and message.guild!=None and message.mention_everyone==False:
         with open(filename,mode='r') as f:
             json_data=json.load(f)
         emb=discord.Embed(
-            colour=discord.Colour.orange(),
-            description=f'☢️ **Префикс бота в {message.guild.name}: {json_data[0][str(message.guild.id)][0]["prefix"]}**'
+            colour=discord.Colour.from_rgb(255, 255, 0),
+            description=f'**Префикс бота в "{message.guild.name}": **`{json_data[0][str(message.guild.id)][0]["prefix"]}`'
         )
         emb.set_author(name=f'{message.author.name}#{message.author.discriminator}',icon_url=message.author.avatar_url)
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await message.channel.send(embed=emb)
 @client.event
 async def on_command_error(ctx,error):
@@ -146,13 +146,13 @@ async def on_command_error(ctx,error):
         emoji=client.get_emoji(727919178547462214)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, ошибка попробуйте через {error.retry_after:.0f}s !**', colour=discord.Color.dark_green())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
     elif isinstance(error, commands.MissingRequiredArgument):
         emoji=client.get_emoji(727919178547462214)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, вы попроустили необходимый аргумент {error.param.name}!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
     elif isinstance(error, commands.MissingPermissions):
         emoji=client.get_emoji(727919178547462214)
@@ -163,13 +163,13 @@ async def on_command_error(ctx,error):
             fmt = ' and '.join(missing)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, вам недостаёт прав: {fmt}!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
     elif isinstance(error, commands.MissingRole):
         emoji=client.get_emoji(727919178547462214)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, вам недостаёт роли {error.missing_role!r}!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
     elif isinstance(error, commands.MissingAnyRole):
         emoji=client.get_emoji(727919178547462214)
@@ -180,14 +180,14 @@ async def on_command_error(ctx,error):
             fmt = ' or '.join(missing)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, вам недостаёт роли {fmt}!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
     elif isinstance(error, commands.CommandNotFound):
         emoji=client.get_emoji(727919178547462214)
         unknown_command=str(error).split('"')[1]
         emb = discord.Embed(description=f'**{emoji} {author.mention}, прописанная вами команда "{unknown_command}" не найдена!**', colour=discord.Color.red())
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url_as(static_format='png'))
-        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}')
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
 
 for file in os.listdir('./cogs'):
