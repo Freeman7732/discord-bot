@@ -69,18 +69,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} секунд(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} секунд(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -102,14 +102,14 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} минут(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} минут\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} минут(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} минут\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
@@ -135,18 +135,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Длительность:**{showing_time} час\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 'Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Длительность:**{showing_time} час\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -168,17 +168,17 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Длительность:**{showing_time} день\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
-                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Длительность:**{showing_time} день\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день(-дня)(-дней)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -200,18 +200,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Длительность:**{showing_time} недел\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Длительность:**{showing_time} недел\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недел(-ю)(-и)(-ь)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недел',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -233,18 +233,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Длительность:**{showing_time} месяц\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Длительность:**{showing_time} месяц\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -266,18 +266,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Длительность:**{showing_time} год\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Длительность:**{showing_time} год\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -361,18 +361,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} секунд(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} секунд(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} секунд\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -394,14 +394,14 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} минут(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} минут\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} минут(-у)(-ы)\n'
+                                                f'**Длительность:**{showing_time} минут\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
@@ -427,18 +427,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Длительность:**{showing_time} час\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 'Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                                f'**Длительность:**{showing_time} час\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -460,17 +460,17 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Длительность:**{showing_time} день\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
-                                                f'**Длительность:**{showing_time} день(-дня)(-дней)\n'
+                                                f'**Длительность:**{showing_time} день\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день(-дня)(-дней)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -492,18 +492,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Длительность:**{showing_time} недел\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} недел(-ю)(-и)(-ь)\n'
+                                                f'**Длительность:**{showing_time} недел\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недел(-ю)(-и)(-ь)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недел',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -525,18 +525,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Длительность:**{showing_time} месяц\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                                f'**Длительность:**{showing_time} месяц\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -558,18 +558,18 @@ class Moderation(commands.Cog):
                                             emb.description=(
                                                 f'**Юзер:** {member.name} ({member.id})\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Длительность:**{showing_time} год\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
                                                 '**Действие:** Мут\n'
-                                                f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                                f'**Длительность:**{showing_time} год\n'
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год',embed=emb)
                                             await asyncio.sleep(int(doing_time))
                                             if role in member.roles:
                                                 await member.remove_roles(role)
@@ -630,7 +630,8 @@ class Moderation(commands.Cog):
             if json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']!=0:
                 if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
                     if ctx.author.guild_permissions.kick_members==True:
-                        role=discord.utils.get(ctx.guild.roles,id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role'])
+                        muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
+                        role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                         if role in member.roles:
                             await member.remove_roles(role)
                             emb=discord.Embed(
@@ -672,7 +673,8 @@ class Moderation(commands.Cog):
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
                     if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
-                        role=discord.utils.get(ctx.guild.roles,name='HC_Muted')
+                        muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
+                        role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                         if role in member.roles:
                             await member.remove_roles(role)
                             emb=discord.Embed(
@@ -1033,14 +1035,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} секунд\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} секунд\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1065,14 +1067,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} минут\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} минут\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1097,14 +1099,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Длительность:** {showing_time} час\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Длительность:** {showing_time} час\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1129,14 +1131,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Длительность:** {showing_time} день\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Длительность:** {showing_time} день\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1161,14 +1163,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Длительность:** {showing_time} недел\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Длительность:** {showing_time} недел\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1193,14 +1195,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Длительность:** {showing_time} месяц\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Длительность:** {showing_time} месяц\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1225,14 +1227,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Длительность:** {showing_time} год\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Длительность:** {showing_time} год\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1275,14 +1277,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} секунд\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} секунд(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} секунд\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1307,14 +1309,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} минут\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} минут(-у)(-ы)\n'
+                            f'**Длительность:** {showing_time} минут\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1339,14 +1341,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Длительность:** {showing_time} час\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} час(-а)(-ов)\n'
+                            f'**Длительность:** {showing_time} час\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1371,14 +1373,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Длительность:** {showing_time} день\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} день(-дня)(-дней)\n'
+                            f'**Длительность:** {showing_time} день\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1403,14 +1405,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Длительность:** {showing_time} недел\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} недел(-ю)(-и)(-ь)\n'
+                            f'**Длительность:** {showing_time} недел\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1435,14 +1437,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Длительность:** {showing_time} месяц\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
+                            f'**Длительность:** {showing_time} месяц\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
@@ -1467,14 +1469,14 @@ class Moderation(commands.Cog):
                         emb.description=(
                             f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Длительность:** {showing_time} год\n'
                             f'**Причина:** {reason}'
                         )
                         emb1.description=(
                             f'**Сервер:** {ctx.guild.name}\n'
                             f'**Автор:** {ctx.author.mention}\n'
                             '**Действие:** Темп-Бан\n'
-                            f'**Длительность:** {showing_time} год(-а)(-лет)\n'
+                            f'**Длительность:** {showing_time} год\n'
                             f'**Причина:** {reason}'
                         )
                         await ctx.send(embed=emb)
