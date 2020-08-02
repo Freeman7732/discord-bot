@@ -263,6 +263,7 @@ class customization(commands.Cog):
                         json_data[0][str(ctx.guild.id)][1]['moderation']={}
                         json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']=0
                         json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']=0
+                        json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']=0
                     except:
                         print('Ошибка №2 команда enable')
                     else:
@@ -829,6 +830,69 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['mod-log','log-mod','мод-лог','лог-мод','logs-mod','mod-logs','мод-логи','логи-мод'])
+    @commands.has_permissions(manage_guild=True)
+    async def mod_log(self,ctx,enable_or_disable:str,channel:Optional[discord.TextChannel]):
+        await ctx.message.delete()
+        with open(filename, mode='r') as f:
+            json_data=json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if enable_or_disable.lower() in ['enable','вкл','включить','install','установить']:
+                if channel!=None:
+                    if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']!=channel.id:
+                        with open(filename,mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']=channel.id
+                            except:
+                                print('Ошибка №0 команда mod-log')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'✅ {channel.mention} **Установлен как канал, для мод-логов**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ {channel.mention} **Уже установлен как канал мод-логов**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Не указан канал, куда будут отправляться мод-логи**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            elif enable_or_disable.lower() in ['disable','выкл','выключить','удалить','delete']:
+                if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']!=0:
+                    with open(filename,mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']=0
+                        except:
+                            print('Ошибка №0 команда mod-log')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'✅ **Канал мод-логов сброшен**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Не задан канал для отправки мод-логов, установите его, прежде чем удалять**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     '''
