@@ -57,7 +57,11 @@ class Moderation(commands.Cog):
                                         emb.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
+                                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                            await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
+                                        else:
+                                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                            await channel.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
                                     else:
                                         showing_time=1
                                         doing_time=1
@@ -80,20 +84,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -113,20 +134,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} минут(-у)(-ы)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(content=f'✅ {member.name} замутили на {showing_time} минут(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(content=f'✅ {member.name} замутили на {showing_time} минут(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -146,20 +184,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -178,20 +233,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день/дня(-ей)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} день/дня(-ей)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} день/дня(-ей)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -211,20 +283,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недель(-ю)(-и)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} недель(-ю)(-и)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} недель(-ю)(-и)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -244,20 +333,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -277,19 +383,35 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         else:
                                             emb=discord.Embed(
                                                 colour=discord.Colour.red(),
@@ -349,7 +471,11 @@ class Moderation(commands.Cog):
                                         emb.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         await member.send(embed=emb1)
-                                        await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
+                                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                            await ctx.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
+                                        else:
+                                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                            await channel.send(content=f'✅ {member.name} замутили навсегда',embed=emb)
                                     else:
                                         showing_time=1
                                         doing_time=1
@@ -372,20 +498,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(content=f'✅ {member.name} замутили на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -405,20 +548,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} минут(-у)(-ы)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(content=f'✅ {member.name} замутили на {showing_time} минут(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(content=f'✅ {member.name} замутили на {showing_time} минут(-у)(-ы)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -438,20 +598,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(content=f'✅ {member.name} замутили на {showing_time} час(-а)(-ов)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -470,20 +647,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} день/дня(-ей)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} день/дня(-ей)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} день/дня(-ей)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -503,20 +697,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} недель(-ю)(-и)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} недель(-ю)(-и)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} недель(-ю)(-и)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -536,20 +747,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                         elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
                                             await member.add_roles(role)
                                             for i in results1:
@@ -569,20 +797,37 @@ class Moderation(commands.Cog):
                                                 f'**Причина:** {reason}'
                                             )
                                             await member.send(embed=emb1)
-                                            await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
-                                            await asyncio.sleep(int(doing_time))
-                                            if role in member.roles:
-                                                await member.remove_roles(role)
-                                                await ctx.send(embed=emb2)
-                                                await member.send(embed=emb3)
+                                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                                await ctx.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await ctx.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await ctx.send(embed=emb,delete_after=10.0)
                                             else:
-                                                emb=discord.Embed(
-                                                    colour=discord.Colour.red(),
-                                                    description=f'❌ {member.mention} **не замьючен**'
-                                                )
-                                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                                                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                                await ctx.send(embed=emb,delete_after=10.0)
+                                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                                await channel.send(f'✅ {member.name} замутили на {showing_time} год(-а)(-лет)',embed=emb)
+                                                await asyncio.sleep(int(doing_time))
+                                                if role in member.roles:
+                                                    await member.remove_roles(role)
+                                                    await channel.send(embed=emb2)
+                                                    await member.send(embed=emb3)
+                                                else:
+                                                    emb=discord.Embed(
+                                                        colour=discord.Colour.red(),
+                                                        description=f'❌ {member.mention} **не замьючен**'
+                                                    )
+                                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                                    await channel.send(embed=emb,delete_after=10.0)
                                 else:
                                     emb=discord.Embed(
                                         colour=discord.Colour.red(),
