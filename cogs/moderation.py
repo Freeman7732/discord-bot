@@ -1247,6 +1247,7 @@ class Moderation(commands.Cog):
                                 await channel.send(embed=emb) 
                                 await member.ban(delete_message_days=7,reason=reason)
                                 await member.unban()
+                                await ctx.message.add_reaction("✅")
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1286,6 +1287,7 @@ class Moderation(commands.Cog):
                                 await channel.send(embed=emb) 
                                 await member.ban(delete_message_days=7,reason=reason)
                                 await member.unban()
+                                await ctx.message.add_reaction("✅")
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1344,21 +1346,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} секунд(-а)(-ы)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1376,21 +1396,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} минут(-а)(-ы)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1408,21 +1446,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} час(-а)(-ов)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1440,21 +1496,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} день/дня(-ей)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1472,21 +1546,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} недель(-и)(-я)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1504,21 +1596,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1536,21 +1646,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} год(-а)(-лет)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
@@ -1586,21 +1714,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} секунд(-а)(-ы)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1618,21 +1764,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} минут(-а)(-ы)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1650,21 +1814,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} час(-а)(-ов)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1682,21 +1864,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} день/дня(-ей)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1714,21 +1914,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} недель(-и)(-я)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1746,21 +1964,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} месяц(-а)(-ев)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                     elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
                         for i in results1:
                             showing_time*=int(i)
@@ -1778,21 +2014,39 @@ class Moderation(commands.Cog):
                             f'**Длительность:** {showing_time} год(-а)(-лет)\n'
                             f'**Причина:** {reason}'
                         )
-                        await ctx.send(embed=emb)
                         await member.send(embed=emb1)
-                        await member.ban(reason=reason,delete_message_days=0)
-                        await asyncio.sleep(int(doing_time))
-                        await member.unban()
-                        emb2=discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=(
-                                f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
-                                '**Действие:** Автоматический Анбан'
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
                             )
-                        )
-                        emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb2)
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb2)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await channel.send(embed=emb)
+                            await member.ban(reason=reason,delete_message_days=0)
+                            await ctx.message.add_reaction("✅")
+                            await asyncio.sleep(int(doing_time))
+                            await member.unban()
+                            emb2=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=(
+                                    f'**Юзер:** {member.name}#{member.discriminator} ({member.id})\n'
+                                    '**Действие:** Автоматический Анбан'
+                                )
+                            )
+                            emb2.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb2.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await channel.send(embed=emb2)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
@@ -1830,7 +2084,12 @@ class Moderation(commands.Cog):
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.guild.unban(user)
-                        await ctx.send(embed=emb)
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await ctx.message.add_reaction("✅")
+                            await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
@@ -1860,7 +2119,12 @@ class Moderation(commands.Cog):
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.guild.unban(user)
-                        await ctx.send(embed=emb)
+                        if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                            await ctx.send(embed=emb)
+                        else:
+                            channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                            await ctx.message.add_reaction("✅")
+                            await channel.send(embed=emb)
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
@@ -1902,7 +2166,6 @@ class Moderation(commands.Cog):
                             emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             try:
-                                await member.send(embed=emb)
                                 await member.kick(reason=reason)
                             except:
                                 emb=discord.Embed(
@@ -1913,7 +2176,12 @@ class Moderation(commands.Cog):
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                             else:
-                                await ctx.send(embed=emb1)
+                                if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                    await ctx.send(embed=emb1)
+                                else:
+                                    channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                    await ctx.message.add_reaction("✅")
+                                    await channel.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1945,7 +2213,6 @@ class Moderation(commands.Cog):
                             emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             try:
-                                await member.send(embed=emb)
                                 await member.kick(reason=reason)
                             except:
                                 emb=discord.Embed(
@@ -1956,7 +2223,12 @@ class Moderation(commands.Cog):
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                             else:
-                                await ctx.send(embed=emb1)
+                                if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                    await ctx.send(embed=emb1)
+                                else:
+                                    channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                    await ctx.message.add_reaction("✅")
+                                    await channel.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -2013,8 +2285,14 @@ class Moderation(commands.Cog):
                             )
                             emb1.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.edit(voice_channel=None,reason=reason)
-                            await ctx.send(embed=emb0)
-                            await member.send(embed=emb1)
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb0)
+                                await member.send(embed=emb1)
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await ctx.message.add_reaction("✅")
+                                await channel.send(embed=emb0)
+                                await member.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -2045,8 +2323,14 @@ class Moderation(commands.Cog):
                             )
                             emb1.set_footer(text=f"{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}",icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.edit(voice_channel=None,reason=reason)
-                            await ctx.send(embed=emb0)
-                            await member.send(embed=emb1)
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb0)
+                                await member.send(embed=emb1)
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await ctx.message.add_reaction("✅")
+                                await channel.send(embed=emb0)
+                                await member.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -2229,7 +2513,7 @@ class Moderation(commands.Cog):
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['slow-mode','slowmode','слоу-мод','слоумод','задержка'])
-    async def slow_mode(self,ctx,channel:Optional[discord.TextChannel],duration:Optional[str]):
+    async def slow_mode(self,ctx,duration:str,channel:Optional[discord.TextChannel]):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
