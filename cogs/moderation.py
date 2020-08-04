@@ -54,6 +54,7 @@ class Moderation(commands.Cog):
                                     results1 = re.findall(r'\d+',duration)
                                     if results in ['inf','навсегда','беск','infinity','infinite']:
                                         await member.add_roles(role)
+                                        await ctx.message.add_reaction("✅")
                                         emb.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         await member.send(embed=emb1)
@@ -105,6 +106,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -155,6 +157,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -205,6 +208,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -254,6 +258,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -304,6 +309,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -354,6 +360,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -403,6 +410,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -468,6 +476,7 @@ class Moderation(commands.Cog):
                                     results1 = re.findall(r'\d+',duration)
                                     if results in ['inf','навсегда','беск','infinity','infinite']:
                                         await member.add_roles(role)
+                                        await ctx.message.add_reaction("✅")
                                         emb.description=(f'**Юзер:** {member.name} ({member.id})\n**Действие:** Мут\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         emb1.description=(f'**Сервер:** {ctx.guild.name}\n**Автор:** {author.mention}\n**Длительность:** Навсегда\n**Причина:** {reason}')
                                         await member.send(embed=emb1)
@@ -519,6 +528,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -569,6 +579,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -619,6 +630,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -668,6 +680,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -718,6 +731,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -768,6 +782,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -818,6 +833,7 @@ class Moderation(commands.Cog):
                                                 await asyncio.sleep(int(doing_time))
                                                 if role in member.roles:
                                                     await member.remove_roles(role)
+                                                    await ctx.message.add_reaction("✅")
                                                     await channel.send(embed=emb2)
                                                     await member.send(embed=emb3)
                                                 else:
@@ -868,7 +884,6 @@ class Moderation(commands.Cog):
             await ctx.send(embed=emb,delete_after=10.0)
     @commands.command(aliases=['unmute'])
     async def анмут(self,ctx,member:discord.Member,reason:Optional[str]):
-        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
@@ -879,6 +894,7 @@ class Moderation(commands.Cog):
                         role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                         if role in member.roles:
                             await member.remove_roles(role)
+                            await ctx.message.add_reaction("✅")
                             emb=discord.Embed(
                                 colour=discord.Colour.green(),
                                 description=(
@@ -900,7 +916,11 @@ class Moderation(commands.Cog):
                             emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.send(embed=emb)
-                            await ctx.send(embed=emb1)
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb1)
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await channel.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -922,6 +942,7 @@ class Moderation(commands.Cog):
                         role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                         if role in member.roles:
                             await member.remove_roles(role)
+                            await ctx.message.add_reaction("✅")
                             emb=discord.Embed(
                                 colour=discord.Colour.green(),
                                 description=(
@@ -943,7 +964,11 @@ class Moderation(commands.Cog):
                             emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.send(embed=emb)
-                            await ctx.send(embed=emb1)
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb1)
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await channel.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -970,7 +995,6 @@ class Moderation(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)  
     @commands.command(aliases=['в','warn','w'])
     async def варн(self,ctx,member:discord.Member,*,reason:Optional[str]):
-        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
@@ -999,7 +1023,12 @@ class Moderation(commands.Cog):
                             emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.send(embed=emb)
-                            await ctx.send(embed=emb1)      
+                            await ctx.message.add_reaction("✅")
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb1)  
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await channel.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1030,7 +1059,12 @@ class Moderation(commands.Cog):
                             emb1.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                             await member.send(embed=emb)
-                            await ctx.send(embed=emb1)      
+                            await ctx.message.add_reaction("✅")
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb1)      
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await channel.send(embed=emb1)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1056,7 +1090,6 @@ class Moderation(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=10.0)
     @commands.command(aliases=['ban','b','б'])
     async def бан(self,ctx,member:discord.Member,*,reason:Optional[str]):
-        await ctx.message.delete()
         author = ctx.author
         with open(filename,mode='r') as f:
             json_data = json.load(f)
@@ -1085,9 +1118,10 @@ class Moderation(commands.Cog):
                                 )
                             )
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await member.send(embed=emb1)
                             try:
-                                await member.send(embed=emb1)
                                 await member.ban(reason=reason,delete_message_days=0)
+                                await ctx.message.add_reaction("✅")
                             except:
                                 emb=discord.Embed(
                                     colour=discord.Colour.red(),
@@ -1095,9 +1129,13 @@ class Moderation(commands.Cog):
                                 )
                                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                await ctx.send(embed=emb)
+                                await ctx.send(embed=emb,delete_after=10.0)
                             else:
-                                await ctx.send(embed=emb)
+                                if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                    await ctx.send(embed=emb)    
+                                else:
+                                    channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                    await channel.send(embed=emb)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1127,9 +1165,10 @@ class Moderation(commands.Cog):
                                 )
                             )
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await member.send(embed=emb1)
                             try:
-                                await member.send(embed=emb1)
                                 await member.ban(reason=reason,delete_message_days=0)
+                                await ctx.message.add_reaction("✅")
                             except:
                                 emb=discord.Embed(
                                     colour=discord.Colour.red(),
@@ -1137,9 +1176,13 @@ class Moderation(commands.Cog):
                                 )
                                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                                await ctx.send(embed=emb)
+                                await ctx.send(embed=emb,delete_after=10.0)
                             else:
-                                await ctx.send(embed=emb)
+                                if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                    await ctx.send(embed=emb)    
+                                else:
+                                    channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                    await channel.send(embed=emb)
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1167,7 +1210,6 @@ class Moderation(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['soft-ban','softban','софт-бан','софт_бан','софтбан'])
     async def soft_ban(self,ctx,member:discord.Member,reason:Optional[str]):
-        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
@@ -1195,10 +1237,16 @@ class Moderation(commands.Cog):
                                 )
                             )
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                            await ctx.send(embed=emb)
                             await member.send(embed=emb1)
-                            await member.ban(delete_message_days=7,reason=reason)
-                            await member.unban()
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb) 
+                                await member.ban(delete_message_days=7,reason=reason)
+                                await member.unban()
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await channel.send(embed=emb) 
+                                await member.ban(delete_message_days=7,reason=reason)
+                                await member.unban()
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
@@ -1228,10 +1276,16 @@ class Moderation(commands.Cog):
                                 )
                             )
                             emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                            await ctx.send(embed=emb)
                             await member.send(embed=emb1)
-                            await member.ban(delete_message_days=7,reason=reason)
-                            await member.unban()
+                            if json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel']==0:
+                                await ctx.send(embed=emb) 
+                                await member.ban(delete_message_days=7,reason=reason)
+                                await member.unban()
+                            else:
+                                channel = self.client.get_channel(json_data[0][str(ctx.guild.id)][1]['moderation']['mod-log-channel'])
+                                await channel.send(embed=emb) 
+                                await member.ban(delete_message_days=7,reason=reason)
+                                await member.unban()
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
