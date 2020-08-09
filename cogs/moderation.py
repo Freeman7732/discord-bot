@@ -2152,7 +2152,7 @@ class Moderation(commands.Cog):
         else:
             await ctx.send('❌ **Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['кик'])
-    async def kick(self,ctx,member:discord.Member,reason:str):
+    async def kick(self,ctx,member:discord.Member,reason:Optional[str]):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
@@ -3048,9 +3048,9 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['report'])
-    async def репорт(self,ctx,*,arg:str):
+    async def репорт(self,ctx,*,text:str):
         await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
@@ -3063,7 +3063,7 @@ class Moderation(commands.Cog):
                     emb = discord.Embed(
                         title='**Репорт**',
                         colour=discord.Color.red(),
-                        description=f'{author.mention} **Отправил вам репорт - {arg}**'
+                        description=f'{author.mention} **Отправил вам репорт - {text}**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -3075,7 +3075,7 @@ class Moderation(commands.Cog):
                         emb = discord.Embed(
                             title='**Репорт**',
                             colour=discord.Color.red(),
-                            description=f'{author.mention} **Отправил вам репорт - {arg}**'
+                            description=f'{author.mention} **Отправил вам репорт - {text}**'
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
