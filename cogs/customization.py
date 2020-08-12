@@ -46,7 +46,7 @@ class customization(commands.Cog):
         else:
             emb=discord.Embed(
                 colour=discord.Colour.from_rgb(255, 255, 0),
-                description=f'**Текущий префикс:** `{json_data[0][str(ctx.guild.id)][0]["prefix"]}`'
+                description=f'**Текущий префикс в {ctx.guild.name}:** `{json_data[0][str(ctx.guild.id)][0]["prefix"]}`'
             )
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -66,7 +66,7 @@ class customization(commands.Cog):
                         except:
                             print('Ошибка №0 команда bot_commander')
                         else:
-                            json_dump(json_data,f,indent=2,ensure_ascii=False)
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
                     emb=discord.Embed(
                         colour=discord.Color.green(),
                         description=f'✅ "{role.mention}" **установлена как роль управлающего ботом**'
@@ -96,7 +96,7 @@ class customization(commands.Cog):
                     except:
                         print('Ошибка №1 команда bot_commander')
                     else:
-                        json_dump(json_data,f,indent=2,ensure_ascii=False)
+                        json.dump(json_data,f,indent=2,ensure_ascii=False)
                 emb=discord.Embed(
                     colour=discord.Color.green(),
                     description=f'✅ **Роль управляющего ботом успешно сброшена**'
