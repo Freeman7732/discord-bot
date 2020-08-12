@@ -20,6 +20,7 @@ class help_command(commands.Cog):
         await message0.add_reaction('⚙️')
         await message0.add_reaction('🤐')
         await message0.add_reaction('🔍')
+        await message0.add_reaction('❌')
         emb = discord.Embed(
             title='**Помощь по разделам**',
             colour=discord.Color.red(),
@@ -91,5 +92,7 @@ class help_command(commands.Cog):
                     )
                 )
                 await message0.edit(content=None,embed=emb)
+            elif payload.message_id==message0.id and str(payload.emoji)=='❌' and user==ctx.author and not user.bot:
+                await message0.delete()
 def setup(client):
     client.add_cog(help_command(client))
