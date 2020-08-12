@@ -137,7 +137,7 @@ async def on_message(message):
     if message.channel!=discord.DMChannel:
         await client.process_commands(message)
     if client.user.mentioned_in(message) and message.guild!=None and message.mention_everyone==False:
-        if message.clean_content==f'@{client.user.name}':
+        if message.content==f'<@!{client.user.id}>':
             with open(filename,mode='r') as f:
                 json_data=json.load(f)
             emb=discord.Embed(
@@ -150,7 +150,6 @@ async def on_message(message):
 @client.event
 async def on_command_error(ctx,error):
     author=ctx.author
-    await ctx.message.delete()
     if isinstance(error, commands.CommandOnCooldown):
         emoji=client.get_emoji(727919178547462214)
         emb = discord.Embed(description=f'**{emoji} {author.mention}, ошибка попробуйте через {error.retry_after:.0f}s !**', colour=discord.Color.dark_green())
@@ -198,7 +197,12 @@ async def on_command_error(ctx,error):
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
         emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
-
+    else:
+        emoji=client.get_emoji(727919178547462214)
+        emb=discord.Embed(description=f'{emoji} {error}')
+        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+        emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
+        await ctx.send(embed=emb,delete_after=10.0)
 for file in os.listdir('./cogs'):
     if file.endswith('.py'):
         commands.Bot.load_extension(client,name=f'cogs.{file[:-3]}')
