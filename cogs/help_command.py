@@ -16,11 +16,11 @@ class help_command(commands.Cog):
         with open(filename,mode='r') as f:
             json_data=json.load(f)
         PREFIX=json_data[0][str(ctx.guild.id)][0]['prefix']
-        message0 = await ctx.send('Подождите...')
-        await message0.add_reaction('⚙️')
-        await message0.add_reaction('🤐')
-        await message0.add_reaction('🔍')
-        await message0.add_reaction('❌')
+        message = await ctx.send('Подождите...')
+        await message.add_reaction('⚙️')
+        await message.add_reaction('🤐')
+        await message.add_reaction('🔍')
+        await message.add_reaction('❌')
         emb = discord.Embed(
             title='**Помощь по разделам**',
             colour=discord.Color.red(),
@@ -33,11 +33,10 @@ class help_command(commands.Cog):
                 '➥ 🔍 полезное\n\n'
             )
         )
-        await message0.edit(content=None,embed=emb,delete_after=1800)
+        await message.edit(content=None,embed=emb,delete_after=1800)
         @commands.Cog.listener()
         async def on_raw_reaction_add(payload):
-            user = self.client.get_user(payload.user_id)
-            if payload.message_id==message0.id and str(payload.emoji)=='⚙️' and user==ctx.author and not user.bot:
+            if payload.message_id==message.id and str(payload.emoji)=='⚙️' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
                     title='Помощь по экономике',
                     colour=discord.Color.blue(),
@@ -52,8 +51,8 @@ class help_command(commands.Cog):
                         f'{PREFIX}mod-log <enable/disable> [channel] - Установить канал логов модерации\n**'
                     )
                 )
-                await message0.edit(content=None,embed=emb)
-            elif payload.message_id==message0.id and str(payload.emoji)=='🤐' and user==ctx.author and not user.bot:
+                await message.edit(content=None,embed=emb)
+            elif payload.message_id==message.id and str(payload.emoji)=='🤐' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
                     title='Помощь по модераторским командам',
                     colour=discord.Color.blue(),
@@ -72,13 +71,13 @@ class help_command(commands.Cog):
                         f'{PREFIX}unlock [channel] - Открыть канал\n'
                         f'{PREFIX}slowmode <duration> [channel] - Установить задержку на канале\n'
                         f'{PREFIX}purge <count> [member] - Удалить сообщения в чате\n'
-                        f'{PREFIX}mass-role <add/remove> <role-from> <role-to> - Массово удалить/добавить роль тем, кто имеет опр. роль\n'
+                        f'{PREFIX}mass-role <add/remove> <role/member> <role> - Массово удалить/добавить роль тем, кто имеет опр. роль\n'
                         f'{PREFIX}dm <member> - Просмотреть лс между ботом и человеком\n'
                         f'{PREFIX}report <text> - Отправить репорт модерации сервера\n**'
                     )
                 )
-                await message0.edit(content=None,embed=emb)
-            elif payload.message_id==message0.id and str(payload.emoji)=='🔍' and user==ctx.author and not user.bot:
+                await message.edit(content=None,embed=emb)
+            elif payload.message_id==message.id and str(payload.emoji)=='🔍' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
                     title='**Помощь по основным командам**',
                     colour=discord.Color.green(),
@@ -91,8 +90,8 @@ class help_command(commands.Cog):
                         f'{PREFIX}covid <country> - Ситация с Covid в стране\n'
                     )
                 )
-                await message0.edit(content=None,embed=emb)
-            elif payload.message_id==message0.id and str(payload.emoji)=='❌' and user==ctx.author and not user.bot:
-                await message0.delete()
+                await message.edit(content=None,embed=emb)
+            elif payload.message_id==message.id and str(payload.emoji)=='❌' and payload.user_id==ctx.author.id:
+                await message.delete()
 def setup(client):
     client.add_cog(help_command(client))
