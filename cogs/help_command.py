@@ -84,7 +84,7 @@ class help_command(commands.Cog):
                         f'{PREFIX}server - Информация о сервере\n'
                         f'{PREFIX}user [member] - Информация о пользователе\n'
                         f'{PREFIX}avatar [member] - Аватарка пользователя\n'
-                        f'{PREFIX}covid <country> - Ситация с Covid в стране\n'
+                        f'{PREFIX}covid <country> - Ситация с Covid в стране\n**'
                     )
                 )
                 await message.edit(content=None,embed=emb)
