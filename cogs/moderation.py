@@ -2882,59 +2882,37 @@ class Moderation(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['mass_role','масс_роль','mass-role','масс-роль'])
     @commands.has_permissions(manage_roles=True)
-    async def массроль(self,ctx,add_or_remove:str,role_or_member:discord.Member or discord.Role,role:discord.Role):
+    async def массроль(self,ctx,add_or_remove:str,role_1:discord.Role,role_2:discord.Role):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
             if add_or_remove.lower() in ['добавить','add','доб']:
-                if role_or_member is discord.Role:
-                    count=0
-                    for member in ctx.guild.members:
-                        if role_or_member in member.roles:
-                            await member.add_roles(role)
-                            count+=1
-                    emb = discord.Embed(
-                        colour=discord.Colour.green(),
-                        description=f'✅ **{count} людей успешно получили роль {role.name}**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await ctx.send(embed=emb)
-                elif role_or_member is discord.Member:
-                    if role not in member.roles:
-                        await member.add_roles(role)
-                    emb = discord.Embed(
-                        colour=discord.Colour.green(),
-                        description=f'✅ **{role_or_member.mention} успешно получил(-а) роль {role.name}**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await ctx.send(embed=emb)
+                count=0
+                for member in ctx.guild.members:
+                    if role_1 in member.roles:
+                        await member.add_roles(role_2)
+                        count+=1
+                emb = discord.Embed(
+                    colour=discord.Colour.green(),
+                    description=f'✅ **{count} людей успешно получили роль {role_2.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                await ctx.send(embed=emb)
             elif add_or_remove.lower() in ['убрать','rm','remove','уб']:
-                if role_or_member is discord.Role:
-                    count=0
-                    for member in ctx.guild.members:
-                        if role_or_member in member.roles:
-                            await member.remove_roles(role)
-                            count+=1
-                    emb = discord.Embed(
-                        colour=discord.Colour.green(),
-                        description=f'✅ **У {count} людей успешно удалена роль {role.name}**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await ctx.send(embed=emb)
-                elif role_or_member is discord.Member:
-                    if role not in member.roles:
-                        await member.remove_roles(role)
-                    emb = discord.Embed(
-                        colour=discord.Colour.green(),
-                        description=f'✅ **У {role_or_member.mention} успешно удалена роль {role.name}**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await ctx.send(embed=emb)
+                count=0
+                for member in ctx.guild.members:
+                    if role_1 in member.roles:
+                        await member.remove_roles(role_2)
+                        count+=1
+                emb = discord.Embed(
+                    colour=discord.Colour.green(),
+                    description=f'✅ **У {count} людей успешно удалена роль {role_2.name}**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                await ctx.send(embed=emb)
             else:
                 emb=discord.Embed(
                     colour=discord.Colour.red(),
@@ -2959,12 +2937,12 @@ class Moderation(commands.Cog):
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
                                     if message!=messages[-1]:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```\n'
                                     else:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```'
                             emb=discord.Embed(
                                 colour=discord.Colour.orange(),
-                                description=f'```{all_messages}```'
+                                description=f'{all_messages}'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -2985,12 +2963,12 @@ class Moderation(commands.Cog):
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
                                     if message!=messages[-1]:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```\n'
                                     else:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```'
                             emb=discord.Embed(
                                 colour=discord.Colour.orange(),
-                                description=f'```{all_messages}```'
+                                description=f'{all_messages}'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -3019,12 +2997,12 @@ class Moderation(commands.Cog):
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
                                     if message!=messages[-1]:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```\n'
                                     else:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```'
                             emb=discord.Embed(
                                 colour=discord.Colour.orange(),
-                                description=f'```{all_messages}```'
+                                description=f'{all_messages}'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -3045,12 +3023,12 @@ class Moderation(commands.Cog):
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
                                     if message!=messages[-1]:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```\n'
                                     else:
-                                        all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
+                                        all_messages+=f'```{member.name}: \n{message.content} \n({message.created_at.strftime("%Yг. %d %a %H:%M")})```'
                             emb=discord.Embed(
                                 colour=discord.Colour.orange(),
-                                description=f'```{all_messages}```'
+                                description=f'{all_messages}'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -3074,7 +3052,6 @@ class Moderation(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['report'])
     async def репорт(self,ctx,*,text:str):
-        await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
@@ -3091,6 +3068,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                     await member.send(embed=emb)
+                await ctx.message.add_reaction("✅")
             else:
                 filtered=list(filter(lambda member: member.guild_permissions.kick_members==True,ctx.guild.members))
                 if len(filtered)!=0:
@@ -3103,6 +3081,7 @@ class Moderation(commands.Cog):
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await member.send(embed=emb)
+                    await ctx.message.add_reaction("✅")
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
