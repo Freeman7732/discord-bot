@@ -9,7 +9,7 @@ class help_command(commands.Cog):
     def __init__(self,client):
         self.client=client
     @commands.command(aliases=['help'])
-    async def помощь(self,ctx,):
+    async def помощь(self,ctx):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)
@@ -34,7 +34,7 @@ class help_command(commands.Cog):
             )
         )
         await message.edit(content=None,embed=emb,delete_after=1800)
-        @commands.Cog.listener(name=on_raw_reaction_add)
+        @commands.Cog.listener()
         async def on_raw_reaction_add(payload):
             if payload.message_id==message.id and str(payload.emoji)=='⚙️' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
