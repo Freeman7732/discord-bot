@@ -34,7 +34,7 @@ class help_command(commands.Cog):
             )
         )
         await message.edit(content=None,embed=emb,delete_after=1800)
-        @commands.Cog.listener()
+        @commands.Cog.listener(name=on_raw_reaction_add)
         async def on_raw_reaction_add(payload):
             if payload.message_id==message.id and str(payload.emoji)=='⚙️' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
