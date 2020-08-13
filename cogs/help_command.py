@@ -8,11 +8,9 @@ filename='all_data.json'
 class help_command(commands.Cog):
     def __init__(self,client):
         self.client=client
-    @commands.command(aliases=['help'])
+    @commands.command(aliases=['help','хелп'])
     async def помощь(self,ctx):
-        def is_me(m):
-            return m.author==ctx.author
-        await ctx.channel.purge(limit=1,check=is_me)
+        await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data=json.load(f)
         PREFIX=json_data[0][str(ctx.guild.id)][0]['prefix']
@@ -33,8 +31,8 @@ class help_command(commands.Cog):
                 '➥ 🔍 полезное\n\n'
             )
         )
-        await message.edit(content=None,embed=emb,delete_after=1800)
-        @commands.Cog.listener()
+        await message.edit(content=None,embed=emb)
+        @commands.Cog.listener
         async def on_raw_reaction_add(payload):
             if payload.message_id==message.id and str(payload.emoji)=='⚙️' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
@@ -71,7 +69,7 @@ class help_command(commands.Cog):
                         f'{PREFIX}unlock [channel] - Открыть канал\n'
                         f'{PREFIX}slowmode <duration> [channel] - Установить задержку на канале\n'
                         f'{PREFIX}purge <count> [member] - Удалить сообщения в чате\n'
-                        f'{PREFIX}mass-role <add/remove> <role/member> <role> - Массово удалить/добавить роль тем, кто имеет опр. роль\n'
+                        f'{PREFIX}mass-role <add/remove> <role> <role> - Массово удалить/добавить роль тем, кто имеет опр. роль\n'
                         f'{PREFIX}dm <member> - Просмотреть лс между ботом и человеком\n'
                         f'{PREFIX}report <text> - Отправить репорт модерации сервера\n**'
                     )
