@@ -2882,7 +2882,7 @@ class Moderation(commands.Cog):
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['mass_role','масс_роль','mass-role','масс-роль'])
     @commands.has_permissions(manage_roles=True)
-    async def массроль(self,ctx,add_or_remove:str,role_or_member:None,role:discord.Role):
+    async def массроль(self,ctx,add_or_remove:str,role_or_member,role:discord.Role):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
@@ -2958,7 +2958,7 @@ class Moderation(commands.Cog):
                         if len(messages)!=0:
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
-                                    if message!=await member.dm_channel.history().flatten()[-1]:
+                                    if message!=messages[-1]:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
                                     else:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
@@ -2984,7 +2984,7 @@ class Moderation(commands.Cog):
                         if len(messages)!=0:
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
-                                    if message!=await member.dm_channel.history().flatten()[-1]:
+                                    if message!=messages[-1]:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
                                     else:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
@@ -3018,7 +3018,7 @@ class Moderation(commands.Cog):
                         if len(messages)!=0:
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
-                                    if message!=await member.dm_channel.history().flatten()[-1]:
+                                    if message!=messages[-1]:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
                                     else:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
@@ -3044,7 +3044,7 @@ class Moderation(commands.Cog):
                         if len(messages)!=0:
                             async for message in member.dm_channel.history():
                                 if not message.author.bot:
-                                    if message!=await member.dm_channel.history().flatten()[-1]:
+                                    if message!=messages[-1]:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})\n'
                                     else:
                                         all_messages+=f'{member.name}: \n{message.content} \n({message.created_at})'
@@ -3078,7 +3078,7 @@ class Moderation(commands.Cog):
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
-        if json_data[0][ctx.guild.id][1]['moderation']=='on':
+        if json_data[0][str(ctx.guild.id)][1]['moderation']=='on':
             if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']!=0:
                 role = discord.utils.get(ctx.guild.roles,id=json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role'])
                 filtered=list(filter(lambda x: role in x.roles, ctx.guild.members))
