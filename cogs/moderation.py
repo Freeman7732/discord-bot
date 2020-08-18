@@ -236,6 +236,7 @@ class Moderation(commands.Cog):
                                             emb1.description=(
                                                 f'**Сервер:** {ctx.guild.name}\n'
                                                 f'**Автор:** {author.mention}\n'
+                                                '**Действие:** Мут\n'
                                                 f'**Длительность:**{showing_time} день/дня(-ей)\n'
                                                 f'**Причина:** {reason}'
                                             )
@@ -3086,6 +3087,549 @@ class Moderation(commands.Cog):
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
                         description=f'❌ **Не удалось обнаружить людей, которым можно отправить репорт, задайте роль модерации**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['temp-role','timed-role','врем-роль','времроль'])
+    async def temprole(self,ctx,member:discord.Member,role:discord.Role,duration:str):
+        await ctx.message.delete()
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
+            if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
+                if ctx.author.guild_permissions.kick_members==True:
+                    if role not in member.roles:
+                        emb=discord.Embed(colour=discord.Color.green())
+                        emb.set_author(name=ctx.author.name,icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        emb1=discord.Embed(colour=discord.Color.green())
+                        emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        results = re.findall(r'[a-z,A-Z,а-я, А-Я]+',duration.lower())
+                        results1 = re.findall(r'\d+',duration)
+                        if results in ['inf','навсегда','беск','infinity','infinite']:
+                            await member.add_roles(role)
+                            emb.description=(
+                                f'**Юзер:** {member.name} ({member.id})\n'
+                                '**Действие:** Выдача роли\n'
+                                '**Длительность:** Навсегда\n'
+                                f'**Роль:** {role.mention}'
+                            )
+                            emb1.description=(
+                                f'**Сервер:** {ctx.guild.name}\n'
+                                f'**Автор:** {ctx.author.mention}\n'
+                                '**Действие:** Выдача роли\n'
+                                '**Длительность:** Навсегда\n'
+                                f'**Роль:** {role.mention}'
+                            )
+                            await member.send(embed=emb1)
+                            await ctx.send(embed=emb)
+                        else:
+                            showing_time=1
+                            doing_time=1
+                            if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} секунд(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} секунд(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(content=f'✅ {member.name} получил роль {role.mention} на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*60
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} минут(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} минут(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(content=f'✅ {member.name} получил роль {role.mention} на {showing_time} минут(-у)(-ы)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*3600
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    'Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(content=f'✅ {member.name} получил роль {role.mention} на {showing_time} час(-а)(-ов)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*86400
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} день/дня(-ей)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} день/дня(-ей)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} день/дня(-ей)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*604800
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} недель(-и)(-я)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} недель(-и)(-я)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} недель(-ю)(-и)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*2419200
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*29030400
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} год(-а)(-лет)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            else:
+                                emb=discord.Embed(
+                                    colour=discord.Colour.red(),
+                                    description=f'❌ **{duration.lower()} не имеет единиц измерения времени**'
+                                )
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **{member.mention} уже имеет роль "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь право управлять сообщениями**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                    if role not in member.roles:
+                        emb=discord.Embed(colour=discord.Color.green())
+                        emb.set_author(name=ctx.author.name,icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        emb1=discord.Embed(colour=discord.Color.green())
+                        emb1.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        results = re.findall(r'[a-z,A-Z,а-я, А-Я]+',duration.lower())
+                        results1 = re.findall(r'\d+',duration)
+                        if results in ['inf','навсегда','беск','infinity','infinite']:
+                            await member.add_roles(role)
+                            emb.description=(
+                                f'**Юзер:** {member.name} ({member.id})\n'
+                                '**Действие:** Выдача роли\n'
+                                '**Длительность:** Навсегда\n'
+                                f'**Роль:** {role.mention}'
+                            )
+                            emb1.description=(
+                                f'**Сервер:** {ctx.guild.name}\n'
+                                f'**Автор:** {ctx.author.mention}\n'
+                                '**Длительность:** Навсегда\n'
+                                f'**Роль:** {role.mention}'
+                            )
+                            await member.send(embed=emb1)
+                            await ctx.send(embed=emb)
+                        else:
+                            showing_time=1
+                            doing_time=1
+                            if results in [['сек'],['sec'],['секунд'],['seconds'],['second'],['s'],['с']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} секунд(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} секунд(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(content=f'✅ {member.name} получил роль {role.mention} на {showing_time} секунд(-у)(-ы)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['min'],['мин'],['minute'],['minutes'],['минут'],['m'],['м']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*60
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} минут(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} минут(-а)(-ы)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(content=f'✅ {member.name} получил роль {role.mention} на {showing_time} минут(-у)(-ы)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['ч'],['час'],['hour'],['hours'],['часов'],['h']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*3600
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    'Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} час(-а)(-ов)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(content=f'✅ {member.name} получил роль {role.mention} на {showing_time} час(-а)(-ов)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['д'],['дней'],['день'],['day'],['days'],['d']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*86400
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} день/дня(-ей)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} день/дня(-ей)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} день/дня(-ей)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['нед'],['недель'],['weeks'],['week'],['неделя'],['w']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*604800
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} недель(-и)(-я)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} недель(-и)(-я)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} недель(-ю)(-и)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['мес'],['месяц'],['месяцев'],['month'],['months'],['mon'],['mth']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*2419200
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} месяц(-а)(-ев)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} месяц(-а)(-ев)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            elif results in [['лет'],['год'],['year'],['years'],['y'],['г']]:
+                                await member.add_roles(role)
+                                for i in results1:
+                                    showing_time*=int(i)
+                                    doing_time*=int(i)*29030400
+                                emb.description=(
+                                    f'**Юзер:** {member.name} ({member.id})\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                emb1.description=(
+                                    f'**Сервер:** {ctx.guild.name}\n'
+                                    f'**Автор:** {ctx.author.mention}\n'
+                                    '**Действие:** Выдача роли\n'
+                                    f'**Длительность:**{showing_time} год(-а)(-лет)\n'
+                                    f'**Роль:** {role.mention}'
+                                )
+                                await member.send(embed=emb1)
+                                await ctx.send(f'✅ {member.name} получил роль {role.mention} на {showing_time} год(-а)(-лет)',embed=emb)
+                                await asyncio.sleep(int(doing_time))
+                                if role in member.roles:
+                                    await member.remove_roles(role)
+                                else:
+                                    emb=discord.Embed(
+                                        colour=discord.Colour.red(),
+                                        description=f'❌ {member.mention} **не имеет роли** {role.mention}'
+                                    )
+                                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                    await ctx.send(embed=emb,delete_after=10.0)
+                            else:
+                                emb=discord.Embed(
+                                    colour=discord.Colour.red(),
+                                    description=f'❌ **{duration.lower()} не имеет единиц измерения времени**'
+                                )
+                                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                                await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **{member.mention} уже имеет роль "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
