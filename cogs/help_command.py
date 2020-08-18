@@ -69,6 +69,7 @@ class help_command(commands.Cog):
                         f'{PREFIX}slowmode <duration> [channel] - Установить задержку на канале\n'
                         f'{PREFIX}purge <count> [member] - Удалить сообщения в чате\n'
                         f'{PREFIX}mass-role <add/remove> <role> <role> - Массово удалить/добавить роль тем, кто имеет опр. роль\n'
+                        f'{PREFIX}temp-role <member> <role> <duration> - Добавить временную роль человеку'
                         f'{PREFIX}dm <member> - Просмотреть лс между ботом и человеком\n'
                         f'{PREFIX}report <text> - Отправить репорт модерации сервера\n**'
                     )
