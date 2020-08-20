@@ -32,7 +32,8 @@ class help_command(commands.Cog):
             )
         )
         await message.edit(content=None,embed=emb)
-        async def on_raw_reaction_add(payload):
+        @commands.Cog.listener()
+        async def on_raw_reaction_add(self,payload):
             if payload.message_id==message.id and str(payload.emoji)=='⚙️' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
                     title='Помощь по экономике',
@@ -91,6 +92,5 @@ class help_command(commands.Cog):
                 await message.edit(content=None,embed=emb)
             elif payload.message_id==message.id and str(payload.emoji)=='❌' and payload.user_id==ctx.author.id:
                 await message.delete()
-        self.client.event(on_raw_reaction_add)
 def setup(client):
     client.add_cog(help_command(client))
