@@ -451,7 +451,7 @@ class Moderation(commands.Cog):
                                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
                         else:
-                            if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                            if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or author.guild_permissions.kick_members==True:
                                 muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
                                 role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                                 if role not in member.roles:
@@ -870,7 +870,7 @@ class Moderation(commands.Cog):
                             else:
                                 emb=discord.Embed(
                                     colour=discord.Colour.red(),
-                                    description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                                    description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право кикать участников**'
                                 )
                                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                                 await ctx.send(embed=emb,delete_after=10.0)
@@ -952,7 +952,7 @@ class Moderation(commands.Cog):
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
-                    if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                    if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.kick_members==True:
                         muted_role_id=json_data[0][str(ctx.guild.id)][1]['moderation']['Muted-Role']
                         role=discord.utils.get(ctx.guild.roles,id=muted_role_id)
                         if role in member.roles:
@@ -996,7 +996,7 @@ class Moderation(commands.Cog):
                     else:
                         emb=discord.Embed(
                             colour=discord.Colour.red(),
-                            description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                            description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право кикать участников**'
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
@@ -1053,7 +1053,7 @@ class Moderation(commands.Cog):
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
-                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.kick_members==True:
                             emb = discord.Embed(
                                 colour=discord.Colour.red(),
                                 description=(
@@ -1084,7 +1084,7 @@ class Moderation(commands.Cog):
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
-                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право кикать участников**'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
@@ -1160,7 +1160,7 @@ class Moderation(commands.Cog):
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
-                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.ban_members==True:
                             emb = discord.Embed(
                                 colour=discord.Colour.red(),
                                 description=(
@@ -1202,7 +1202,7 @@ class Moderation(commands.Cog):
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
-                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право банить участников**'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
@@ -1272,7 +1272,7 @@ class Moderation(commands.Cog):
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
-                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.kick_members==True:
                             emb = discord.Embed(
                                 colour=discord.Colour.red(),
                                 description=(
@@ -1307,7 +1307,7 @@ class Moderation(commands.Cog):
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
-                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право банить участников**'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
@@ -1703,7 +1703,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.ban_members==True:
                     emb = discord.Embed(colour=discord.Colour.red())
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
@@ -2066,7 +2066,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право банить участников**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
@@ -2114,7 +2114,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.ban_members==True:
                     try:
                         await ctx.guild.fetch_ban(user)
                     except discord.NotFound:
@@ -2144,7 +2144,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право банить участников**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
@@ -2206,7 +2206,7 @@ class Moderation(commands.Cog):
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
-                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.kick_members==True:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
                                 description=(
@@ -2248,7 +2248,7 @@ class Moderation(commands.Cog):
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
-                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право кикать участников**'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
@@ -2317,7 +2317,7 @@ class Moderation(commands.Cog):
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
                     else:
-                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.move_members==True:
                             emb0=discord.Embed(
                                 colour=discord.Colour.red(),
                                 description=(
@@ -2350,7 +2350,7 @@ class Moderation(commands.Cog):
                         else:
                             emb=discord.Embed(
                                 colour=discord.Colour.red(),
-                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право перемещать участников**'
                             )
                             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                             await ctx.send(embed=emb,delete_after=10.0)
@@ -2414,7 +2414,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.manage_channels==True:
                     if channel==None:
                         role = ctx.guild.default_role
                         overwrites=ctx.channel.overwrites_for(role)
@@ -2444,7 +2444,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право управлять каналами**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
@@ -2492,7 +2492,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.manage_channels==True:
                     if channel==None:
                         role = ctx.guild.default_role
                         overwrites=ctx.channel.overwrites_for(role)
@@ -2522,7 +2522,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право управлять каналами**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
@@ -2666,7 +2666,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.manage_channels==True:
                     if channel==None:
                         results0=re.findall(r'[a-z,A-Z,а-я,А-Я]+',duration.lower())
                         results1=re.findall(r'\d+',duration)
@@ -2792,93 +2792,101 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право управлять каналами**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['clear','очистить','клир','purge','clean'])
-    async def очисть(self,ctx,number:int,member:Optional[discord.Member]):
+    async def очисть(self,ctx,amount:int,member:Optional[discord.Member]):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
-            if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
-                if ctx.author.guild_permissions.manage_messages==True:
-                    if member!=None:
-                        count=0
-                        async for message in member.history(limit=number):
-                            try:
-                                await message.delete()
-                            except:
-                                pass
-                            else:
-                                count+=1
-                        emb = discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=f'✅ **{count} сообщений успешно удалено**'
-                        )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb,delete_after=10.0)
+            if amount<=1000:
+                if json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']==0:
+                    if ctx.author.guild_permissions.manage_messages==True:
+                        if member!=None:
+                            count=0
+                            async for message in member.history(limit=amount):
+                                try:
+                                    await message.delete()
+                                except:
+                                    pass
+                                else:
+                                    count+=1
+                            emb = discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **{count} сообщений успешно удалено**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                        else:
+                            count=0
+                            async for message in ctx.channel.history(limit=amount):
+                                try:
+                                    await message.delete()
+                                except:
+                                    pass
+                                else:
+                                    count+=1
+                            emb = discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **{count} сообщений успешно удалено**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
                     else:
-                        count=0
-                        async for message in ctx.channel.history(limit=number):
-                            try:
-                                await message.delete()
-                            except:
-                                pass
-                            else:
-                                count+=1
-                        emb = discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=f'✅ **{count} сообщений успешно удалено**'
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **Недостаточно прав, необходимо иметь право управлять сообщениями**'
                         )
                         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
                         await ctx.send(embed=emb,delete_after=10.0)
                 else:
-                    emb=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь право управлять сообщениями**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    await ctx.send(embed=emb,delete_after=10.0)
+                    if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.manage_messages==True:
+                        if member!=None:
+                            count=0
+                            async for message in member.history(limit=amount):
+                                try:
+                                    await message.delete()
+                                except:
+                                    pass
+                                else:
+                                    count+=1
+                            emb = discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **{count} сообщений успешно удалено**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                        else:
+                            await ctx.channel.purge(limit=amount)
+                            emb = discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **{amount} сообщений успешно удалено**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        emb=discord.Embed(
+                            colour=discord.Colour.red(),
+                            description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право управлять сообщениями**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
-                    if member!=None:
-                        count=0
-                        async for message in member.history(limit=number):
-                            try:
-                                await message.delete()
-                            except:
-                                pass
-                            else:
-                                count+=1
-                        emb = discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=f'✅ **{count} сообщений успешно удалено**'
-                        )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb,delete_after=10.0)
-                    else:
-                        await ctx.channel.purge(limit=number)
-                        emb = discord.Embed(
-                            colour=discord.Colour.green(),
-                            description=f'✅ **{number} сообщений успешно удалено**'
-                        )
-                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
-                        await ctx.send(embed=emb,delete_after=10.0)
-                else:
-                    emb=discord.Embed(
-                        colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
-                    await ctx.send(embed=emb,delete_after=10.0)
+                emb=discord.Embed(
+                    colour=discord.Colour.red(),
+                    description=f'❌ **Укажите число меньше 1000**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
     @commands.command(aliases=['mass_role','масс_роль','mass-role','масс-роль'])
@@ -2990,7 +2998,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.administrator==True:
                     try:
                         messages = await member.dm_channel.history().flatten()
                         all_messages=''
@@ -3045,7 +3053,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}" или право администартора**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
@@ -3367,7 +3375,7 @@ class Moderation(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
             else:
-                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]['moderation']['Moderation-Role']) in ctx.author.roles or ctx.author.guild_permissions.kick_members==True:
                     if role not in member.roles:
                         emb=discord.Embed(colour=discord.Color.green())
                         emb.set_author(name=ctx.author.name,icon_url=ctx.author.avatar_url)
@@ -3629,7 +3637,7 @@ class Moderation(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}"**'
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][1]["moderation"]["Moderation-Role"]).name}" или право кикать участников**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
