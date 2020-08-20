@@ -14,7 +14,7 @@ class customization(commands.Cog):
             json_data = json.load(f)
         if new_prefix!=None:
             if len(new_prefix)<=3:
-                if commands.has_permissions(manage_guild=True):
+                if ctx.author.guild_permissions.manage_guild==True:
                     with open(filename, mode='w') as f:
                         try:
                             json_data[0][str(ctx.guild.id)][0]['prefix']=new_prefix
@@ -32,7 +32,7 @@ class customization(commands.Cog):
                 else:
                     emb=discord.Embed(
                         colour=discord.Colour.red(),
-                        description='❌ **Недостаточно прав, необходимо иметь Управление сервером**'
+                        description='❌ **Недостаточно прав, необходимо иметь право управление сервером**'
                     )
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
@@ -215,27 +215,20 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['economy','экономика','экономи','economics']:
-            '''
             if json_data[0][str(ctx.guild.id)][0]['economy']=='off':
                 with open(filename, mode='w') as f:
                     try:
                         json_data[0][str(ctx.guild.id)][0]['economy']='on'
                         json_data[0][str(ctx.guild.id)][1]['economy']={}
-                        json_data[0][str(ctx.guild.id)][1]['economy']['value']='HC coins'
+                        json_data[0][str(ctx.guild.id)][1]['economy']['value']='💎'
                         json_data[0][str(ctx.guild.id)][1]['economy']['start-balance']=0
-                        json_data[0][str(ctx.guild.id)][1]['economy']['user_data']={}
-                        json_data[0][str(ctx.guild.id)][1]['economy']['business']={}
+                        json_data[0][str(ctx.guild.id)][1]['economy']['main']={'balance':{},'marry':{}}
                         json_data[0][str(ctx.guild.id)][1]['economy']['shop']={}
-                        json_data[0][str(ctx.guild.id)][1]['economy']['limit1']=[]
-                        json_data[0][str(ctx.guild.id)][1]['economy']['warnings']=[]
-                        json_data[0][str(ctx.guild.id)][1]['economy']['money_on_channnels']=[]
-                        json_data[0][str(ctx.guild.id)][1]['economy']['money_off_channels']=[]
-                        for user in ctx.guild.members:
-                            if not user.bot:
-                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id]=[]
-                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id].insert(0,0)
-                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id].insert(1,None)
-                                json_data[0][str(ctx.guild.id)][1]['economy']['user_data'][user.id].insert(2,None)
+                        json_data[0][str(ctx.guild.id)][1]['economy']['limit']=[]
+                        json_data[0][str(ctx.guild.id)][1]['economy']['disabled-money-channels']=[]
+                        for member in ctx.guild.members:
+                            if not member.bot:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(member.id)]=0
                     except:
                         print('Ошибка №1 команда enable')
                     else:
@@ -254,7 +247,6 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb,delete_after=10.0)
-            '''
         elif module.lower() in ['moderation','модерация','mod','мод']:
             if json_data[0][str(ctx.guild.id)][0]['moderation']=='off':
                 with open(filename, mode='w') as f:
@@ -479,7 +471,6 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
             '''
         elif module.lower() in ['economy','экономика','экономи','economics']:
-            '''
             if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
                 with open(filename, mode='w') as f:
                     try:
@@ -503,7 +494,6 @@ class customization(commands.Cog):
                 )
                 emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=emb,delete_after=10.0)
-            '''
         elif module.lower() in ['moderation','модерация','mod','мод']:
             if json_data[0][str(ctx.guild.id)][0]['moderation']=='on':
                 with open(filename, mode='w') as f:
@@ -895,6 +885,203 @@ class customization(commands.Cog):
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['set-currency','установить_валюту','установить-валюту','set_currency'])
+    async def валюта(self,ctx,currency:Optional[str]):
+        await ctx.message.delete()
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
+            if currency!=None:
+                if len(currency)<=3:
+                    if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
+                        if ctx.author.guild_permissions.manage_guild==True:
+                            with open(filename,mode='w') as f:
+                                try:
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['value']=currency
+                                except:
+                                    print('Ошибка №0 команда set-currency')
+                                else:
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            emb=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **Валюта успешно изменена на {currency}**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь право управления сервером**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.manage_guild==True:
+                            with open(filename,mode='w') as f:
+                                try:
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['value']=currency
+                                except:
+                                    print('Ошибка №1 команда set-currency')
+                                else:
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            emb=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **Валюта успешно изменена на {currency}**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).mention}" или право управления сервером**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Длина валюты не должна превышать 3 символа**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.orange(),
+                    description=f'⚠ **Текущая валюта в "{ctx.guild.name}":** `{json_data[0][str(ctx.guild.id)][1]["economy"]["value"]}`'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                await ctx.send(embed=emb)
+        else:
+            await ctx.send('❌** Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['set-start-balance','set_start_balance','установить-начальный-баланс','установить_начальный_баланс','установитьначальныйбаланс'])
+    async def setstartbalance(self,ctx,amount:Optional[int]):
+        await ctx.message.delete()
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
+            if amount!=None:
+                Quintillion=10**18
+                if amount<=Quintillion and amount>=0:
+                    if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
+                        if ctx.author.guild_permissions.manage_guild==True:
+                            with open(filename,mode='w') as f:
+                                try:
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['start-balance']=amount
+                                except:
+                                    print('Ошибка №0 команда set-start-balance')
+                                else:
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            emb=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **Стартовый баланс успешно установлен на {amount} {json_data[0][str(ctx.guild.id)][1]["economy"]["value"]}**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь право управления сервером**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                    else:
+                        if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.manage_guild==True:
+                            with open(filename,mode='w') as f:
+                                try:
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['start-balance']=amount
+                                except:
+                                    print('Ошибка №1 команда set-start-balance')
+                                else:
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            emb=discord.Embed(
+                                colour=discord.Colour.green(),
+                                description=f'✅ **Стартовый баланс успешно установлен на {amount} {json_data[0][str(ctx.guild.id)][1]["economy"]["value"]}**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                        else:
+                            emb=discord.Embed(
+                                colour=discord.Colour.red(),
+                                description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).mention}" или право управления сервером**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                            await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Стартовый баланс не должен превышать квинтиллион и быть больше нуля**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                emb=discord.Embed(
+                    colour=discord.Colour.orange(),
+                    description=f'⚠ **Текущий стартовый баланс в "{ctx.guild.name}":** `{json_data[0][str(ctx.guild.id)][1]["economy"]["start-balance"]}`'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                await ctx.send(embed=emb)
+        else:
+            await ctx.send('❌** Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['disable-money-channels','disable_money_channels','оключить-деньги-каналы','отключить_деньги_каналы','отключитьденьгиканалы','о-д-к','d-m-c'])
+    async def disablemoneychannels(self,ctx,channel:discord.TextChannel):
+        await ctx.message.delete()
+        with open(filename, mode='r') as f:
+            json_data = json.load(f)
+        if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
+            if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
+                if ctx.author.guild_permissions.manage_channels==True:
+                    with open(filename, mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['economy']['disabled-money-channels'].append(channel.id)
+                        except:
+                            print('Ошибка №0 команда disable-money-channels')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=f'✅ **В {channel.mention} успешно отключена прибавка денег**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь право управления каналами**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.manage_channels==True:
+                    with open(filename, mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['economy']['disabled-money-channels'].append(channel.id)
+                        except:
+                            print('Ошибка №0 команда disable-money-channels')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb=discord.Embed(
+                        colour=discord.Colour.green(),
+                        description=f'✅ **В {channel.mention} успешно отключена прибавка денег**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                else:
+                    emb=discord.Embed(
+                        colour=discord.Colour.red(),
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}" или право управления каналами**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+        else:
+            await ctx.send('❌** Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
     '''
     @commands.command(aliases=['лог_сеттингс','настройки_логов','настроить_логи'])
     @commands.has_permissions(manage_guild=True)
