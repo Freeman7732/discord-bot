@@ -24,7 +24,8 @@ class economy(commands.Cog):
                     if message.channel.id not in json_data[0][str(message.guild.id)][1]['economy']['disabled-money-channels']:
                         if author.id not in json_data[0][str(message.guild.id)][1]['economy']['limit'] and not author.bot:
                             if json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
-                                summa = json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+random.randint(15,25)
+                                randomed=random.randint(15,25)
+                                summa = json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+randomed
                                 Quintillion=10**18
                                 with open(filename,mode='w') as f:
                                     try:
@@ -36,7 +37,7 @@ class economy(commands.Cog):
                                 if summa<=Quintillion:
                                     with open(filename, mode='w') as f:
                                         try:
-                                            json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+=random.randint(15,25)
+                                            json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+=randomed
                                         except:
                                             print('Ошибка №1 ивент on_message файл economy.py')
                                         else:
@@ -52,7 +53,8 @@ class economy(commands.Cog):
                 else:
                     if author.id not in json_data[0][str(message.guild.id)][1]['economy']['limit'] and not author.bot:
                         if json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
-                            summa = json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+random.randint(15,25)
+                            randomed=random.randint(15,25)
+                            summa = json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+randomed
                             Quintillion=10**18
                             with open(filename,mode='w') as f:
                                 try:
@@ -64,7 +66,7 @@ class economy(commands.Cog):
                             if summa<=Quintillion:
                                 with open(filename, mode='w') as f:
                                     try:
-                                        json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+=random.randint(15,25)
+                                        json_data[0][str(message.guild.id)][1]['economy']['main']['balance'][str(author.id)]+=randomed
                                     except:
                                         print('Ошибка №4 ивент on_message файл economy.py')
                                     else:
@@ -1052,15 +1054,57 @@ class economy(commands.Cog):
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
             value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
             shop=json_data[0][str(ctx.guild.id)][1]['economy']['shop']
-            if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
-                if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]>=15000:
-                    with open(filename, mode='w') as f:
-                        try:
-                            json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]-=15000
-                        except:
-                            print('Ошибка №0 команда open-case')
+            if len(shop.keys())>1:
+                if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
+                    if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]>=15000:
+                        with open(filename, mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]-=15000
+                            except:
+                                print('Ошибка №0 команда open-case')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        if random.randint(1,30) in range(20,31):
+                            for (key, value) in shop.items():
+                                if value == max(shop.values()):
+                                    role = discord.utils.get(ctx.guild.roles, name=key)
+                            await author.add_roles(role)
+                            emb = discord.Embed(
+                                colour=discord.Color.green(), 
+                                description=f'✅ **Вы выйграли "{role.name}"**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                        elif random.randint(1,70) in range(21,71):
+                            new_shop=shop.values()
+                            new_shop.remove(max(new_shop))
+                            for (key, value) in shop.items():
+                                if value == random.choice(new_shop):
+                                    role = discord.utils.get(ctx.guild.roles, name=key)
+                            await author.add_roles(role)
+                            emb = discord.Embed(
+                                colour=discord.Color.green(), 
+                                description=f'✅ **Вы выйграли "{role.name}"**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
                         else:
-                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            emb = discord.Embed(
+                                colour=discord.Color.red(), 
+                                description=f'🚩 {author.mention} **Не удача! Вы теряете средства**'
+                            )
+                            emb.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
+                            await ctx.send(embed=emb)
+                    else:
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'❌ **Недостаточно средств, необходимо 15000 {value}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                elif json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]=='inf':
                     if random.randint(1,30) in range(20,31):
                         for (key, value) in shop.items():
                             if value == max(shop.values()):
@@ -1090,51 +1134,17 @@ class economy(commands.Cog):
                     else:
                         emb = discord.Embed(
                             colour=discord.Color.red(), 
-                            description=f'🚩 {author.mention} **Не удача! Вы теряете средства**'
+                            description=f'🚩 {author.mention} **Не удача!**'
                         )
                         emb.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
                         await ctx.send(embed=emb)
-                else:
-                    emb = discord.Embed(
-                        colour=discord.Color.red(), 
-                        description=f'❌ **Недостаточно средств, необходимо 15000 {value}**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
-                    await ctx.send(embed=emb,delete_after=10.0)
-            elif json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]=='inf':
-                if random.randint(1,30) in range(20,31):
-                    for (key, value) in shop.items():
-                        if value == max(shop.values()):
-                            role = discord.utils.get(ctx.guild.roles, name=key)
-                    await author.add_roles(role)
-                    emb = discord.Embed(
-                        colour=discord.Color.green(), 
-                        description=f'✅ **Вы выйграли "{role.name}"**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await ctx.send(embed=emb)
-                elif random.randint(1,70) in range(21,71):
-                    new_shop=shop.values()
-                    new_shop.remove(max(new_shop))
-                    for (key, value) in shop.items():
-                        if value == random.choice(new_shop):
-                            role = discord.utils.get(ctx.guild.roles, name=key)
-                    await author.add_roles(role)
-                    emb = discord.Embed(
-                        colour=discord.Color.green(), 
-                        description=f'✅ **Вы выйграли "{role.name}"**'
-                    )
-                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
-                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
-                    await ctx.send(embed=emb)
-                else:
-                    emb = discord.Embed(
-                        colour=discord.Color.red(), 
-                        description=f'🚩 {author.mention} **Не удача!**'
-                    )
-                    emb.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
-                    await ctx.send(embed=emb)
+            else:
+                emb = discord.Embed(
+                    colour=discord.Color.red(), 
+                    description=f'❌ **Магазин должен содержать более одной роли для открытия кейса**'
+                )
+                emb.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
     @commands.command(aliases=['profile','me','iam','i-am','я'])
