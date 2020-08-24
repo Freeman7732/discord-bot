@@ -23,9 +23,11 @@ class help_command(commands.Cog):
             title='**Помощь по разделам**',
             colour=discord.Color.red(),
             description=(
-                'Узнать подробнее о настройке:\n'
+                'Узнать подробнее о кастомизации вашего сервера:\n'
                 '➥ ⚙️ кастомизация\n\n'
-                'Узнать подробнее об модераторских командах:\n'
+                'Узнать подробнее об экономике:\n'
+                '➥ 💵 экономика\n\n'
+                'Узнать подробнее о модераторских командах:\n'
                 '➥ 🤐 модерация\n\n'
                 'Узнать подробнее о других командах:\n'
                 '➥ 🔍 полезное\n\n'
@@ -36,7 +38,7 @@ class help_command(commands.Cog):
         async def on_raw_reaction_add(self,payload):
             if payload.message_id==message.id and str(payload.emoji)=='⚙️' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
-                    title='Помощь по экономике',
+                    title='Помощь по кастомизации',
                     colour=discord.Color.blue(),
                     description=(
                         '**[необязательно],<обязательно>\n'
@@ -78,7 +80,7 @@ class help_command(commands.Cog):
                 await message.edit(content=None,embed=emb)
             elif payload.message_id==message.id and str(payload.emoji)=='🔍' and payload.user_id==ctx.author.id:
                 emb = discord.Embed(
-                    title='**Помощь по основным командам**',
+                    title='**Помощь по вспомогательным командам**',
                     colour=discord.Color.green(),
                     description=(
                         '**[необязательно],<обязательно>\n'
@@ -87,6 +89,31 @@ class help_command(commands.Cog):
                         f'{PREFIX}user [member] - Информация о пользователе\n'
                         f'{PREFIX}avatar [member] - Аватарка пользователя\n'
                         f'{PREFIX}covid <country> - Ситация с Covid в стране\n**'
+                    )
+                )
+                await message.edit(content=None,embed=emb)
+            elif payload.message_id==message.id and str(payload.emoji)=='💵' and payload.user_id==ctx.author.id:
+                emb = discord.Embed(
+                    title='**Помощь по экономическим командам**',
+                    colour=discord.Color.green(),
+                    description=(
+                        '**[необязательно],<обязательно>\n'
+                        f'{PREFIX}balance [member] - Информация о балансе\n'
+                        f'{PREFIX}pay <member> <amount> - Передать N-число денег\n'
+                        f'{PREFIX}add-money <member> <amount> - Добавить N-число денег\n'
+                        f'{PREFIX}bet <amount> <slot> - Поставить деньги на рулетку\n'
+                        f'{PREFIX}work - Заработать деньги\n'
+                        f'{PREFIX}daily - Дневной денежный бонус\n'
+                        f'{PREFIX}marry <member> - Пожениться\n'
+                        f'{PREFIX}divorce <member> - Развестись\n'
+                        f'{PREFIX}create-role <role> <price> - Создать роль в магазин за цену\n'
+                        f'{PREFIX}delete-role <role> - Удалить роль из магазина\n'
+                        f'{PREFIX}edit-role <role> <price> - Изменить цену роли в магазине\n'
+                        f'{PREFIX}shop - Магазин\n'
+                        f'{PREFIX}buy <role> - Купить роль из магазина\n'
+                        f'{PREFIX}sell <role> - Продать роль из магазина\n'
+                        f'{PREFIX}open-case - Открыть кейс с ролями из магазина\n'
+                        f'{PREFIX}profile - Показать свой профиль\n'
                     )
                 )
                 await message.edit(content=None,embed=emb)
