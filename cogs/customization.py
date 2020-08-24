@@ -7,7 +7,7 @@ filename='all_data.json'
 class customization(commands.Cog):
     def __init__(self,client):
         self.client=client
-    @commands.command(aliases=['p','п','префикс'])
+    @commands.command(aliases=['p','п','префикс','pref'])
     async def prefix(self,ctx,new_prefix:Optional[str]):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
@@ -51,7 +51,7 @@ class customization(commands.Cog):
             emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
             emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}',icon_url=self.client.get_user(275246622022303754).avatar_url)
             await ctx.send(embed=emb)
-    @commands.command(aliases=['bot-commander','управляющий','командир','командер'])
+    @commands.command(aliases=['bot-commander','управляющий'])
     @commands.has_permissions(administrator=True)
     async def botcommander(self,ctx,enable_or_disable:str,role:Optional[discord.Role]):
         await ctx.message.delete()
@@ -822,7 +822,7 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['mod-log','log-mod','мод-лог','лог-мод','logs-mod','mod-logs','мод-логи','логи-мод'])
+    @commands.command(aliases=['mod-log','log-mod','logs-mod','mod-logs'])
     @commands.has_permissions(manage_guild=True)
     async def mod_log(self,ctx,enable_or_disable:str,channel:Optional[discord.TextChannel]):
         await ctx.message.delete()
@@ -885,7 +885,7 @@ class customization(commands.Cog):
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент Moderation в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['set-currency','установить_валюту','установить-валюту','set_currency'])
+    @commands.command(aliases=['set-currency','установить-валюту','set_currency','value','new-value'])
     async def валюта(self,ctx,currency:Optional[str]):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
@@ -956,7 +956,7 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb)
         else:
             await ctx.send('❌** Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['set-start-balance','set_start_balance','установить-начальный-баланс','установить_начальный_баланс','установитьначальныйбаланс'])
+    @commands.command(aliases=['set-start-balance','set_start_balance','установить-начальный-баланс'])
     async def setstartbalance(self,ctx,amount:Optional[int]):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
@@ -1028,7 +1028,7 @@ class customization(commands.Cog):
                 await ctx.send(embed=emb)
         else:
             await ctx.send('❌** Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['disable-money-channels','disable_money_channels','оключить-деньги-каналы','отключить_деньги_каналы','отключитьденьгиканалы','о-д-к','d-m-c'])
+    @commands.command(aliases=['disable-money-channels','disable_money_channels'])
     async def disablemoneychannels(self,ctx,channel:discord.TextChannel):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
