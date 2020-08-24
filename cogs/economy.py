@@ -77,7 +77,7 @@ class economy(commands.Cog):
                                         print('Ошибка №5 ивент on_message файл economy.py')
                                     else:
                                         json.dump(json_data,f,indent=2,ensure_ascii=False)
-    @commands.command(aliases=['бал','bal','balance'])
+    @commands.command(aliases=['bal','balance'])
     async def баланс(self,ctx,member:Optional[discord.Member]):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
@@ -107,7 +107,7 @@ class economy(commands.Cog):
                 await ctx.send(embed=emb)
         else:
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['give','pay','отдать','give-money','givemoney','give_money'])
+    @commands.command(aliases=['give','pay','give-money','givemoney','give_money'])
     async def дать(self,ctx,member:discord.Member,amount:str):
         await ctx.message.delete()
         author = ctx.author
@@ -226,7 +226,7 @@ class economy(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['добавить','add_money','add-money','добавить-деньги','добавить_деньги'])
+    @commands.command(aliases=['add_money','add-money'])
     async def addmoney(self,ctx,member:discord.Member,amount:str):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
@@ -347,8 +347,8 @@ class economy(commands.Cog):
                     emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
                     await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['casino','bet','ставка','roulette'])
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['casino','bet','roulette'])
     async def казино(self,ctx,amount:int,slot:str):
         await ctx.message.delete()
         author = ctx.author
@@ -421,7 +421,7 @@ class economy(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['work','раб','working','заработать','работать'])
+    @commands.command(aliases=['work','working','заработать'])
     @commands.cooldown(1,21600,type=BucketType.user)
     async def работать(self,ctx):
         await ctx.message.delete()
@@ -468,9 +468,9 @@ class economy(commands.Cog):
         else:
             ctx.command.reset_cooldown()
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['free','bonus','бонус','daily','дневной'])
+    @commands.command(aliases=['free','bonus','бонус','daily','daily-bonus'])
     @commands.cooldown(1,86400,type=BucketType.user)
-    async def халява(self,ctx):
+    async def daily_bonus(self,ctx):
         await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
@@ -522,7 +522,7 @@ class economy(commands.Cog):
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            value=json_data[0][str(ctx.guild.id)][1]['value']
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
             if member!=author:
                 emb = discord.Embed(
                     colour=discord.Color.orange(), 
@@ -679,7 +679,7 @@ class economy(commands.Cog):
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['divorce'])
+    @commands.command(aliases=['divorce','развестись'])
     async def развод(self,ctx):
         await ctx.message.delete()
         author = ctx.author
@@ -704,227 +704,471 @@ class economy(commands.Cog):
             else:
                 emb = discord.Embed(
                     colour=discord.Color.red(), 
-                    description=f'❌ {author.mention} **Вы не женат**'
+                    description=f'❌ {author.mention} **не женат**'
                 )
                 emb.set_author(name=f'{author.name}#{author.discriminator}', icon_url=author.avatar_url)
                 await ctx.send(embed=emb,delete_after=10.0)
         else:
             await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
-    @commands.command(aliases=['s_add','шоп_адд','добавить_роль'])
-    @commands.has_permissions(administrator=True)
+    @commands.command(aliases=['shopadd','shop-add','create-item','createitem'])
     async def shop_add(self,ctx,role:discord.Role,price:int):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            value=json_data[0][str(ctx.guild.id)][1]['value']
-            with open(filename,mode='w') as f:
-                json_data[0][str(ctx.guild.id)][1]['shop'][role.name]=price
-                json.dump(json_data,f,indent=2,ensure_ascii=False)
-            await ctx.send(f'{ctx.author.mention} добавил роль {role.name} в магазин за {price} {value}')
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
+            if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
+                if ctx.author.guild_permissions.manage_guild==True:
+                    with open(filename,mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]=price
+                        except:
+                            print('Ошибка №0 команда create-item')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb = discord.Embed(
+                        colour=discord.Color.green(), 
+                        description=f'✅ **Роль "{role.name}" успешно добавлена в магазин, ценой {price} {value}**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно прав, необходимо иметь право управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            else:
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.manage_guild==True:
+                    with open(filename,mode='w') as f:
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]=price
+                        except:
+                            print('Ошибка №1 команда create-item')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    emb = discord.Embed(
+                        colour=discord.Color.green(), 
+                        description=f'✅ **Роль "{role.name}" успешно добавлена в магазин, ценой {price} {value}**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}" или право управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['s_rm','шоп_ремув','удалить_роль'])
-    @commands.has_permissions(administrator=True)
-    async def shop_remove(self,ctx,role:discord.Role):
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['delete-item','delete-role','remove-item','remove-role'])
+    async def shop_remove(self,ctx,*,role:discord.Role):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            if role.name in json_data[0][str(ctx.guild.id)][1]['shop']:
-                with open(filename,mode='w') as f:
-                    json_data[0][str(ctx.guild.id)][1]['shop'].pop(role.name)
-                    json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} удалил роль {role.name} из магазина')
+            if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
+                if ctx.author.guild_permissions.manage_guild==True:
+                    if role.name in json_data[0][str(ctx.guild.id)][1]['economy']['shop']:
+                        with open(filename,mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['shop'].pop(role.name)
+                            except:
+                                print('Ошибка №0 команда delete-item')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Роль "{role.name}" успешно удалена из магазина**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                    else:
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'❌ **В магазине нет роли под названием "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно прав, необходимо иметь право управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
-                await ctx.send(f'**❌ {ctx.author.mention} такой роли не существует в магазине!**')
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.manage_guild==True:
+                    if role.name in json_data[0][str(ctx.guild.id)][1]['economy']['shop']:
+                        with open(filename,mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['shop'].pop(role.name)
+                            except:
+                                print('Ошибка №1 команда delete-item')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Роль "{role.name}" успешно удалена из магазина**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                    else:
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'❌ **В магазине нет роли под названием "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}" или право управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['s_ed','шоп_эд','изменить_роль','редактировать_шоп'])
-    @commands.has_permissions(administrator=True)
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['shop-edit','edit-role','edit-item','shopedit','editrole','edititem'])
     async def shop_edit(self,ctx,role:discord.Role,price:int):
         await ctx.message.delete()
         with open(filename,mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            if role.name in json_data[0][str(ctx.guild.id)][1]['shop']:
-                with open(filename,mode='w') as f:
-                    json_data[0][str(ctx.guild.id)][1]['shop'][role.name]=price
-                    json.dump(json_data,f,indent=2,ensure_ascii=False)
-                await ctx.send(f'{ctx.author.mention} удалил роль {role.name} из магазина')
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
+            if json_data[0][str(ctx.guild.id)][2]['bot-commander-role']==0:
+                if ctx.author.guild_permissions.manage_guild==True:
+                    if role.name in json_data[0][str(ctx.guild.id)][1]['economy']['shop']:
+                        with open(filename,mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['shop'].pop(role.name)
+                                json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]=price
+                            except:
+                                print('Ошибка №0 команда edit-item')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Цена роли "{role.name}" успешно изменена на {price} {value}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                    else:
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'❌ **В магазине нет роли под названием "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно прав, необходимо иметь право управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
-                await ctx.send(f'**❌ {ctx.author.mention} такой роли не существует в магазине!**')
+                if ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]['bot-commander-role']) in ctx.author.roles or ctx.author.guild_permissions.manage_guild==True:
+                    if role.name in json_data[0][str(ctx.guild.id)][1]['economy']['shop']:
+                        with open(filename,mode='w') as f:
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['shop'].pop(role.name)
+                                json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]=price
+                            except:
+                                print('Ошибка №1 команда edit-item')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Цена роли "{role.name}" успешно изменена на {price} {value}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                    else:
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'❌ **В магазине нет роли под названием "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно прав, необходимо иметь роль "{ctx.guild.get_role(json_data[0][str(ctx.guild.id)][2]["bot-commander-role"]).name}" или право управление сервером**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['shop'])
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['shop','store'])
     async def магазин(self,ctx):
         await ctx.message.delete()
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            value=json_data[0][str(ctx.guild.id)][1]['value']
-            c = Counter(json_data[0][str(ctx.guild.id)][1]['shop']).most_common()
-            i2=''
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
+            c = Counter(json_data[0][str(ctx.guild.id)][1]['economy']['shop']).most_common()
+            fully_shop=''
             for i in c:
                 if i!=c[-1]:
-                    i2+=f'╋━━━━━━◥◣◆◢◤━━━━━━━╋\n**{i[0]}**: **{i[1]} {value}**\n╋━━━━━━◥◣◆◢◤━━━━━━━╋\n'
+                    fully_shop+=f'╋━━━━━━◥◣◆◢◤━━━━━━━╋\n**{value}{i[1]} - {i[0]}**\n╋━━━━━━◥◣◆◢◤━━━━━━━╋\n'
                 else:
-                    i2+=f'╋━━━━━━◥◣◆◢◤━━━━━━━╋\n**{i[0]}**: **{i[1]} {value}**\n╋━━━━━━◥◣◆◢◤━━━━━━━╋'
-            emb = discord.Embed(title=f'**Магазин {ctx.guild.name}**',colour=discord.Color.orange(),description=f'{i2}')
+                    fully_shop+=f'╋━━━━━━◥◣◆◢◤━━━━━━━╋\n**{value}{i[1]} - {i[0]}**\n╋━━━━━━◥◣◆◢◤━━━━━━━╋'
+            emb = discord.Embed(
+                title=f'**Магазин "{ctx.guild.name}":**',
+                colour=discord.Color.blue(),
+                description=f'{fully_shop}')
+            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}',icon_url=ctx.author.avatar_url)
             await ctx.send(embed=emb)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['buy_role','купить_роль'])
-    async def купить(self,ctx,*,role=discord.Role):
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['buy-item','buy-role','buyitem','buyrole'])
+    async def buy(self,ctx,*,role=discord.Role):
         await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            author_balance=json_data[0][str(ctx.guild.id)][1]['balance'][str(author.id)]
-            if role.name in json_data[0][str(ctx.guild.id)][1]['shop']:
-                if author_balance!='inf':
-                    if author_balance>=json_data[0][str(ctx.guild.id)][1]['shop'][role.name]:
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
+            if role.name in json_data[0][str(ctx.guild.id)][1]['economy']['shop']:
+                if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
+                    if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]>=json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]:
                         with open(filename, mode='w') as f:
-                            author_balance -= json_data[0][str(ctx.guild.id)][1]['shop'][role.name]
-                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                            try:
+                                json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]-=json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]
+                            except:
+                                print('Ошибка №0 команда buy-item')
+                            else:
+                                json.dump(json_data,f,indent=2,ensure_ascii=False)
                         await author.add_roles(role)
-                        await ctx.send(f'**Вы успешно приобрели {role.name} !**')
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Роль "{role.name}" успешно преобретена за {json_data[0][str(ctx.guild.id)][1]["economy"]["shop"][role.name]} {value}**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
                     else:
-                        await ctx.send(f'**❌ У вас недостаточно средств для покупки роли под названием {role.name}!**')
-                elif author_balance=='inf':
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'❌ **Недостаточно средств для покупки роли "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        await ctx.send(embed=emb,delete_after=10.0)
+                elif json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]=='inf':
                     await author.add_roles(role)
-                    await ctx.send(f'**Вы успешно приобрели {role.name} !**')
+                    emb = discord.Embed(
+                        colour=discord.Color.green(), 
+                        description=f'✅ **Роль "{role.name}" успешно преобретена**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
             else:
-                await ctx.send('**❌ Такой роли нет! **')
+                emb = discord.Embed(
+                    colour=discord.Color.red(), 
+                    description=f'❌ **Указанной роли "{role.name}" нет в магазине**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['sell_role'])
-    async def продать_роль(self,ctx,*,name1=None):
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['sell-item','sell-role'])
+    async def sell_role(self,ctx,*,role:discord.Role):
         await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            author_balance=json_data[0][str(ctx.guild.id)][1]['balance'][str(author.id)]
-            value=json_data[0][str(ctx.guild.id)][1]['value']
-            if name1 in json_data[0][str(ctx.guild.id)][1]['shop']:
-                shop0=json_data[0][str(ctx.guild.id)][1]['shop'][name1]
-                role=discord.utils.get(ctx.guild.roles,name=name1)
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
+            if role.name in json_data[0][str(ctx.guild.id)][1]['economy']['shop']:
                 if role in author.roles:
-                    if author_balance!='inf':
-                        summary6 = author_balance+json_data[0][str(ctx.guild.id)][1]['shop'][name1]//3
+                    if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
                         Quintillion=10**18
-                        if summary6<=Quintillion:
+                        if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]+json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]<=Quintillion:
                             with open(filename, mode='w') as f:
-                                author_balance += json_data[0][str(ctx.guild.id)][1]['shop'][name1]//3
-                                json.dump(json_data,f,indent=2,ensure_ascii=False)
+                                try:
+                                    json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]+=json_data[0][str(ctx.guild.id)][1]['economy']['shop'][role.name]
+                                except:
+                                    print('Ошибка №0 команда sell-item')
+                                else:
+                                    json.dump(json_data,f,indent=2,ensure_ascii=False)
                             await author.remove_roles(role)
-                            await ctx.send(f'**Вы успешно продали {name1} и вернули {shop0//3} {value}**✅')
+                            emb = discord.Embed(
+                                colour=discord.Color.green(), 
+                                description=f'✅ **Роль "{role.name}" успешно продана за {json_data[0][str(ctx.guild.id)][1]["economy"]["shop"][role.name]} {value}**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
                         else:
-                            with open(filename, mode='w') as f:
-                                author_balance = Quintillion
-                                json.dump(json_data,f,indent=2,ensure_ascii=False)
-                    elif author_balance=='inf':
+                            await author.remove_roles(role)
+                            emb = discord.Embed(
+                                colour=discord.Color.green(), 
+                                description=f'✅ **Роль "{role.name}" успешно продана**'
+                            )
+                            emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                            emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                            await ctx.send(embed=emb)
+                    elif json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]=='inf':
                         await author.remove_roles(role)
-                        await ctx.send(f'**Вы успешно продали {name1} **✅')
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Роль "{role.name}" успешно продана**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                else:
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Указанной роли "{role.name}" нет у вас**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
             else:
-                await ctx.send('**❌ Такой роли нет!**')
+                emb = discord.Embed(
+                    colour=discord.Color.red(), 
+                    description=f'❌ **Указанной роли "{role.name}" нет в магазине**'
+                )
+                emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                await ctx.send(embed=emb,delete_after=10.0)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['open_case'])
-    async def открыть_кейс(self,ctx):
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['open-case','case','case-open','open','opencase','caseopen'])
+    async def open_case(self,ctx):
         await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            author_balance = json_data[0][str(ctx.guild.id)][1]['balance'][str(author.id)]
-            shop228 = json_data[0][str(ctx.guild.id)][1]['shop']
-            if author_balance!='inf':
-                if author_balance>=15000:
+            value=json_data[0][str(ctx.guild.id)][1]['economy']['value']
+            shop=json_data[0][str(ctx.guild.id)][1]['economy']['shop']
+            if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]!='inf':
+                if json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]>=15000:
                     with open(filename, mode='w') as f:
-                        author_balance -= 15000
-                        json.dump(json_data,f,indent=2,ensure_ascii=False)
-                    await ctx.send('**С вашего счёта снято 15000 монет, ждите прокрутки барабана!✅**')
-                    if random.randint(1,15)==15:
-                        for (key, value) in shop228.items():
-                            if value == max(shop228.values()):
+                        try:
+                            json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]-=15000
+                        except:
+                            print('Ошибка №0 команда open-case')
+                        else:
+                            json.dump(json_data,f,indent=2,ensure_ascii=False)
+                    if random.randint(1,30) in range(20,31):
+                        for (key, value) in shop.items():
+                            if value == max(shop.values()):
                                 role = discord.utils.get(ctx.guild.roles, name=key)
                         await author.add_roles(role)
-                        await ctx.send(f'**{author.name} тебе выпал {role.name}✅**')
-                    elif random.randint(1,30)==30:
-                        shop228.values().sort()
-                        shop228.values().pop()
-                        for (key, value) in shop228.items():
-                            if value == random.choice(shop228.values()):
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Вы выйграли "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
+                    elif random.randint(1,70) in range(21,71):
+                        new_shop=shop.values()
+                        new_shop.remove(max(new_shop))
+                        for (key, value) in shop.items():
+                            if value == random.choice(new_shop):
                                 role = discord.utils.get(ctx.guild.roles, name=key)
-                        if role in ctx.guild.roles:
-                            await author.add_roles(role)
-                            await ctx.send(f'**{author.mention} тебе выпал {role} ✅**')
+                        await author.add_roles(role)
+                        emb = discord.Embed(
+                            colour=discord.Color.green(), 
+                            description=f'✅ **Вы выйграли "{role.name}"**'
+                        )
+                        emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                        emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                        await ctx.send(embed=emb)
                     else:
-                        await ctx.send('**🚩 Вам не повезло, вы теряете средства!**')
+                        emb = discord.Embed(
+                            colour=discord.Color.red(), 
+                            description=f'🚩 {author.mention} **Не удача! Вы теряете средства**'
+                        )
+                        emb.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
+                        await ctx.send(embed=emb)
                 else:
-                    await ctx.send(f'**❌ {author.name} вы не завели баланс либо ваш баланс меньше 15к, для покупки кейса!**')
-            elif author_balance=='inf':
-                await ctx.send('**Ждите прокрутки барабана!✅**')
-                if random.randint(1,15)==15:
-                    for (key, value) in shop228.items():
-                        if value == max(shop228.values()):
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'❌ **Недостаточно средств, необходимо 15000 {value}**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    await ctx.send(embed=emb,delete_after=10.0)
+            elif json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]=='inf':
+                if random.randint(1,30) in range(20,31):
+                    for (key, value) in shop.items():
+                        if value == max(shop.values()):
                             role = discord.utils.get(ctx.guild.roles, name=key)
                     await author.add_roles(role)
-                    await ctx.send(f'**{author.name} тебе выпал {role.name}✅**')
-                elif random.randint(1,30)==30:
-                    shop228.values().sort()
-                    shop228.values().pop()
-                    for (key, value) in shop228.items():
-                        if value == random.choice(shop228.values()):
+                    emb = discord.Embed(
+                        colour=discord.Color.green(), 
+                        description=f'✅ **Вы выйграли "{role.name}"**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
+                elif random.randint(1,70) in range(21,71):
+                    new_shop=shop.values()
+                    new_shop.remove(max(new_shop))
+                    for (key, value) in shop.items():
+                        if value == random.choice(new_shop):
                             role = discord.utils.get(ctx.guild.roles, name=key)
-                    if role in ctx.guild.roles:
-                        await author.add_roles(role)
-                        await ctx.send(f'**{author.mention} тебе выпал {role} ✅**')
+                    await author.add_roles(role)
+                    emb = discord.Embed(
+                        colour=discord.Color.green(), 
+                        description=f'✅ **Вы выйграли "{role.name}"**'
+                    )
+                    emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
+                    emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
+                    await ctx.send(embed=emb)
                 else:
-                    await ctx.send('**🚩 Вам не повезло!**')
+                    emb = discord.Embed(
+                        colour=discord.Color.red(), 
+                        description=f'🚩 {author.mention} **Не удача!**'
+                    )
+                    emb.set_author(name=f'{author.name}#{author.discriminator}',icon_url=author.avatar_url)
+                    await ctx.send(embed=emb)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
-    @commands.command(aliases=['profile'])
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
+    @commands.command(aliases=['profile','me','iam','i-am','я'])
     async def профиль(self,ctx):
         await ctx.message.delete()
         author = ctx.author
         with open(filename, mode='r') as f:
             json_data = json.load(f)
         if json_data[0][str(ctx.guild.id)][0]['economy']=='on':
-            author_balance = json_data[0][str(ctx.guild.id)][1]['balance'][str(author.id)]
+            author_balance = json_data[0][str(ctx.guild.id)][1]['economy']['main']['balance'][str(author.id)]
             value = json_data[0][str(ctx.guild.id)][1]['value']
-            author_marry = json_data[0][str(ctx.guild.id)][1]['marry'][str(author.id)]
-            author_business = json_data[0][str(ctx.guild.id)][1]['business_owners'][str(author.id)]
-            if author_marry!=None and author_business!=None:
+            author_marry = json_data[0][str(ctx.guild.id)][1]['economy']['main']['marry'][str(author.id)]
+            if author_marry!=None:
                 user=ctx.guild.get_member(author_marry)
-                emb = discord.Embed(title=f'**Профиль {author.name}**', colour=discord.Color.green(), description=f'Состояние: {author_balance} {value}\nСемейное положение: {author.name} женат на {user.mention}\nВладеет бизнесом: {author_business}')
-                emb.set_author(name=f'{author.name}#{author.discriminator}', icon_url=author.avatar_url)
-                emb.set_thumbnail(url=ctx.guild.icon_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
-                await ctx.send(embed=emb)
-            elif author_marry!=None:
-                user=ctx.guild.get_member(author_marry)
-                emb = discord.Embed(title=f'**Профиль {author.name}**', colour=discord.Color.green(), description=f'Состояние: {author_balance} {value}\nСемейное положение: {author.name} женат на {user.mention}\nНе имеет бизнеса')
-                emb.set_author(name=f'{author.name}#{author.discriminator}', icon_url=author.avatar_url)
-                emb.set_thumbnail(url=ctx.guild.icon_url)
-                emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
-                await ctx.send(embed=emb)
-            elif author_business!=None:
-                emb = discord.Embed(title=f'**Профиль {author.name}**', colour=discord.Color.green(), description=f'Состояние: {author_balance} {value}\nСемейное положение: Не  женат\nВладеет бизнесом: {author_business}')
+                emb = discord.Embed(
+                    title=f'**Профиль {author.name}**', 
+                    colour=discord.Color.green(), 
+                    description=f'**Состояние: {author_balance} {value}\nСемейное положение: {author.name} женат на {user.mention}**'
+                )
                 emb.set_author(name=f'{author.name}#{author.discriminator}', icon_url=author.avatar_url)
                 emb.set_thumbnail(url=ctx.guild.icon_url)
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
             else:
-                emb = discord.Embed(title=f'**Профиль {author.name}**', colour=discord.Color.green(), description=f'Состояние: {author_balance} {value}\nСемейное положение: Не женат\nНе имеет бизнеса')
+                emb = discord.Embed(
+                    title=f'**Профиль {author.name}**', 
+                    colour=discord.Color.green(), 
+                    description=f'**Состояние: {author_balance} {value}\nСемейное положение: Не женат**'
+                )
                 emb.set_author(name=f'{author.name}#{author.discriminator}', icon_url=author.avatar_url)
                 emb.set_thumbnail(url=ctx.guild.icon_url)
                 emb.set_footer(text=f'{self.client.get_user(275246622022303754).name}#{self.client.get_user(275246622022303754).discriminator}', icon_url=self.client.get_user(275246622022303754).avatar_url)
                 await ctx.send(embed=emb)
         else:
-            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**')
+            await ctx.send('**❌ Для начала включите элемент ECONOMY в настройках!**',delete_after=15.0)
 def setup(client):
     client.add_cog(economy(client))
