@@ -1,0 +1,104 @@
+[
+  {
+    "421249601211990027": [
+      {
+        "prefix": "=",
+        "premium": "off",
+        "lvl": "off",
+        "economy": "off",
+        "moderation": "off",
+        "auto-mod": "off",
+        "giveaway": "off",
+        "DJ": "off",
+        "logs": "off",
+        "games": "off"
+      },
+      {},
+      {
+        "bot-commander-role": 0,
+        "member-agree": []
+      }
+    ],
+    "651397581028589583": [
+      {
+        "prefix": "=",
+        "premium": "off",
+        "lvl": "off",
+        "economy": "off",
+        "moderation": "off",
+        "auto-mod": "off",
+        "giveaway": "off",
+        "DJ": "off",
+        "logs": "off",
+        "games": "off"
+      },
+      {},
+      {
+        "bot-commander-role": 0,
+        "member-agree": []
+      }
+    ],
+    "655019462080069642": [
+      {
+        "prefix": "=",
+        "premium": "off",
+        "lvl": "off",
+        "economy": "off",
+        "moderation": "on",
+        "auto-mod": "off",
+        "giveaway": "off",
+        "DJ": "off",
+        "logs": "off",
+        "games": "off"
+      },
+      {
+        "moderation": {
+          "muted": [],
+          "Moderation-Role": 0
+        }
+      },
+      {
+        "bot-commander-role": 0,
+        "member-agree": []
+      }
+    ],
+    "686255051160682514": [
+      {
+        "prefix": "=",
+        "premium": "off",
+        "lvl": "off",
+        "economy": "off",
+        "moderation": "off",
+        "auto-mod": "off",
+        "giveaway": "off",
+        "DJ": "off",
+        "logs": "off",
+        "games": "off"
+      },
+      {},
+      {
+        "bot-commander-role": 0,
+        "member-agree": []
+      }
+    ],
+    "707664443558985848": [
+      {
+        "prefix": "=",
+        "premium": "off",
+        "lvl": "off",
+        "economy": "off",
+        "moderation": "off",
+        "auto-mod": "off",
+        "giveaway": "off",
+        "DJ": "off",
+        "logs": "off",
+        "games": "off"
+      },
+      {},
+      {
+        "bot-commander-role": 0,
+        "member-agree": []
+      }
+    ]
+  }
+]

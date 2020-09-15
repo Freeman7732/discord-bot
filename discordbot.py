@@ -206,4 +206,4 @@ async def on_command_error(ctx,error):
 for file in os.listdir('./cogs'):
     if file.endswith('.py'):
         commands.Bot.load_extension(client,name=f'cogs.{file[:-3]}')
-client.run('NjgyNDg0NDY3MjcyOTA4ODA5.XvoK8g.-eAbqavrG-rmTzUKlLpLljGucDI')
+client.run('input-token-here')
