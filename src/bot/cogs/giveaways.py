@@ -15,13 +15,14 @@ from collections import Counter
 import urllib.parse, urllib.request
 from discord.ext import commands,tasks
 from discord.ext.commands import BucketType
-filename='all_data.json'
+from src.bot.paths import LEGACY_DATA_FILE
+filename = str(LEGACY_DATA_FILE)
 
 class giveaways(commands.Cog):
     def __init__(self,client):
         self.client=client
     @commands.command(aliases=['giveaway','gw'])
-    async def рулетка(self,ctx,timename=None,winners:int,name=None,channel:discord.TextChannel,role:discord.Role):
+    async def рулетка(self, ctx, timename=None, winners: int = None, name=None, channel: discord.TextChannel = None, role: discord.Role = None):
         def is_me(m):
             return m.author==ctx.author
         await ctx.channel.purge(limit=1,check=is_me)

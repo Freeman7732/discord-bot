@@ -4,7 +4,8 @@ import discord
 import json
 import asyncio
 from discord.ext import commands
-filename='all_data.json'
+from src.bot.paths import LEGACY_DATA_FILE
+filename = str(LEGACY_DATA_FILE)
 
 class automod(commands.Cog):
     def __init__(self,client):

@@ -5,7 +5,8 @@ import json
 import youtube_dl
 import urllib.parse, urllib.request
 from discord.ext import commands
-filename='all_data.json'
+from src.bot.paths import LEGACY_DATA_FILE
+filename = str(LEGACY_DATA_FILE)
 
 class DJ(commands.Cog):
     def __init__(self,client):
@@ -235,7 +236,7 @@ class DJ(commands.Cog):
                         htm_contetnt = urllib.request.urlopen(
                             'http://www.youtube.com/results?' + query_string
                         )
-                        search_results = re.findall(f'href="\/watch\?v=(.{11})', htm_contetnt.read().decode())
+                        search_results = re.findall(rf'href="\/watch\?v=(.{11})', htm_contetnt.read().decode())
                         srtf = 'http://www.youtube.com/watch?v=' + search_results[0]
                         ydl_opts = {
                             'format' : 'bestaudio/best',

@@ -5,7 +5,8 @@ import json
 import asyncio
 from datetime import datetime
 from discord.ext import commands
-filename='all_data.json'
+from src.bot.paths import LEGACY_DATA_FILE
+filename = str(LEGACY_DATA_FILE)
 ROLES={
     '🐍':661254521393250363,
     '🤔':670337311602638914,
