@@ -9,7 +9,8 @@ from typing import Optional
 from discord.ext import commands
 from googletrans import Translator
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-filename='all_data.json'
+from src.bot.paths import ASSETS_DIR, LEGACY_DATA_FILE
+filename = str(LEGACY_DATA_FILE)
 
 class useful(commands.Cog):
     def __init__(self,client):
@@ -1116,7 +1117,7 @@ class useful(commands.Cog):
                 url = Image.open(io.BytesIO(await ctx.author.avatar_url.read())).convert('RGBA').resize((227, 227), Image.ANTIALIAS)
                 image = Image.new("RGBA", (917, 374), (0, 0, 0, 0))
                 image.paste(url, (29, 22, 256, 249))
-                banner = Image.open(r'main_banner2.png') #место куда мы сохранили баннер
+                banner = Image.open(ASSETS_DIR / 'main_banner2.png') #место куда мы сохранили баннер
                 banner = banner.convert('RGBA')
                 image.paste(banner, (0, 0, 917, 374), banner)
                 idraw = ImageDraw.Draw(image)
@@ -1139,7 +1140,7 @@ class useful(commands.Cog):
                 url = Image.open(io.BytesIO(await member.avatar_url.read())).convert('RGBA').resize((227, 227), Image.ANTIALIAS)
                 image = Image.new("RGBA", (917, 374), (0, 0, 0, 0))
                 image.paste(url, (29, 22, 256, 249))
-                banner = Image.open(r'main_banner2.png') #место куда мы сохранили баннер
+                banner = Image.open(ASSETS_DIR / 'main_banner2.png') #место куда мы сохранили баннер
                 banner = banner.convert('RGBA')
                 image.paste(banner, (0, 0, 917, 374), banner)
                 idraw = ImageDraw.Draw(image)

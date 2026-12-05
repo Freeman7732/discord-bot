@@ -4,7 +4,9 @@ import discord
 import os
 import json
 from discord.ext import commands
-filename='all_data.json'
+from dotenv import load_dotenv
+from src.bot.paths import COGS_DIR, LEGACY_DATA_FILE
+filename = str(LEGACY_DATA_FILE)
 def something0():
     with open(filename, mode='r') as f:
         json_data = json.load(f)
@@ -75,7 +77,7 @@ async def on_guild_remove(guild):
 @commands.is_owner()
 async def load(ctx, extensions):
     await ctx.message.delete()
-    commands.Bot.load_extension(client,name=f'cogs.{extensions}')
+    commands.Bot.load_extension(client,name=f'src.bot.cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
         description=f'✅ **Loaded {extensions}**'
@@ -86,7 +88,7 @@ async def load(ctx, extensions):
 @commands.is_owner()
 async def unload(ctx, extensions):
     await ctx.message.delete()
-    commands.Bot.unload_extension(client,name=f'cogs.{extensions}')
+    commands.Bot.unload_extension(client,name=f'src.bot.cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
         description=f'✅ **Unloaded {extensions}**'
@@ -97,7 +99,7 @@ async def unload(ctx, extensions):
 @commands.is_owner()
 async def reloading(ctx, extensions):
     await ctx.message.delete()
-    commands.Bot.reload_extension(client,name=f'cogs.{extensions}')
+    commands.Bot.reload_extension(client,name=f'src.bot.cogs.{extensions}')
     emb=discord.Embed(
         colour=discord.Colour.green(),
         description=f'✅ **Reloaded {extensions}**'
@@ -203,7 +205,21 @@ async def on_command_error(ctx,error):
         emb.set_author(name=f'{ctx.author.name}#{ctx.author.discriminator}', icon_url=ctx.author.avatar_url)
         emb.set_footer(text=f'{client.get_user(275246622022303754).name}#{client.get_user(275246622022303754).discriminator}',icon_url=client.get_user(275246622022303754).avatar_url)
         await ctx.send(embed=emb,delete_after=10.0)
-for file in os.listdir('./cogs'):
-    if file.endswith('.py'):
-        commands.Bot.load_extension(client,name=f'cogs.{file[:-3]}')
-client.run('input-token-here')
+def load_all_cogs() -> None:
+    for path in sorted(COGS_DIR.glob("*.py")):
+        if path.name.startswith("_"):
+            continue
+        commands.Bot.load_extension(client, name=f"src.bot.cogs.{path.stem}")
+
+
+def main() -> None:
+    load_dotenv()
+    token = os.environ.get("DISCORD_TOKEN")
+    if not token:
+        raise RuntimeError("DISCORD_TOKEN environment variable is not set")
+    load_all_cogs()
+    client.run(token)
+
+
+if __name__ == "__main__":
+    main()
